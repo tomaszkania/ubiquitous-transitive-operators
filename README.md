@@ -34,6 +34,8 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error operators_without_invariant
 | Theorem C, finite model | [`word_model_bound`](Ubiquitous/SpaceabilityWords.lean), [`compact_endpoint_interpolation`](Ubiquitous/SpaceabilityUniform.lean), [`uniform_stage_tracking`](Ubiquitous/SpaceabilityTracking.lean) | Proves the two-sided finite tensor-word norm estimate and uniform polynomial interpolation bounds. |
 | Theorem C, limit arguments | [`transitive_of_geometric_tail_interpolants`](Ubiquitous/SpaceabilityTailBudget.lean), [`spectralRadius_eq_zero_of_mem_polynomial_closure`](Ubiquitous/CommuteSpectrum.lean), [`isClosed_range_of_model_pairs`](Ubiquitous/WeakClosureCriteria.lean) | Gives criteria for transitivity, quasinilpotence and WOT-closedness. Their hypotheses must be established for the same infinite tower to deduce Theorem C. |
 
+The declaration [`spaceability_of_finite_estimates`](Ubiquitous/SpaceabilityConclusion.lean) derives every assertion of Theorem C from explicit norm bounds, endpoint interpolation and vector-functional estimates for one family.
+
 In this revision, Theorem C is partially formalised. [Statements.lean](Ubiquitous/Statements.lean) records its full target as `Claims.spaceability`. The general criteria above do not supply the subspace asserted by that target. The question whether the set of transitive contractions is Borel remains open in the paper.
 
 ## Mathematical dependencies
@@ -44,4 +46,4 @@ The definitions in [Basic.lean](Ubiquitous/Basic.lean) specify the actual operat
 
 ## Upstream proof and attribution
 
-The [vendored Lean proof](vendor/anthropic/PROVENANCE.md) is Claude’s (Anthropic) construction of a transitive operator on complex ℓ². The repository includes its source at a fixed commit together with its original licence and notice. The new formalisation is in [Ubiquitous/](Ubiquitous/). Adaptations of the upstream proof identify their source in the file header. The paper contains its own acknowledgement of AI assistance.
+The [vendored Lean proof](vendor/anthropic/PROVENANCE.md) is Claude’s (Anthropic) construction of a transitive operator on complex ℓ². The repository includes its source at a fixed commit together with its original licence and notice. The new formalisation is in [Ubiquitous/](Ubiquitous/). Adaptations of the upstream proof identify their source in the file header. Section 6 of the paper discusses the Lean proofs and their scope.
