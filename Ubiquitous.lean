@@ -1,5 +1,5 @@
 import Ubiquitous.TheoremA
-import Ubiquitous.TheoremBFromSeed
+import Ubiquitous.TheoremB
 import Ubiquitous.SpaceabilityWords
 import Ubiquitous.SpaceabilityUniform
 import Ubiquitous.SpaceabilityTracking
@@ -19,3 +19,16 @@ import Ubiquitous.Padding
 import Ubiquitous.SpaceabilityConclusion
 import Ubiquitous.SpaceabilityParameters
 import Ubiquitous.SpaceabilityStageTransfer
+import Ubiquitous.AdaptiveTower
+import Ubiquitous.AmpliationLimit
+import Ubiquitous.AmpliationAlgebra
+import Ubiquitous.CoordinatesAlgebra
+import Ubiquitous.TensorStageBounds
+import Ubiquitous.WeakClosureTower
+import Ubiquitous.SpaceabilityStep
+import Ubiquitous.SpaceabilityEndpoint
+import Ubiquitous.SpaceabilityMixed
+import Ubiquitous.Quasinilpotent
+import Ubiquitous.AdaptiveHistory
+import Ubiquitous.EndpointProjection
+import Ubiquitous.SpaceabilityStage

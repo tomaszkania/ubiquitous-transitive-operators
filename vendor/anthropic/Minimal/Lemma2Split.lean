@@ -2,8 +2,10 @@
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
+Modified for this distribution: only the mathlib import list was adjusted.
 -/
 import Minimal.Lemma2Setup
+import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 
 /-!
 # Lemma 3.2(c) of the paper: Split

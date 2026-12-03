@@ -970,8 +970,9 @@ set $D$ in a zero-dimensional Polish space $X$, the proof gives a
 continuous $f\colon X\to(B_1,\mathrm{WOT})$ with
 $f^{-1}(\mathscr N)=D$. In particular, the formal statement gives the
 lower bound on complexity without assuming that $\mathscr N$ is Borel.
-The repository also includes the source of Claude's existence proof
-from~\cite{tower}.
+The declaration \texttt{Ubiquitous.theoremB} discharges the existence
+hypothesis by transporting the operator in Claude's formal proof
+of~\cite{tower} from $\ell^2$ to $H$ along a unitary isomorphism.
 
 The target for Theorem~\ref{thm:spaceability},
 \texttt{Ubiquitous.Claims.spaceability}, requires a subspace of the

@@ -8,6 +8,13 @@ open scoped InnerProductSpace
 noncomputable section
 namespace Ubiquitous
 
+/-- A coordinate unit vector witnesses nontriviality of complex ℓ². -/
+instance complexL2Nontrivial : Nontrivial (lp (fun _ : ℕ => ℂ) 2) := by
+  refine ⟨⟨lp.single 2 0 (1 : ℂ),0,?_⟩⟩
+  intro h
+  have hv := congrArg (fun x : lp (fun _ : ℕ => ℂ) 2 => x 0) h
+  simpa using hv
+
 /-- An infinite-dimensional separable complex Hilbert space is unitarily
 equivalent to complex ℓ² on the natural numbers. -/
 theorem exists_equiv_l2 (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
