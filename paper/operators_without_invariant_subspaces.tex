@@ -949,6 +949,48 @@ each vector functional gives $\langle Ax,y\rangle=\langle Bx,y\rangle$
 for all $x,y\in H$. Hence $A=B\in\mathcal M$, proving WOT-closedness.
 \end{proof}
 
+\section{Lean formalisation}\label{sec:lean}
+
+In the accompanying Lean~4 project, an operator on $H$ is a continuous
+complex-linear map from $H$ to itself. The predicate
+\texttt{Ubiquitous.Transitive} quantifies over closed complex linear
+subspaces of $H$ and requires every invariant one to be either $\{0\}$ or
+$H$. Mathlib takes the inner product to be linear in its second variable,
+so the formal expression for our matrix coefficient $\langle Tx,y\rangle$
+has $y$ as its first argument and $Tx$ as its second.
+
+For Theorem~\ref{thm:unconditional}, the declaration
+\texttt{Ubiquitous.theoremA} proves that $\mathscr N$ is meagre and
+that its complement is analytic in the relative WOT on $B_1$. Thus coanalyticity of $\mathscr N$ follows directly from the formal statement.
+The proof uses no existence hypothesis. For Theorem~\ref{thm:existence},
+\texttt{Ubiquitous.theoremB\_of\_transitive} takes a single transitive
+operator as an argument. Lean checks both the strong$^*$ approximation
+and the continuous reduction. For every $\boldsymbol{\Pi}^{0}_{3}$
+set $D$ in a zero-dimensional Polish space $X$, the proof gives a
+continuous $f\colon X\to(B_1,\mathrm{WOT})$ with
+$f^{-1}(\mathscr N)=D$. In particular, the formal statement gives the
+lower bound on complexity without assuming that $\mathscr N$ is Borel.
+The repository also includes the source of Claude's existence proof
+from~\cite{tower}.
+
+The target for Theorem~\ref{thm:spaceability},
+\texttt{Ubiquitous.Claims.spaceability}, requires a subspace of the
+full algebra $\mathscr B(H)$ which is WOT-closed and isomorphic to
+$\ell^2$ in the operator norm. Its members must commute pairwise and have spectral radius zero. Every
+non-zero member must be transitive.
+The checked parts include the two-sided norm estimate for finite sums
+of the tensor matrix units, uniform polynomial interpolation at the
+two endpoints, and a criterion giving WOT-closedness from vector
+functionals. To complete the formal proof one must verify all the
+hypotheses of these arguments for the same modified tower. The formal
+verification of that last step is incomplete in this version.
+
+The repository pins Lean~4.34.1 and the revision of mathlib. Its
+\texttt{README.md} indexes the declarations and gives the build commands.
+After the build, \texttt{scripts/Audit.lean} checks that every theorem
+in the project namespaces imported by the main file depends only on
+propositional extensionality, classical choice and quotient soundness.
+
 \appendix
 
 \section{The finite-dimensional construction}\label{app:finite}
@@ -1236,7 +1278,8 @@ contradiction proves transitivity.
 
 \section*{Acknowledgement of AI assistance}
 ChatGPT assisted with developing the arguments and with drafting and
-revising the manuscript. The finite-dimensional construction underlying
+revising the manuscript and with writing the accompanying Lean code.
+The finite-dimensional construction underlying
 Proposition~\ref{prop:tower} is credited separately in Appendix~\ref{app:finite}.
 
 \begin{thebibliography}{99}
