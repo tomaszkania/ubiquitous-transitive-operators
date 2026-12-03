@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite Tomasz Kania's accompanying paper when referring to its mathematical results."
+title: "Operators without invariant subspaces are quite ubiquitous"
+type: software
+authors:
+  - family-names: Kania
+    given-names: Tomasz
+preferred-citation:
+  type: manuscript
+  title: "Operators without invariant subspaces are quite ubiquitous"
+  authors:
+    - family-names: Kania
+      given-names: Tomasz
