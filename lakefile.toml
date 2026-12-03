@@ -1,0 +1,15 @@
+name = "ubiquitous-invariant-subspaces"
+version = "0.1.0"
+defaultTargets = ["Ubiquitous"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "Minimal"
+srcDir = "vendor/anthropic"
+
+[[lean_lib]]
+name = "Ubiquitous"

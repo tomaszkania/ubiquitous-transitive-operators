@@ -1,0 +1,28 @@
+name: Check Lean and manuscript
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: true
+      - name: Audit formal theorems
+        run: lake env lean scripts/Audit.lean
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended lmodern
+      - name: Compile the manuscript
+        working-directory: paper
+        run: latexmk -pdf -halt-on-error -interaction=nonstopmode operators_without_invariant_subspaces.tex
