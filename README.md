@@ -32,12 +32,11 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error operators_without_invariant
 | Theorem A | [`Ubiquitous.theoremA`](Ubiquitous/TheoremA.lean) | The transitive contractions are meagre and coanalytic in the WOT unit ball. Their complement is comeagre and analytic. |
 | Theorem B | [`Ubiquitous.theoremB`](Ubiquitous/TheoremB.lean) | Strong-star and WOT density in the contraction ball, WOT Π⁰₃-hardness, and failure of Σ⁰₃ membership, on every separable infinite-dimensional complex Hilbert space. |
 | Theorem B from existence | [`Ubiquitous.theoremB_of_transitive`](Ubiquitous/TheoremBFromSeed.lean) | Deduces the same conclusions from any one transitive operator. The unconditional declaration supplies one from the vendored proof. |
-| Theorem C, finite model | [`word_model_bound`](Ubiquitous/SpaceabilityWords.lean), [`compact_endpoint_interpolation`](Ubiquitous/SpaceabilityUniform.lean), [`uniform_stage_tracking`](Ubiquitous/SpaceabilityTracking.lean) | Proves the two-sided finite tensor-word norm estimate and uniform polynomial interpolation bounds. |
-| Theorem C, limit arguments | [`transitive_of_geometric_tail_interpolants`](Ubiquitous/SpaceabilityTailBudget.lean), [`spectralRadius_eq_zero_of_mem_polynomial_closure`](Ubiquitous/CommuteSpectrum.lean), [`isClosed_range_of_model_pairs`](Ubiquitous/WeakClosureCriteria.lean) | Gives criteria for transitivity, quasinilpotence and WOT-closedness. Their hypotheses must be established for the same infinite tower to deduce Theorem C. |
+| Theorem C | [`Ubiquitous.theoremC`](Ubiquitous/TheoremC.lean) | Constructs a WOT-closed linear subspace of the full operator algebra, Banach-isomorphic to ℓ². Its members commute pairwise and are quasinilpotent. Every nonzero member is transitive. |
 
-The declaration [`spaceability_of_finite_estimates`](Ubiquitous/SpaceabilityConclusion.lean) derives every assertion of Theorem C from explicit norm bounds, endpoint interpolation and vector-functional estimates for one family.
+For Theorem C, the proof chooses the block dimensions and perturbation tolerances using the preceding finite stages. Two-sided norm estimates give the isomorphism with ℓ². Approximation of two consecutive powers transfers transitivity to every nonzero member. Vector functionals give WOT-closedness in the full algebra. These arguments use the same operator and the same family of normalised powers. [Adaptive choices](Ubiquitous/AdaptiveSchedule.lean) · [Model estimates](Ubiquitous/TensorPolicyBounds.lean) · [Consecutive powers](Ubiquitous/ScheduledEndpoint.lean) · [WOT closure](Ubiquitous/WeakClosurePolicy.lean) · [Assembly](Ubiquitous/TheoremC.lean)
 
-In this revision, Theorem C is partially formalised. [Statements.lean](Ubiquitous/Statements.lean) records its full target as `Claims.spaceability`. The general criteria above do not supply the subspace asserted by that target. The question whether the set of transitive contractions is Borel remains open in the paper.
+Whether the set of transitive contractions is Borel remains open in the paper.
 
 ## Mathematical dependencies
 

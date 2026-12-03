@@ -25,4 +25,9 @@ elab "#audit_project_theorems" : command => do
   if count == 0 then throwError "No theorems were audited"
   logInfo m!"Checked axiom dependencies of {count} project and upstream theorems."
 
+#print axioms Ubiquitous.theoremA
+#print axioms Ubiquitous.theoremB_of_transitive
+#print axioms Ubiquitous.theoremB
+#print axioms Ubiquitous.theoremC
+
 #audit_project_theorems

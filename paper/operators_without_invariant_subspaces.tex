@@ -111,7 +111,8 @@ give their proofs. Normalised powers of the resulting operator $T$ form
 a basis of $\mathcal M$. For every non-zero member of $\mathcal M$, two
 consecutive powers of $T$ are strong$^*$ limits of polynomials in that
 member. This is the step that transfers transitivity from $T$ to the
-entire punctured subspace.
+entire punctured subspace. Section~\ref{sec:lean} gives the Lean
+declarations for the three main theorems.
 
 \section{Preliminaries}\label{sec:preliminaries}
 
@@ -974,22 +975,24 @@ The declaration \texttt{Ubiquitous.theoremB} discharges the existence
 hypothesis by transporting the operator in Claude's formal proof
 of~\cite{tower} from $\ell^2$ to $H$ along a unitary isomorphism.
 
-The target for Theorem~\ref{thm:spaceability},
-\texttt{Ubiquitous.Claims.spaceability}, requires a subspace of the
-full algebra $\mathscr B(H)$ which is WOT-closed and isomorphic to
-$\ell^2$ in the operator norm. Its members must commute pairwise and have spectral radius zero. Every
-non-zero member must be transitive.
-The checked parts include the two-sided norm estimate for finite sums
-of the tensor matrix units, uniform polynomial interpolation at the
-two endpoints, and a criterion giving WOT-closedness from vector
-functionals. To complete the formal proof one must verify all the
-hypotheses of these arguments for the same modified tower. The formal
-verification of that last step is incomplete in this version.
+For Theorem~\ref{thm:spaceability}, the declaration
+\texttt{Ubiquitous.theoremC} constructs the subspace. The proof chooses
+each new block dimension and perturbation tolerance after the preceding
+blocks have been fixed. On this one tower it verifies the two-sided
+$\ell^2$ estimate for finite sums of the normalised powers, polynomial
+approximation of two consecutive powers of the limit operator, and
+the representation of functionals needed for WOT-closedness. The
+resulting subspace is WOT-closed in the full algebra $\mathscr B(H)$
+and isomorphic to $\ell^2$ in the operator norm. Its members commute
+pairwise and have spectral radius zero. Every non-zero member is
+transitive. This is the part of the formalisation that modifies
+Claude's construction.
 
-The repository pins Lean~4.34.1 and the revision of mathlib. Its
-\texttt{README.md} indexes the declarations and gives the build commands.
-After the build, \texttt{scripts/Audit.lean} checks that every theorem
-in the project namespaces imported by the main file depends only on
+The project pins Lean~4.34.1 and the revision of mathlib.
+At the repository root, \texttt{lake build} checks the proofs.
+The command \texttt{lake env lean scripts/Audit.lean} then checks
+the axiom dependencies of the project and upstream theorems.
+For each of the three main results the only axioms used are
 propositional extensionality, classical choice and quotient soundness.
 
 \appendix
