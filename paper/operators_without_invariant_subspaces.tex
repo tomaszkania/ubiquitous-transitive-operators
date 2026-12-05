@@ -53,7 +53,17 @@ dense in $H$. We denote the set of transitive contractions by $\mathscr N$.
 Enflo constructed a transitive operator on a Banach
 space~\cite{enflopre,enfloprimary}. Read gave a different Banach-space
 construction~\cite{read1984} and subsequently obtained such an operator on
-$\ell^1$~\cite{readprimary}. The starting point here is the existence
+$\ell^1$~\cite{readprimary}. In the opposite direction, there are
+infinite-dimensional Banach spaces on which every operator has a
+non-trivial closed invariant subspace. Argyros and Haydon constructed a
+hereditarily indecomposable space on which every operator is a compact
+perturbation of a scalar multiple of the identity~\cite{argyroshaydon};
+by the Aronszajn--Smith theorem~\cite{aronszajnsmith}, each such
+operator has a non-trivial closed invariant subspace. Their space has
+dual isomorphic to $\ell^1$, so it is not reflexive. Argyros and Motakis
+constructed a reflexive hereditarily indecomposable space in which every
+operator on every infinite-dimensional closed subspace has a non-trivial
+closed invariant subspace~\cite{argyrosmotakis}. The starting point here is the existence
 of a transitive operator on $H$, proved in~\cite[Theorem~1.1]{tower}.
 The purpose of this paper is to study how closely transitive
 operators can approximate an arbitrary contraction, to give bounds on the
@@ -563,9 +573,9 @@ $S^{dD-1}$ and $\varepsilon^{D-1}x^{d-1}y^{D-1}$ agree on the first
 basis vector, and both annihilate every subsequent one. For the latter
 operator this follows from $xy=yx$, $x^d=0$ and
 $y^D=\varepsilon^{-D}S^{dD}=0$. In the expansion of $x^{d-1}y^{D-1}$,
-each word containing a slot-diagonal term of $y$ has a factor $t^d$ on
-$K_{j-1}$ and vanishes. The remaining word uses only the forward slot
-shift, so that
+each word containing the diagonal term $t\otimes\operatorname{diag}(u_i)$
+of $y$ has a factor $t^d$ on $K_{j-1}$ and vanishes. The remaining word
+uses only the shift term $\tau I\otimes L_D$, so that
 \[
  S^{dD-1}=(\varepsilon\tau)^{D-1}t^{d-1}\otimes J_j.
 \]
@@ -593,10 +603,10 @@ onto the corresponding initial space, then
 The upper bound follows, since ampliation preserves the norm.
 \end{proof}
 
-\subsection{Interpolation on the endpoint slots}
+\subsection{Interpolation on the endpoint copies}
 At stage $n$ we write $t=t_{n-1}$, $d=d_{n-1}$, $x=t\otimes I$ and
 $S=t_n$. We denote the projections on $K_n$ onto the first and last
-slots by $\Pi_-$ and $\Pi_+$, respectively. Their difference
+copies of $K_{n-1}$ by $\Pi_-$ and $\Pi_+$, respectively. Their difference
 $\Sigma=\Pi_+-\Pi_-$ satisfies $Z=x\Sigma$, where $Z$ is the operator
 appearing in Proposition~\ref{prop:tower}. We shall use the ampliation
 $\mathsf E_n=\widehat{\Pi_-+\Pi_+}$ on $H$.
@@ -656,9 +666,9 @@ monomials of $\Psi$ now gives
 \]
 where $C_n$ depends only on the compact coefficient sets described
 above, hence is independent of $D_n$, $\varepsilon_n$ and $\tau_n$.
-The operator $\Psi(f(x),\Sigma w(x))$ acts on each endpoint slot as
+The operator $\Psi(f(x),\Sigma w(x))$ acts on each endpoint copy as
 $p(t)$ by evenness in $u$ and the identity $t^d=0$. It vanishes on all
-intermediate slots because $u^2$ divides $\Psi$. Taking
+intermediate copies because $u^2$ divides $\Psi$. Taking
 $Q(z)=\Psi(z,\varepsilon_n^{-1}z^l)$ proves the estimate. This
 polynomial is divisible by $z^2$ and has the asserted uniform bounds
 after $\varepsilon_n$ has been fixed.
@@ -989,7 +999,8 @@ transitive. This is the part of the formalisation that modifies
 Claude's construction.
 
 \begin{sloppypar}
-The remaining assertions are also formalised. The declaration
+The remaining assertions were formalised with the assistance of Claude
+(Anthropic). The declaration
 \texttt{Ubiquitous.theoremA\_polish} adds the facts from
 Section~\ref{sec:preliminaries} that $(B_1,\mathrm{WOT})$ is compact and,
 for separable $H$, Polish. Hence the meagre set $\mathscr N$ has a dense
@@ -1217,7 +1228,7 @@ so large that \(a=P_{n-1}\xi\) and \(b=P_{n-1}\zeta\) satisfy
 Write \(W_{j,-},W_{j,+}:K_j\to K_{j-1}\) for \(\sqrt2\) times
 extraction of the first and last coordinates, respectively. Both maps
 recover \(u\) from the embedded copy of \(u\in K_{j-1}\). With
-\(\Pi_{j,-}\) and \(\Pi_{j,+}\) denoting the corresponding slot projections,
+\(\Pi_{j,-}\) and \(\Pi_{j,+}\) denoting the orthogonal projections onto the first and last copies of \(K_{j-1}\),
 we have
 \[
   \tfrac12\big(\|W_{j,-}z\|^2+\|W_{j,+}z\|^2\big)
@@ -1259,11 +1270,11 @@ preceding signs. This gives two operators \(C_-,C_+\) on \(K_{N-1}\).
 The identity
 \(\tfrac12 W_{N,\pm}^* C_\pm W_{N,\pm}
     =(C_\pm\otimes I)\Pi_{N,\pm}\)
-shows that \(C_N\) acts as \(C_-\) and \(C_+\) on the two endpoint
-slots and vanishes on the middle slots. The induction hypothesis gives
+shows that \(C_N\) acts as \(C_-\) and \(C_+\) on the first and last
+copies of \(K_{N-1}\) and vanishes on the intermediate copies. The induction hypothesis gives
 approximants \(B_-,B_+\in\mathscr{J}_1(t_{N-1})\).
-Placing these in the endpoint slots costs only the larger of the two
-approximation errors, since the slots are orthogonal. The splitting
+Placing these in the first and last copies costs only the larger of
+the two approximation errors, since the copies are orthogonal. The splitting
 estimate of Lemma~\ref{lem:step} approximates that block-diagonal
 operator by an element of \(\mathscr{J}_1(t_N)\) with additional error
 at most \(\gamma_N\). This proves the claim.
@@ -1297,9 +1308,16 @@ proper closed subspace were invariant under \(T\), we could take
 polynomial matrix coefficient of this pair would vanish. This
 contradiction proves transitivity.
 
+\section*{Funding}
+Funding received from NCN Sonata-Bis 13 (2023/50/E/ST1/00067) is
+acknowledged with thanks.
+
 \section*{Acknowledgement of AI assistance}
 ChatGPT assisted with developing the arguments and with drafting and
 revising the manuscript and with writing the accompanying Lean code.
+Claude (Anthropic) checked the proofs and completed the Lean
+formalisation of the remaining assertions listed in
+Section~\ref{sec:lean}.
 The finite-dimensional construction underlying
 Proposition~\ref{prop:tower} is credited separately in Appendix~\ref{app:finite}.
 
@@ -1310,6 +1328,20 @@ Proposition~\ref{prop:tower} is credited separately in Appendix~\ref{app:finite}
 Anthropic, \emph{A counterexample to the invariant subspace problem on
 $\ell^2$}, Hexagon preprint 2612.00240v1, 2 December 2026.
 \url{https://hexagonmath.org/2612.00240v1}.
+
+\bibitem{argyroshaydon}
+S.~A. Argyros and R.~G. Haydon,
+\emph{A hereditarily indecomposable $\mathscr L_\infty$-space that
+solves the scalar-plus-compact problem}, Acta Math. \textbf{206} (2011),
+1--54.
+\url{https://doi.org/10.1007/s11511-011-0058-y}.
+
+\bibitem{argyrosmotakis}
+S.~A. Argyros and P.~Motakis,
+\emph{A reflexive hereditarily indecomposable space with the hereditary
+invariant subspace property}, Proc. Lond. Math. Soc. (3) \textbf{108}
+(2014), 1381--1416.
+\url{https://doi.org/10.1112/plms/pdt062}.
 
 \bibitem{linebook}
 R.~M. Aron, L.~Bernal Gonz\'alez, D.~M. Pellegrino and
@@ -1323,6 +1355,12 @@ R.~Aron, V.~I. Gurariy and J.~B. Seoane,
 \emph{Lineability and spaceability of sets of functions on $\mathbb R$},
 Proc. Amer. Math. Soc. \textbf{133} (2005), 795--803.
 \url{https://doi.org/10.1090/S0002-9939-04-07533-1}.
+
+\bibitem{aronszajnsmith}
+N.~Aronszajn and K.~T. Smith,
+\emph{Invariant subspaces of completely continuous operators},
+Ann. of Math. (2) \textbf{60} (1954), 345--350.
+\url{https://doi.org/10.2307/1969637}.
 
 \bibitem{bfp}
 H.~Bercovici, C.~Foia\c{s} and C.~Pearcy,
