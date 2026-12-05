@@ -29,5 +29,10 @@ elab "#audit_project_theorems" : command => do
 #print axioms Ubiquitous.theoremB_of_transitive
 #print axioms Ubiquitous.theoremB
 #print axioms Ubiquitous.theoremC
+#print axioms Ubiquitous.theoremA_polish
+#print axioms Ubiquitous.theoremB_sot
+#print axioms Ubiquitous.theoremC_ball
+#print axioms Ubiquitous.transitive_adjoint_iff
+#print axioms Ubiquitous.transitive_affine_iff
 
 #audit_project_theorems

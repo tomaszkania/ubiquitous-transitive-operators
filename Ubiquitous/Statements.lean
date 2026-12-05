@@ -28,6 +28,13 @@ def hardness : Prop :=
     IsTopologicalBasis {s : Set X | IsClopen s} → ∀ A : Set X, IsPi03 A →
       ∃ f : X → WOTBall H, Continuous f ∧ f ⁻¹' transitiveContractions H = A
 
+/-- Π⁰₃-hardness of the transitive contractions in the strong operator topology
+(Remark 4.3 in the paper). -/
+def sotHardness : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [PolishSpace X],
+    IsTopologicalBasis {s : Set X | IsClopen s} → ∀ A : Set X, IsPi03 A →
+      ∃ f : X → SOTBall H, Continuous f ∧ f ⁻¹' transitiveContractionsSOT H = A
+
 /-- The subspace in Theorem C is WOT-closed in the entire algebra; the Banach
 space isomorphism uses the operator norm. -/
 def spaceability : Prop :=

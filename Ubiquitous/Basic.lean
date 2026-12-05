@@ -34,6 +34,19 @@ abbrev WOTBall (H : Type*) [NormedAddCommGroup H] [NormedSpace ℂ H] :=
 def transitiveContractions (H : Type*) [NormedAddCommGroup H] [NormedSpace ℂ H] :
     Set (WOTBall H) := {T | Transitive T.val.toCLM}
 
+/-- The contraction ball, to be equipped with the relative strong operator topology.
+It is a separate type so that no other topology on operators can be selected. -/
+def SOTBall (H : Type*) [NormedAddCommGroup H] [NormedSpace ℂ H] :=
+  {T : Operator H // ‖T‖ ≤ 1}
+
+/-- The strong operator topology on the ball: pointwise norm convergence. -/
+instance (H : Type*) [NormedAddCommGroup H] [NormedSpace ℂ H] : TopologicalSpace (SOTBall H) :=
+  TopologicalSpace.induced (fun T : SOTBall H => ((T.1 : Operator H) : H → H)) inferInstance
+
+/-- The transitive contractions, viewed in the strong operator topology. -/
+def transitiveContractionsSOT (H : Type*) [NormedAddCommGroup H] [NormedSpace ℂ H] :
+    Set (SOTBall H) := {T | Transitive T.1}
+
 /-- The topology of pointwise norm convergence for the operator and its adjoint. -/
 @[instance_reducible] def strongStarTopology (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] : TopologicalSpace (Operator H) :=

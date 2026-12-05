@@ -988,6 +988,23 @@ pairwise and have spectral radius zero. Every non-zero member is
 transitive. This is the part of the formalisation that modifies
 Claude's construction.
 
+\begin{sloppypar}
+The remaining assertions are also formalised. The declaration
+\texttt{Ubiquitous.theoremA\_polish} adds the facts from
+Section~\ref{sec:preliminaries} that $(B_1,\mathrm{WOT})$ is compact and,
+for separable $H$, Polish. Hence the meagre set $\mathscr N$ has a dense
+comeagre complement. The declaration \texttt{Ubiquitous.theoremB\_sot}
+proves the $\boldsymbol{\Pi}^0_3$-hardness of $\mathscr N$ and its failure
+to be $\boldsymbol{\Sigma}^0_3$ when $B_1$ carries SOT, as in the remark
+following Proposition~\ref{prop:hardness}. The declaration
+\texttt{Ubiquitous.theoremC\_ball} shows that $B_1\cap\mathcal M$ is
+WOT-compact and that its non-zero members belong to $\mathscr N$. For
+Lemma~\ref{lem:transitive-basic}(i), see
+\texttt{Ubiquitous.transitive\_adjoint\_iff},
+\texttt{Ubiquitous.transitive\_affine\_iff} and
+\texttt{Ubiquitous.Density.transitive\_similarity}.
+\end{sloppypar}
+
 The project pins Lean~4.34.1 and the revision of mathlib.
 At the repository root, \texttt{lake build} checks the proofs.
 The command \texttt{lake env lean scripts/Audit.lean} then checks
