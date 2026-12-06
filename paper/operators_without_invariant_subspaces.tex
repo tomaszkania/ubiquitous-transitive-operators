@@ -46,10 +46,10 @@
 \begin{document}
 \begin{abstract}
 Let $H$ be a separable, infinite-dimensional, complex Hilbert space.
-We show that the dimensions and tolerances in the finite-dimensional
+We show that the dimensions and perturbation parameters in the finite-dimensional
 construction of a recent preprint of Anthropic can be chosen so as to produce a weak-operator closed
 subspace of $\B(H)$, isomorphic to $\ell^2$, which consists of mutually
-commuting quasinilpotent operators, each non-zero member of which has only
+commuting quasi-nilpotent operators, each non-zero member of which has only
 the trivial closed invariant subspaces. We also show that the set of contractions
 on $H$ without non-trivial closed invariant subspaces is $\boldsymbol{\Pi}^0_3$-hard in the closed
 unit ball of $\B(H)$ endowed with the weak operator topology; in
@@ -65,7 +65,8 @@ algebra of (bounded, linear) operators on~$H$. For $R>0$, we write
 \[
   B_R=\{T\in\B(H):\|T\|\leqslant R\}.
 \]
-We say that an operator $T\in\B(H)$ is \emph{transitive} if $\{0\}$ and
+Following~\cite[Remark~2(c)]{hadwin}, we say that an operator
+$T\in\B(H)$ is \emph{transitive} if $\{0\}$ and
 $H$ are the only closed subspaces of $H$ which are invariant under~$T$; in
 other words, every non-zero vector of $H$ is cyclic for~$T$. The invariant
 subspace problem asks whether every operator on $H$ has a non-trivial closed
@@ -112,7 +113,7 @@ may contain a large linear structure. Recall that a subset $\mathscr S$ of a
 Banach space is \emph{spaceable} if $\mathscr S\cup\{0\}$ contains a
 closed, infinite-dimensional subspace; see~\cite{ags,lineability}.
 On~$\ell^1$, Gallardo-Guti\'errez and Read~\cite{gr} constructed a
-quasinilpotent operator $T$ such that $f(T)$ is transitive for every
+quasi-nilpotent operator $T$ such that $f(T)$ is transitive for every
 non-constant germ $f$ of an analytic function at the origin. The following
 result, which is of a similar flavour, is based on the finite-dimensional
 blocks constructed in~\cite{anthropic}, whose properties are recalled in
@@ -124,7 +125,7 @@ There is a linear subspace $\M$ of $\B(H)$ with the following properties:
 \item $\M$ is closed in the weak operator topology, and $\M$, endowed with
   the operator norm, is isomorphic to $\ell^2$;
 \item the members of $\M$ commute with one another and are
-  quasinilpotent;
+  quasi-nilpotent;
 \item every non-zero member of $\M$ is transitive.
 \end{enumerate}
 In particular, $B_1\cap\M$ is a WOT-compact set such that
@@ -134,7 +135,7 @@ $(B_1\cap\M)\setminus\{0\}\subseteq\Ntr$.
 The space $\M$ is the closed linear span of suitably normalised powers
 $T^{d_j-1}$ of a single transitive operator~$T$ obtained from the
 construction of~\cite{anthropic}. The key point is that we may choose the
-dimensions of the blocks and the tolerances of the perturbations in such a
+dimensions of the blocks and the sizes of the perturbations in such a
 way that, for every non-zero $S\in\M$, two consecutive powers of $T$ are
 strong limits of polynomials in~$S$; these two powers suffice to rule out
 non-trivial closed invariant subspaces of~$S$.
@@ -303,23 +304,26 @@ operators}\label{sec:space}
 
 \subsection{The construction of~\cite{anthropic}}
 For an integer $D\geqslant3$, let $(\bfe_0,\ldots,\bfe_{D-1})$ denote the
-standard orthonormal basis of $\C^D$, which we call the \emph{slot vectors},
-and let $J_D\in\B(\C^D)$ be the forward shift, given by
+standard orthonormal basis of $\C^D$, and let $J_D\in\B(\C^D)$ be the forward shift, given by
 $J_D\bfe_j=\bfe_{j+1}$ for $j<D-1$ and $J_D\bfe_{D-1}=0$. We write $P_0$ and
 $P_{D-1}$ for the orthogonal projections onto $\C\bfe_0$ and $\C\bfe_{D-1}$,
 respectively, $\Theta_D=J_D^{D-1}$ for the rank-one partial isometry which
-maps $\bfe_0$ to $\bfe_{D-1}$, and $\rho_D=(\bfe_0+\bfe_{D-1})/\sqrt2$.
+maps $\bfe_0$ to $\bfe_{D-1}$, and $\rho_D=(\bfe_0+\bfe_{D-1})/\sqrt2$. For
+a finite-dimensional Hilbert space $K$, we regard $K\otimes\C^D$ as the
+orthogonal direct sum of the $D$ copies $K\otimes\bfe_j$ of $K$
+($0\leqslant j<D$), and we call $K\otimes\bfe_0$ and $K\otimes\bfe_{D-1}$
+the \emph{first} and \emph{last} copies.
 
 \begin{proposition}[{\cite[Lemmas~3.1--3.2 and Sections~4--5]{anthropic}}]\label{prop:blocks}
 Put $K_0=\C$, $d_0=1$ and $t_0=0$. The construction of~\cite{anthropic}
 is recursive: at each stage $n\in\N$, it takes as its input the data produced at the stages
 $1,\ldots,n-1$, including a cyclic nilpotent contraction $t=t_{n-1}$ of order
-$d=d_{n-1}=\dim K_{n-1}$ on $K_{n-1}$, and produces a tolerance
+$d=d_{n-1}=\dim K_{n-1}$ on $K_{n-1}$, and produces a perturbation parameter
 $\tau_n\in(0,1]$, an integer $D=D_n\geqslant2d+1$, scalars
 $u_0,\ldots,u_{D-1}$, a number $\varepsilon_n>0$ and an operator $t_n$ on
 $K_n=K_{n-1}\otimes\C^D$ with the following properties.
 \begin{enumerate}[label=\textup{(P\arabic*)}]
-\item\label{H:freedom} \emph{Order of choices.} The tolerance $\tau_n$ is chosen first, subject
+\item\label{H:freedom} \emph{Order of choices.} The parameter $\tau_n$ is chosen first, subject
   to finitely many inequalities of the form $\tau_n\leqslant\theta$, where
   $\theta>0$ depends only on the data produced at the stages
   $1,\ldots,n-1$; any finite number of additional inequalities of this
@@ -343,7 +347,7 @@ $K_n=K_{n-1}\otimes\C^D$ with the following properties.
   In particular, $t_n$ is a cyclic nilpotent operator of order $d_n=dD$.
 \item\label{H:transitive} \emph{Transitivity.} Identify $K_{n-1}$ with a
   subspace of $K_n$ via the isometry $v\mapsto v\otimes\rho_{D_n}$, and let
-  $H$ be the completion of $\bigcup_{n\geqslant0}K_n$. If the tolerances
+  $H$ be the completion of $\bigcup_{n\geqslant0}K_n$. If the parameters
   $\tau_n$ satisfy the inequalities required in~\cite{anthropic}, then the
   ampliations
   $\widehat{t_n}$ defined below converge in operator norm to a transitive
@@ -360,7 +364,7 @@ $A\mapsto\widehat A$ is a unital algebra homomorphism, and
 $\widehat{A\otimes I}=\widehat A$. The space $H$ is separable and
 infinite-dimensional.
 
-In~\cite{anthropic}, the number of slots and the multipliers are provided
+In~\cite{anthropic}, the integer $D$ and the scalars $u_0,\ldots,u_{D-1}$ are provided
 by~\cite[Lemma~3.1]{anthropic}, which yields an integer $D\geqslant2d+1$ and
 scalars $u_0,\ldots,u_{D-1}$ satisfying~\ref{H:multipliers} together with
 the identity
@@ -368,7 +372,7 @@ the identity
   \prod_{j=0}^{D-1}(1-u_jz)\equiv1\pmod{z^d},
 \end{equation}
 and the remainder of the construction at stage $n$ uses only these
-properties of the multipliers. The explicit value of $D$ produced in the
+properties of these scalars. The explicit value of $D$ produced in the
 proof of~\cite[Lemma~3.1]{anthropic} is not suitable for our purposes,
 because we shall require $D_n$ to satisfy certain divisibility conditions.
 The final clause of~\ref{H:freedom} is therefore justified by the following
@@ -397,7 +401,7 @@ in~\cite{anthropic}, and we include it in~\ref{C:tau} below), we obtain
   \qquad(n\geqslant0).
 \end{equation}
 
-\subsection{The top powers of the blocks}
+\subsection{The highest non-zero powers of the operators $t_n$}
 
 \begin{lemma}\label{lem:top-power}
 Let $n\in\N$, and use the notation of Proposition~\ref{prop:blocks} at
@@ -477,7 +481,7 @@ Since ampliation is isometric, we may compute the norm at any level
 $k\geqslant N$. By Corollary~\ref{cor:top-power}, $E_j$ acts on $K_k$ as
 $1\otimes\Theta_{D_1}\otimes\cdots\otimes\Theta_{D_j}\otimes
 I\otimes\cdots\otimes I$. We suppress the trivial factor $1$, and we write
-$\bfe_{\mathrm{last}}$ for the final slot vector in each factor.
+$\bfe_{\mathrm{last}}$ for the last standard unit vector in each factor.
 
 For the lower estimate, apply $\sum_ja_jE_j$ to
 $\bfe_0\otimes\cdots\otimes\bfe_0\in K_N$. The vectors
@@ -511,7 +515,7 @@ Adding these two estimates, we obtain the upper bound
 in~\eqref{eq:model-basis}.
 \end{proof}
 
-\subsection{Polynomial interpolation on the endpoint slots}
+\subsection{Polynomial interpolation on the first and last copies}
 
 \begin{lemma}\label{lem:interpolation}
 Let $n\geqslant2$, use the notation of Proposition~\ref{prop:blocks} at
@@ -623,7 +627,7 @@ $\tau_n$ is chosen. For $j\in\N$, put
 \]
 where $\Gamma_1=1$.
 \begin{enumerate}[label=\textup{(C\arabic*)}]
-\item\label{C:tau} The tolerance $\tau_n\in(0,1]$ satisfies the
+\item\label{C:tau} The parameter $\tau_n\in(0,1]$ satisfies the
   inequalities required in~\cite{anthropic}, $\tau_n\leqslant\tau_{n-1}/2$
   if $n\geqslant2$, $C_n\tau_n\leqslant2^{-n}$ if $n\geqslant2$, and, if
   $n\geqslant2$, the following four inequalities with $j=n-1$:
@@ -652,7 +656,7 @@ For every $n\in\N$, the following hold:
 \item\label{lem:estimates:ii} $\|G_iG_n\|\leqslant\eta_n$ for
   $1\leqslant i\leqslant n$;
 \item\label{lem:estimates:iii} $\|T^{d_n}\|\leqslant2^{-nd_n}$; in
-  particular, $T$ is quasinilpotent;
+  particular, $T$ is quasi-nilpotent;
 \item\label{lem:estimates:iv} $\|f(T)-f(\widehat{t_n})\|\leqslant
   2^{-n}/\Gamma_n$ for every polynomial $f=\sum_{i\leqslant n}a_ib_i$ with
   $|a_i|\leqslant1$ for each $i$.
@@ -689,7 +693,7 @@ converges in operator norm, and
 \end{equation}
 Consequently $\M=U(\ell^2)$ is a norm-closed subspace of $\B(H)$ which is
 isomorphic to $\ell^2$. The members of $\M$ commute with one another and are
-quasinilpotent.
+quasi-nilpotent.
 \end{proposition}
 
 \begin{proof}
@@ -735,7 +739,8 @@ by~\ref{C:D}, so $(f_{<n},p)\in\mathscr A_n$, and Lemma~\ref{lem:interpolation} 
 $Q_n=Q_{f_{<n},p}=\sum_{k\geqslant2}\beta_ks^k$. We estimate
 $\|Q_n(U(a))-\widehat{t_{n-1}}^{\,k_0}\Pi_n\|$, where
 $\Pi_n=\widehat{I\otimes(P_0+P_{D_n-1})}$ is the ampliation of the
-projection onto the two endpoint slots at stage~$n$, in three steps.
+projection onto the first and last copies of $K_{n-1}$ in $K_n$, in three
+steps.
 
 First, since $b_n(t_n)^2=0$ and $b_n(t_n)b_i(t_n)=0$ for $i<n$ (because
 $m_i+m_n\geqslant d_n$), and since $Q_n$ has no constant or linear term, we
@@ -782,7 +787,7 @@ Combining these three estimates, we conclude that
   2^{-n+1}+2^{-n-2}\qquad(n\geqslant n_0).
 \]
 The projection $\Pi_n$ fixes $K_{n-1}$ pointwise, because $\rho_{D_n}$ lies
-in the span of the two endpoint slot vectors, and $\|\Pi_n\|=1$; since
+in the span of $\bfe_0$ and $\bfe_{D_n-1}$, and $\|\Pi_n\|=1$; since
 $\bigcup_kK_k$ is dense in $H$, it follows that $\Pi_n\to I$ in the strong
 operator topology. Moreover, $\Pi_n$ commutes with $\widehat{t_{n-1}}$, and
 $\widehat{t_{n-1}}^{\,k_0}\to T^{k_0}$ in norm by~\eqref{eq:T-tn}. Hence
@@ -977,7 +982,7 @@ choose $f_n\in H$ with $A^*f_n=e_n$ for each $n\in\N$, so that
 \end{equation}
 Let $K$ denote the closed linear span of $\{e_n:n\in\N\}$.
 
-\subsection{The coding}
+\subsection{Encoding binary matrices}
 Fix a bijection $\pi\colon\N\times\N\to\N$ such that $\pi(i,j)<\pi(i,j+1)$
 for all $i,j\in\N$. Let $\omega\in2^{\N\times\N}$. We say that
 $n=\pi(i,j)$ is \emph{marked} if $\omega(i,j)=1$; in this case, its
@@ -1277,7 +1282,7 @@ Proposition~\ref{prop:density} shows that, for a transitive operator $T$,
 the strong$^*$ closure of the set of non-zero scalar multiples of operators
 in this orbit is all of $\B(H)$. We do not know whether the same is true of
 the similarity orbit itself. Note that the scalar factors are needed in
-Step~1 of the proof whenever $T$ is not quasinilpotent: by the upper
+Step~1 of the proof whenever $T$ is not quasi-nilpotent: by the upper
 semicontinuity of the spectrum, every norm limit of operators similar to
 $T$ has spectrum containing $\sigma(T)$, so that it cannot be nilpotent.
 \end{remark}
