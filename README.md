@@ -1,10 +1,10 @@
-# Operators without invariant subspaces are quite ubiquitous
+# A Hilbert space of operators without invariant subspaces
 
 **Tomasz Kania**
 
 [Read the paper (PDF)](paper/operators_without_invariant_subspaces.pdf) · [LaTeX source](paper/operators_without_invariant_subspaces.tex) · [Lean entry point](Ubiquitous.lean)
 
-Let $H$ be a separable infinite-dimensional complex Hilbert space. An operator is *transitive* if its only closed invariant complex linear subspaces are zero and the whole space. The paper studies transitive operators in the closed contraction ball and in the full algebra of bounded operators.
+Let $H$ be a separable infinite-dimensional complex Hilbert space. An operator is *transitive* if its only closed invariant complex linear subspaces are zero and the whole space. The paper constructs a weak-operator closed subspace of the algebra of bounded operators, isomorphic to ℓ², whose non-zero members are transitive, and shows that the transitive contractions form a Π⁰₃-hard subset of the WOT contraction ball.
 
 ## Reproducing the verification
 
@@ -29,24 +29,24 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error operators_without_invariant
 
 | Paper | Lean declaration | Scope |
 | --- | --- | --- |
-| Theorem A | [`Ubiquitous.theoremA`](Ubiquitous/TheoremA.lean) | The transitive contractions are meagre and coanalytic in the WOT unit ball. Their complement is comeagre and analytic. |
-| Theorem B | [`Ubiquitous.theoremB`](Ubiquitous/TheoremB.lean) | Strong-star and WOT density in the contraction ball, WOT Π⁰₃-hardness, and failure of Σ⁰₃ membership, on every separable infinite-dimensional complex Hilbert space. |
-| Theorem B from existence | [`Ubiquitous.theoremB_of_transitive`](Ubiquitous/TheoremBFromSeed.lean) | Deduces the same conclusions from any one transitive operator. The unconditional declaration supplies one from the vendored proof. |
-| Theorem C | [`Ubiquitous.theoremC`](Ubiquitous/TheoremC.lean) | Constructs a WOT-closed linear subspace of the full operator algebra, Banach-isomorphic to ℓ². Its members commute pairwise and are quasinilpotent. Every nonzero member is transitive. |
-| Section 2 and Theorem A | [`Ubiquitous.theoremA_polish`](Ubiquitous/Supplements.lean) | The WOT contraction ball is compact and, for separable H, Polish ([proof](Ubiquitous/WOTCompact.lean)). The transitive contractions are meagre and coanalytic, and their complement is comeagre, dense and analytic. |
-| Remark 4.3 | [`Ubiquitous.theoremB_sot`](Ubiquitous/Supplements.lean) | Π⁰₃-hardness and failure of Σ⁰₃ in the SOT contraction ball, via the adjoint reduction ([proof](Ubiquitous/StrongHardness.lean)). |
-| After Theorem C | [`Ubiquitous.theoremC_ball`](Ubiquitous/Supplements.lean) | The unit ball of the subspace in Theorem C is WOT-compact, and its nonzero members are transitive contractions. |
-| Lemma 2.2(i) | [`Ubiquitous.transitive_adjoint_iff`](Ubiquitous/TransitiveBasic.lean), [`Ubiquitous.transitive_affine_iff`](Ubiquitous/TransitiveBasic.lean), [`Ubiquitous.Density.transitive_similarity`](Ubiquitous/DensityWeak.lean) | Transitivity is invariant under adjoints, non-degenerate affine maps and similarities. |
+| Proposition 2.4 | [`Ubiquitous.theoremA`](Ubiquitous/TheoremA.lean) | The transitive contractions are meagre and coanalytic in the WOT unit ball. Their complement is comeagre and analytic. |
+| Theorem 1.2 and Corollary 5.2 | [`Ubiquitous.theoremB`](Ubiquitous/TheoremB.lean) | Strong-star and WOT density in the contraction ball, WOT Π⁰₃-hardness, and failure of Σ⁰₃ membership, on every separable infinite-dimensional complex Hilbert space. |
+| Theorem 1.2 from existence | [`Ubiquitous.theoremB_of_transitive`](Ubiquitous/TheoremBFromSeed.lean) | Deduces the same conclusions from any one transitive operator. The unconditional declaration supplies one from the vendored proof. |
+| Theorem 1.1 | [`Ubiquitous.theoremC`](Ubiquitous/TheoremC.lean) | Constructs a WOT-closed linear subspace of the full operator algebra, Banach-isomorphic to ℓ². Its members commute pairwise and are quasinilpotent. Every nonzero member is transitive. |
+| Proposition 2.4 (supplement) | [`Ubiquitous.theoremA_polish`](Ubiquitous/Supplements.lean) | The WOT contraction ball is compact and, for separable H, Polish ([proof](Ubiquitous/WOTCompact.lean)). The transitive contractions are meagre and coanalytic, and their complement is comeagre, dense and analytic. |
+| Remark 4.4 | [`Ubiquitous.theoremB_sot`](Ubiquitous/Supplements.lean) | Π⁰₃-hardness and failure of Σ⁰₃ in the SOT contraction ball, via the adjoint reduction ([proof](Ubiquitous/StrongHardness.lean)). |
+| Theorem 1.1, final clause | [`Ubiquitous.theoremC_ball`](Ubiquitous/Supplements.lean) | The unit ball of the subspace in Theorem 1.1 is WOT-compact, and its nonzero members are transitive contractions. |
+| Lemma 2.1(i) | [`Ubiquitous.transitive_adjoint_iff`](Ubiquitous/TransitiveBasic.lean), [`Ubiquitous.transitive_affine_iff`](Ubiquitous/TransitiveBasic.lean), [`Ubiquitous.Density.transitive_similarity`](Ubiquitous/DensityWeak.lean) | Transitivity is invariant under adjoints, non-degenerate affine maps and similarities. |
 
-For Theorem C, the proof chooses the block dimensions and perturbation tolerances using the preceding finite stages. Two-sided norm estimates give the isomorphism with ℓ². Approximation of two consecutive powers transfers transitivity to every nonzero member. Vector functionals give WOT-closedness in the full algebra. These arguments use the same operator and the same family of normalised powers. [Adaptive choices](Ubiquitous/AdaptiveSchedule.lean) · [Model estimates](Ubiquitous/TensorPolicyBounds.lean) · [Consecutive powers](Ubiquitous/ScheduledEndpoint.lean) · [WOT closure](Ubiquitous/WeakClosurePolicy.lean) · [Assembly](Ubiquitous/TheoremC.lean)
+For Theorem 1.1, the proof chooses the block dimensions and perturbation tolerances using the preceding finite stages. Two-sided norm estimates give the isomorphism with ℓ². Approximation of two consecutive powers transfers transitivity to every nonzero member. Vector functionals give WOT-closedness in the full algebra. These arguments use the same operator and the same family of normalised powers. [Adaptive choices](Ubiquitous/AdaptiveSchedule.lean) · [Model estimates](Ubiquitous/TensorPolicyBounds.lean) · [Consecutive powers](Ubiquitous/ScheduledEndpoint.lean) · [WOT closure](Ubiquitous/WeakClosurePolicy.lean) · [Assembly](Ubiquitous/TheoremC.lean)
 
 Whether the set of transitive contractions is Borel remains open in the paper.
 
 ## Mathematical dependencies
 
-The category and coanalyticity arguments in Theorem A apply to the WOT unit ball independently of the invariant subspace problem. Theorem B starts with any transitive operator. Its two arguments use finite-dimensional approximation and a continuous reduction from the set of binary arrays with finite rows. Theorem C uses finer information about Claude’s construction. It modifies the block dimensions and perturbation tolerances to produce normalised powers of one operator.
+The category and coanalyticity arguments in Proposition 2.4 (due to Eisner and to Grivaux, Matheron and Menet) apply to the WOT unit ball independently of the invariant subspace problem. Theorem 1.2 starts with any transitive operator. Its two arguments use finite-dimensional approximation and a continuous reduction from the set of binary arrays with finite rows. Theorem 1.1 uses finer information about Claude’s construction. It modifies the block dimensions and perturbation tolerances to produce normalised powers of one operator.
 
-The definitions in [Basic.lean](Ubiquitous/Basic.lean) specify the actual operator topologies. The strong-star topology records pointwise norm convergence for both an operator and its adjoint. The WOT contraction ball has the relative topology from mathlib’s `ContinuousLinearMapWOT`. The closedness target for Theorem C concerns the full operator algebra. The Banach-space isomorphism in that theorem uses the operator norm.
+The definitions in [Basic.lean](Ubiquitous/Basic.lean) specify the actual operator topologies. The strong-star topology records pointwise norm convergence for both an operator and its adjoint. The WOT contraction ball has the relative topology from mathlib’s `ContinuousLinearMapWOT`. The closedness target for Theorem 1.1 concerns the full operator algebra. The Banach-space isomorphism in that theorem uses the operator norm.
 
 ## Upstream proof and attribution
 
