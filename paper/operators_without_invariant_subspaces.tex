@@ -1,1428 +1,1443 @@
-\documentclass[11pt,a4paper]{amsart}
+\documentclass[11pt]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
-\usepackage[mathscr]{eucal}
-\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype}
+\usepackage[mathcal]{eucal}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage[shortlabels]{enumitem}
 \usepackage{url}
 \usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
-\hypersetup{pdftitle={Operators without invariant subspaces are quite ubiquitous},pdfauthor={Tomasz Kania}}
-\newtheorem{mainthm}{Theorem}
-\renewcommand{\themainthm}{\Alph{mainthm}}
-\newtheorem{proposition}{Proposition}[section]
-\newtheorem{lemma}[proposition]{Lemma}
+\hypersetup{pdftitle={A Hilbert space of operators without invariant subspaces},pdfauthor={Tomasz Kania}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
-\newtheorem{definition}[proposition]{Definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
 \theoremstyle{remark}
-\newtheorem{remark}[proposition]{Remark}
+\newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
-\title[Operators without invariant subspaces]{Operators without invariant subspaces\\ are quite ubiquitous}
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\Ntr}{\mathscr N}
+\newcommand{\M}{\mathscr M}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\WOT}{\mathrm{WOT}}
+\newcommand{\SOT}{\mathrm{SOT}}
+\newcommand{\bfe}{\mathbf e}
+\newcommand{\Ptr}{\mathsf P_3}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\cspan}{\overline{\operatorname{span}}}
+
+\title[A Hilbert space of operators without invariant subspaces]{A Hilbert space of operators\\ without invariant subspaces}
 \author{Tomasz Kania}
-\address[T.~Kania]{Mathematical Institute\\Czech Academy of Sciences\\\v Zitn\'a 25\\115 67 Praha 1\\Czech Republic\quad and\quad Institute of Mathematics and Computer Science\\Jagiellonian University\\{\L}ojasiewicza 6, 30-348 Krak\'{o}w, Poland}
+\address{Mathematical Institute\\Czech Academy of Sciences\\\v Zitn\'a 25\\115 67 Praha 1\\Czech Republic\quad and\quad Institute of Mathematics and Computer Science\\Jagiellonian University\\{\L}ojasiewicza 6, 30-348 Krak\'{o}w, Poland}
 \email{kania@math.cas.cz, tomasz.marcin.kania@gmail.com}
-\thanks{RVO: 67985840.}
-\keywords{Invariant subspace, weak operator topology, Baire category, descriptive set theory, spaceability}
-\date{}
+\thanks{Funding received from NCN Sonata-Bis 13 (2023/50/E/ST1/00067) is acknowledged with thanks.}
+\subjclass[2020]{Primary 47A15; Secondary 03E15, 46B87, 47A58}
+\keywords{Invariant subspace problem, transitive operator, weak operator topology, descriptive set theory, Borel hierarchy, spaceability}
+\date{6 December 2026}
+
 \begin{document}
 \begin{abstract}
-Let $H$ be a separable infinite-dimensional complex Hilbert space.
-The contractions on $H$ without non-trivial closed invariant subspaces
-form a meagre coanalytic set in the weak operator topology. We prove that
-this set is dense in the strong$^*$ operator topology and
-$\boldsymbol{\Pi}^0_3$-hard in the weak operator topology.
-Both conclusions require only the existence of a single such operator.
-By modifying the block dimensions and perturbation bounds in Claude's
-construction, we obtain a linear subspace of
-$\mathscr B(H)$ which is closed in the weak operator topology and isomorphic
-in operator norm to $\ell^2$. Its members commute with one another, are
-quasinilpotent, and have no non-trivial closed invariant subspace whenever
-they are non-zero.
+Let $H$ be a separable, infinite-dimensional, complex Hilbert space.
+We show that the dimensions and tolerances in the finite-dimensional
+construction of a recent preprint of Anthropic can be chosen so as to produce a weak-operator closed
+subspace of $\B(H)$, isomorphic to $\ell^2$, which consists of mutually
+commuting quasinilpotent operators, each non-zero member of which has only
+the trivial closed invariant subspaces. We also show that the set of contractions
+on $H$ without non-trivial closed invariant subspaces is $\boldsymbol{\Pi}^0_3$-hard in the closed
+unit ball of $\B(H)$ endowed with the weak operator topology; in
+particular, it is not a countable union of $G_\delta$-sets.
 \end{abstract}
 \maketitle
 
-\section{Introduction}
+\section{Introduction and statement of the main results}\label{sec:intro}
 
-Throughout this paper, $H$ denotes a separable infinite-dimensional complex
-Hilbert space, and $\mathscr B(H)$ denotes the Banach algebra of bounded
-linear operators on $H$. For $\rho>0$ we write
-$B_\rho=\{T\in\mathscr B(H):\|T\|\leqslant\rho\}$. An operator $T$ is
-\emph{transitive} if $\{0\}$ and $H$ are its only closed invariant
-subspaces. Equivalently, every non-zero $x\in H$ is cyclic for $T$, in
-the sense that the polynomial orbit $\{p(T)x:p\in\mathbb C[z]\}$ is
-dense in $H$. We denote the set of transitive contractions by $\mathscr N$.
-
-Enflo constructed a transitive operator on a Banach
-space~\cite{enflopre,enfloprimary}. Read gave a different Banach-space
-construction~\cite{read1984} and subsequently obtained such an operator on
-$\ell^1$~\cite{readprimary}. In the opposite direction, there are
-infinite-dimensional Banach spaces on which every operator has a
-non-trivial closed invariant subspace. Argyros and Haydon constructed a
-hereditarily indecomposable space on which every operator is a compact
-perturbation of a scalar multiple of the identity~\cite{argyroshaydon};
-by the Aronszajn--Smith theorem~\cite{aronszajnsmith}, each such
-operator has a non-trivial closed invariant subspace. Their space has
-dual isomorphic to $\ell^1$, so it is not reflexive. Argyros and Motakis
-constructed a reflexive hereditarily indecomposable space in which every
-operator on every infinite-dimensional closed subspace has a non-trivial
-closed invariant subspace~\cite{argyrosmotakis}. The starting point here is the existence
-of a transitive operator on $H$, proved in~\cite[Theorem~1.1]{tower}.
-The purpose of this paper is to study how closely transitive
-operators can approximate an arbitrary contraction, to give bounds on the
-descriptive complexity of their set, and to decide whether $\mathscr B(H)$ contains
-an infinite-dimensional closed linear subspace all of whose non-zero
-members are transitive.
-
-We work in the closed contraction ball, which is compact and metrisable
-in the weak operator topology (WOT). For the first theorem one can
-dispense with the existence theorem altogether.
-
-\begin{mainthm}\label{thm:unconditional}
-In $(B_1,\mathrm{WOT})$, the set $\mathscr N$ is meagre and coanalytic.
-The contractions having a non-trivial closed invariant subspace form a
-comeagre analytic set.
-\end{mainthm}
-
-For the next result, one may start from any single transitive operator.
-Scalar multiples and similarities of that operator give all the
-approximants needed for density. The lower bound on complexity uses a
-different argument, in which transitivity of a contraction encodes the
-condition that every row of a binary array contains only finitely many ones.
-
-\begin{mainthm}\label{thm:existence}
-The set $\mathscr N$ is dense in $B_1$ in the strong$^*$ operator topology
-and is $\boldsymbol{\Pi}^0_3$-hard in $(B_1,\mathrm{WOT})$. In particular,
-it is WOT-dense and does not belong to $\boldsymbol{\Sigma}^0_3$.
-\end{mainthm}
-
-Together these results leave open whether $\mathscr N$ is Borel. They
-also distinguish density from category in this problem. Every non-empty
-relatively WOT-open subset of $B_1$ contains a transitive contraction,
-although unitary operators form a comeagre subset of the same ball~\cite{eisner}.
-
-A subset of a Banach space is called \emph{spaceable} if, after adjoining
-zero, it contains an infinite-dimensional norm-closed linear subspace
-\cite{linebook,linepams}. On $\ell^1$, Gallardo-Guti\'errez and Read
-constructed a quasinilpotent operator for which every non-constant
-analytic germ at zero gives a transitive operator~\cite{read}. On
-Hilbert space we obtain the following form of spaceability.
-
-\begin{mainthm}\label{thm:spaceability}
-There is a WOT-closed complex linear subspace $\mathcal M\subseteq
-\mathscr B(H)$ isomorphic in operator norm to $\ell^2$. Its members
-commute with one another and are quasinilpotent. Every non-zero member
-of $\mathcal M$ is transitive.
-\end{mainthm}
-
-In particular, $B_1\cap\mathcal M$ is WOT-compact and its punctured ball
-lies in $\mathscr N$. The proof uses the freedom to choose the dimensions
-and perturbation sizes in the finite-dimensional construction
-of~\cite{tower}. Proposition~\ref{prop:tower} states the precise
-properties required, and Appendices~\ref{app:finite} and~\ref{app:limit}
-give their proofs. Normalised powers of the resulting operator $T$ form
-a basis of $\mathcal M$. For every non-zero member of $\mathcal M$, two
-consecutive powers of $T$ are strong$^*$ limits of polynomials in that
-member. This is the step that transfers transitivity from $T$ to the
-entire punctured subspace. Section~\ref{sec:lean} gives the Lean
-declarations for the three main theorems.
-
-\section{Preliminaries}\label{sec:preliminaries}
-
-We take the inner product on \(H\) to be linear in its first variable,
-and write \(\mathbb N=\{1,2,\ldots\}\). We use WOT and SOT for the weak
-and strong operator topologies, respectively. Thus \(T_\alpha\to T\)
-in WOT if \(\langle T_\alpha x,y\rangle\to\langle Tx,y\rangle\)
-for all \(x,y\in H\), and in SOT if \(\|(T_\alpha-T)x\|\to0\)
-for every \(x\in H\). Convergence in the strong$^*$ operator topology
-\((\mathrm{SOT}^*)\) means that \(T_\alpha\to T\) and
-\(T_\alpha^*\to T^*\) in SOT.
-
-For each \(\rho>0\), the ball \(B_\rho\) is compact and metrisable in WOT.
-In fact, its matrix coefficients with respect to a fixed orthonormal basis
-identify it with a closed subset of a countable product of compact discs.
-Closedness follows by passing to the limit in
-\(\lvert\langle Tx,y\rangle\rvert\leqslant\rho\|x\|\|y\|\) for vectors
-of finite support. The norm bound then extends the limiting form to
-\(H\times H\) and gives convergence of all matrix coefficients.
-The WOT and SOT Borel sets on \(B_\rho\) coincide. To see this, take a
-countable dense subset \(D\) of the unit sphere \(S_H\). The strong
-topology on \(B_\rho\) is second countable, being induced by the
-embedding \(T\mapsto(Tx)_{x\in D}\) into \(H^D\), and each of its
-defining seminorms is WOT-Borel, since
+Throughout this paper, $H$ denotes a separable, infinite-dimensional
+Hilbert space over the complex field, and $\B(H)$ denotes the Banach
+algebra of (bounded, linear) operators on~$H$. For $R>0$, we write
 \[
-  \|(T-T_0)x\|=\sup_{y\in D}|\langle (T-T_0)x,y\rangle| .
+  B_R=\{T\in\B(H):\|T\|\leqslant R\}.
 \]
-This gives one inclusion, and the other follows because the weak operator
-topology is coarser.
+We say that an operator $T\in\B(H)$ is \emph{transitive} if $\{0\}$ and
+$H$ are the only closed subspaces of $H$ which are invariant under~$T$; in
+other words, every non-zero vector of $H$ is cyclic for~$T$. The invariant
+subspace problem asks whether every operator on $H$ has a non-trivial closed
+invariant subspace, that is, whether there are no transitive operators
+on~$H$. The corresponding question for Banach spaces was answered in the
+negative by Enflo~\cite{enflo} and Read~\cite{read85}, whereas for Hilbert
+spaces a transitive operator on~$\ell^2$ was constructed in the recent
+preprint~\cite{anthropic}.
 
-We recall the descriptive set-theoretic terminology
-from~\cite[Sections~14.A and~22.B]{kechris}. A Polish space is a separable
-completely metrisable space. A subset of a Polish space is \emph{analytic}
-if it is the projection of a Borel subset of its product with a Polish
-space, and \emph{coanalytic} if its complement is analytic. The class
-\(\boldsymbol{\Pi}^0_3\) consists of all countable intersections of
-\(F_\sigma\) sets, while \(\boldsymbol{\Sigma}^0_3\) consists of all
-countable unions of \(G_\delta\) sets.
+We denote by $\Ntr$ the set of transitive contractions on~$H$. We shall
+mainly be concerned with the relative weak operator topology (WOT) on~$B_1$,
+with respect to which $B_1$ is a compact metrisable space, but we shall also
+use the strong operator topology (SOT) and the strong$^*$ operator topology
+(SOT$^*$); recall that a net $(T_\alpha)$ converges to $T$ in the latter if
+and only if $T_\alpha\to T$ and $T_\alpha^*\to T^*$ in the strong operator
+topology.
 
-\begin{definition}
-Let \(\Gamma\) be a class of subsets of Polish spaces, let \(Y\) be a
-Polish space, and let \(C\subseteq Y\). We say that \(C\) is
-\emph{\(\Gamma\)-hard} if, for every zero-dimensional Polish space \(Z\)
-and every \(P\in\Gamma(Z)\), there is a continuous map
-\(h\colon Z\to Y\) with \(h^{-1}(C)=P\). If, in addition, \(C\in\Gamma(Y)\),
-then \(C\) is \emph{\(\Gamma\)-complete}~\cite[Definition~22.9]{kechris}.
-\end{definition}
+How large is the set $\Ntr$? Two well-known results
+point in opposite directions. Eisner~\cite[Theorem~2.2]{eisner} has shown
+that the unitary operators form a comeagre subset of $(B_1,\WOT)$, and since
+every unitary operator has a non-trivial closed invariant subspace, $\Ntr$
+is meagre in $(B_1,\WOT)$; in the sense of Baire category, transitive
+contractions are therefore rare. On the other hand, Hadwin, Nordgren, Radjavi
+and Rosenthal~\cite[Theorem~1]{hadwin} have shown that, for every
+infinite-dimensional Banach space~$X$, the similarity orbit of an operator
+on $X$ which is not the sum of a scalar and a finite-rank operator is
+strongly dense in~$\B(X)$. As they observe~\cite[Remark~2(c)]{hadwin}, it
+follows that the set of transitive operators on $X$ is either empty or
+strongly dense in~$\B(X)$. (The norm closures of similarity orbits are far
+harder to describe; we refer to Herrero's monograph~\cite{herrero} for a
+wealth of results in this direction.) In Section~\ref{sec:density}, we
+record a bounded version of this observation for Hilbert spaces, in which
+the approximants lie in a prescribed ball and their adjoints converge as well
+(Proposition~\ref{prop:density}); in particular, $\Ntr$ is SOT$^*$-dense
+in~$B_1$. This is related to a question of Hadwin,
+Nordgren, Radjavi and Rosenthal~\cite[Remark~3]{hadwin}, who ask for a
+description of the strong$^*$ closure of the similarity orbit of an operator
+on~$H$: we show that, for a transitive operator~$T$, the strong$^*$ closure
+of the set of non-zero scalar multiples of operators similar to $T$ is all
+of~$\B(H)$.
 
-We shall use the following elementary facts about invariant subspaces.
-Here and below, a non-trivial closed subspace means one distinct from both
-\(\{0\}\) and \(H\).
+Our main result shows that, despite being meagre, the set $\Ntr\cup\{0\}$
+may contain a large linear structure. Recall that a subset $\mathscr S$ of a
+Banach space is \emph{spaceable} if $\mathscr S\cup\{0\}$ contains a
+closed, infinite-dimensional subspace; see~\cite{ags,lineability}.
+On~$\ell^1$, Gallardo-Guti\'errez and Read~\cite{gr} constructed a
+quasinilpotent operator $T$ such that $f(T)$ is transitive for every
+non-constant germ $f$ of an analytic function at the origin. The following
+result, which is of a similar flavour, is based on the finite-dimensional
+blocks constructed in~\cite{anthropic}, whose properties are recalled in
+Proposition~\ref{prop:blocks}.
 
-\begin{lemma}\label{lem:transitive-basic}
-Let \(T\in\mathscr{B}(H)\).
-\begin{enumerate}
-\item[(i)] The operator \(T\) is transitive if and only if \(T^*\) is
-transitive. Transitivity is preserved under similarities and under
-\(T\mapsto aT+bI\) for \(a,b\in\mathbb C\) with \(a\ne0\).
-\item[(ii)] If \(T\) is transitive, then \(T-\lambda I\) is injective
-and has dense range for every \(\lambda\in\mathbb C\). If, in addition,
-\(\lambda\in\sigma(T)\), its range is not closed.
+\begin{theorem}\label{thm:spaceability}
+There is a linear subspace $\M$ of $\B(H)$ with the following properties:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\M$ is closed in the weak operator topology, and $\M$, endowed with
+  the operator norm, is isomorphic to $\ell^2$;
+\item the members of $\M$ commute with one another and are
+  quasinilpotent;
+\item every non-zero member of $\M$ is transitive.
+\end{enumerate}
+In particular, $B_1\cap\M$ is a WOT-compact set such that
+$(B_1\cap\M)\setminus\{0\}\subseteq\Ntr$.
+\end{theorem}
+
+The space $\M$ is the closed linear span of suitably normalised powers
+$T^{d_j-1}$ of a single transitive operator~$T$ obtained from the
+construction of~\cite{anthropic}. The key point is that we may choose the
+dimensions of the blocks and the tolerances of the perturbations in such a
+way that, for every non-zero $S\in\M$, two consecutive powers of $T$ are
+strong limits of polynomials in~$S$; these two powers suffice to rule out
+non-trivial closed invariant subspaces of~$S$.
+
+We then turn to the descriptive complexity of~$\Ntr$. The argument in the
+proof of~\cite[Corollary~3.3]{gmm} due to Grivaux, Matheron and Menet shows
+that $\Ntr$ is a coanalytic subset of $(B_1,\WOT)$. Our second result
+provides a lower bound for its complexity.
+
+\begin{theorem}\label{thm:hardness}
+The set $\Ntr$ is $\boldsymbol{\Pi}^0_3$-hard as a subset of $(B_1,\WOT)$. In particular,
+$\Ntr$ does not belong to $\boldsymbol{\Sigma}^0_3$; that is, it is not a
+countable union of $G_\delta$-subsets of $(B_1,\WOT)$.
+\end{theorem}
+
+The same conclusion holds for the strong operator topology on~$B_1$; see
+Remark~\ref{rem:sot}. To prove Theorem~\ref{thm:hardness}, we start from an
+arbitrary transitive operator, whose existence is guaranteed by
+Theorem~\ref{thm:spaceability}, and encode a $\{0,1\}$-valued matrix~$\omega$
+into a contraction $B_\omega$ which depends continuously on~$\omega$ and
+which is transitive if and only if each row of~$\omega$ contains only
+finitely many ones. We do not know the answer to the following question.
+
+\begin{question}
+Is $\Ntr$ a Borel subset of $(B_1,\WOT)$?
+\end{question}
+
+The paper is organised as follows. Section~\ref{sec:prelim} contains our
+notation, the necessary background from descriptive set theory and some
+elementary facts about transitive operators, together with short proofs of
+the results of Eisner and of Grivaux, Matheron and Menet mentioned above.
+Theorems~\ref{thm:spaceability} and~\ref{thm:hardness} are proved in
+Sections~\ref{sec:space} and~\ref{sec:hardness}, respectively, while
+Section~\ref{sec:density} contains the bounded version of the density
+theorem of Hadwin, Nordgren, Radjavi and Rosenthal. Finally,
+Section~\ref{sec:lean} describes the accompanying Lean~4 formalisation of
+our results.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Conventions}
+We write $\N=\{1,2,3,\ldots\}$. Inner products are linear in the first
+variable. For an operator $T$, we write $\ker T$ and $\ran T$ for its kernel
+and range, $\sigma(T)$ for its spectrum and $r(T)$ for its spectral radius.
+For a closed subspace $F$ of $H$, $P_F$ denotes the orthogonal projection
+onto~$F$. A vector $u\in H$ is \emph{cyclic} for $T$ if
+$\{p(T)u:p\text{ a polynomial}\}$ is dense in~$H$. We shall repeatedly use
+the elementary estimate
+\begin{equation}\label{eq:telescope}
+  \|X^k-Y^k\|\leqslant k\beta^{k-1}\|X-Y\|\qquad(k\in\N),
+\end{equation}
+valid whenever $X,Y\in\B(H)$ satisfy $\|X\|,\|Y\|\leqslant\beta$; it follows
+from the identity $X^k-Y^k=\sum_{i=0}^{k-1}X^{k-1-i}(X-Y)Y^i$.
+
+\subsection{Descriptive set theory}
+We follow Kechris~\cite{kechris}. A subset of a Polish space $X$ is
+\emph{analytic} if it is the projection of a Borel subset of $X\times Y$ for
+some Polish space~$Y$, and \emph{coanalytic} if its complement is analytic.
+The class $\boldsymbol{\Sigma}^0_3$ consists of the countable unions of
+$G_\delta$-sets, and $\boldsymbol{\Pi}^0_3$ consists of their complements,
+that is, the countable intersections of $F_\sigma$-sets. Following
+\cite[Definition~22.9]{kechris}, a subset $D$ of a Polish space $X$ is
+\emph{$\boldsymbol{\Pi}^0_3$-hard} if, for every zero-dimensional Polish
+space $Y$ and every $\boldsymbol{\Pi}^0_3$-subset $A$ of $Y$, there is a
+continuous map $g\colon Y\to X$ such that $A=g^{-1}(D)$. We shall use the
+set
+\[
+  \Ptr=\bigl\{\omega\in 2^{\N\times\N}:\text{for each }i\in\N,\
+  \omega(i,j)=0\text{ for all but finitely many }j\in\N\bigr\},
+\]
+where $2^{\N\times\N}$ carries the product topology. This set is
+$\boldsymbol{\Pi}^0_3$-complete~\cite[Section~23.A]{kechris}; in particular,
+$\Ptr\notin\boldsymbol{\Sigma}^0_3$. Since the class $\boldsymbol{\Sigma}^0_3$
+is closed under continuous preimages, no $\boldsymbol{\Pi}^0_3$-hard set
+belongs to~$\boldsymbol{\Sigma}^0_3$.
+
+\subsection{Elementary facts about transitive operators}
+
+\begin{lemma}\label{lem:elementary}
+Let $T\in\B(H)$ be transitive.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{lem:elementary:i} For every $\alpha\in\C\setminus\{0\}$,
+  $\beta\in\C$ and every invertible operator $S\in\B(H)$, the operator
+  $\alpha STS^{-1}+\beta I$ is transitive. Moreover, $T^*$ is transitive.
+\item\label{lem:elementary:ii} For every non-zero vector $u\in H$, the
+  vectors $u,Tu,T^2u,\ldots$ are linearly independent.
+\item\label{lem:elementary:iii} Let $\lambda\in\sigma(T)$ and
+  $A=T-\lambda I$. Then $A$ is transitive and injective, $A$ has dense
+  range, and $\ran A$ is not closed.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-A closed subspace \(M\) is invariant under \(T\) precisely when
-\(M^\perp\) is invariant under \(T^*\). An invertible similarity
-\(STS^{-1}\) takes the invariant subspaces of \(T\) to their images
-under \(S\), while \(T\) and \(aT+bI\) have exactly the same invariant
-subspaces. This proves~(i). For~(ii), note that a transitive \(T\)
-cannot be scalar, so \(T-\lambda I\ne0\). Its kernel and the closure
-of its range are invariant under \(T\), whence the former is zero and
-the latter is \(H\). If the range were also closed, \(T-\lambda I\)
-would be invertible by the bounded inverse theorem.
+\ref{lem:elementary:i} The closed invariant subspaces of $\alpha
+STS^{-1}+\beta I$ are precisely the images under $S$ of the closed
+invariant subspaces of~$T$. A closed subspace $M$ is invariant under $T^*$
+if and only if $M^\perp$ is invariant under~$T$.
+
+\ref{lem:elementary:ii} If $p(T)u=0$ for some non-zero polynomial $p$ of
+degree $k$, then $\spn\{u,Tu,\ldots,T^{k-1}u\}$ is a non-zero,
+finite-dimensional, and hence proper, invariant subspace of~$T$.
+
+\ref{lem:elementary:iii} By~\ref{lem:elementary:i}, $A$ is transitive. Since
+every closed subspace is invariant under a scalar multiple of the identity,
+$T$ is not of this form, so $A\ne0$. Hence $\ker A$ and
+$\overline{\ran A}$, which are closed and invariant under~$A$, are equal to
+$\{0\}$ and $H$, respectively. If $\ran A$ were closed, then $A$ would be
+bijective and hence invertible by the open mapping theorem, contradicting
+$\lambda\in\sigma(T)$.
 \end{proof}
 
-\section{Proof of Theorem~\ref{thm:unconditional}}\label{sec:category}
+\subsection{Category and coanalyticity}
+For the convenience of the reader, we include short proofs of the two known
+results mentioned in the Introduction.
 
-Eisner~\cite[Theorem~2.2]{eisner} proved that the unitary operators are
-comeagre in \((B_1,\mathrm{WOT})\). Every scalar unitary leaves each
-line invariant. For a non-scalar unitary, the spectral theorem provides
-a spectral projection distinct from \(0\) and \(I\), whose range is a
-non-trivial closed invariant subspace. Thus \(\mathscr{N}\) is meagre
-in \(B_1\). Since \(T\mapsto\rho T\) is a WOT-homeomorphism from
-\(B_1\) onto \(B_\rho\) preserving transitivity, the transitive
-operators in \(B_\rho\) likewise form a meagre set for every \(\rho>0\).
-
-For the descriptive assertion, we use the characterisation in the
-proof of~\cite[Corollary~3.3]{gmm}. For \(T\in B_1\),
-\[
- T\notin\mathscr{N}
- \quad\Longleftrightarrow\quad
- \exists\,x,y\in S_H\quad\forall\,j\geqslant0\quad
-                     \langle T^jx,y\rangle=0 .
-\]
-In one direction we choose unit vectors in a non-trivial closed
-invariant subspace and its orthogonal complement. In the other, the
-closed span of \(\{T^jx:j\geqslant0\}\) contains \(x\), is invariant
-under \(T\), and is orthogonal to \(y\). With the norm topology on
-\(S_H\) and SOT on \(B_1\), every map
-\((T,x,y)\mapsto\langle T^jx,y\rangle\) is continuous. This follows by
-induction on \(j\), using \(\|T\|\leqslant1\) for joint continuity of
-\((T,x)\mapsto Tx\). The simultaneous vanishing of the coefficients
-therefore defines a closed set for this product topology and a Borel
-set for the corresponding WOT product topology, by the equality of the
-Borel structures established in Section~\ref{sec:preliminaries}. Its
-projection \(B_1\setminus\mathscr{N}\) is analytic. Consequently
-\(\mathscr{N}\) is coanalytic, as required.
-
-\begin{remark}
-Category on the whole of \(\mathscr{B}(H)\) behaves differently. Each
-\(B_n\) is WOT-closed and has empty WOT-interior. In fact, a basic
-WOT-neighbourhood of \(A\) imposes conditions of the form
-\(\lvert\langle(T-A)x_i,y_i\rangle\rvert<\varepsilon\) for finitely
-many pairs \(x_i,y_i\). Take a non-zero rank-one operator \(K\)
-annihilating the span of the \(x_i\). The neighbourhood then contains
-\(A+tK\) for every \(t\in\mathbb C\), and hence contains operators of
-arbitrarily large norm. As \(\mathscr{B}(H)=\bigcup_{n\geqslant1}B_n\),
-the whole space is meagre in itself and every subset is meagre. On the
-WOT-compact balls the Baire category theorem applies.
-\end{remark}
-
-\section{Proof of Theorem~\ref{thm:existence}}\label{sec:density-hardness}
-
-We use only the existence of one transitive operator, supplied by~\cite[Theorem~1.1]{tower}. Hadwin,
-Nordgren, Radjavi and Rosenthal~\cite[Theorem~1 and Remark~2(c)]{hadwin}
-proved that the similarity orbit of a transitive operator is SOT-dense
-in \(\mathscr{B}(H)\). Indeed, their theorem applies to every operator
-which is not the sum of a scalar and a finite-rank operator, and a
-transitive operator has this property. We shall allow non-zero scalar
-multiples of similarities in order to approximate both an operator and
-its adjoint inside a prescribed ball.
-
-\begin{proposition}\label{prop:bounded-strong-star-density}
-Let \(T\in\mathscr{B}(H)\) be transitive and let \(\rho>0\). The
-operators \(aSTS^{-1}\) with \(a\ne0\), \(S\) invertible and
-\(\|aSTS^{-1}\|\leqslant\rho\) are \(\mathrm{SOT}^*\)-dense in \(B_\rho\).
+\begin{proposition}[Eisner; Grivaux--Matheron--Menet]\label{prop:known}
+The set $\Ntr$ is meagre and coanalytic in $(B_1,\WOT)$. Consequently, the
+contractions which have a non-trivial closed invariant subspace form a
+comeagre, analytic subset of $(B_1,\WOT)$.
 \end{proposition}
 
 \begin{proof}
-Let \(\mathcal O_T\) be the set of all non-zero scalar multiples of
-operators similar to \(T\). We first show that its norm closure contains
-every finite-rank nilpotent. Given \(u\ne0\), the vectors \(T^ju\)
-\((j\geqslant0)\) are linearly independent, since a polynomial relation
-would give a non-zero finite-dimensional invariant subspace. We may
-therefore select disjoint finite segments of this orbit of any prescribed
-lengths \(\ell_1+1,\ldots,\ell_q+1\). An isomorphism taking these vectors,
-in their prescribed order, to an orthonormal family
-\((e_{i,j})_{1\leqslant i\leqslant q,\ 0\leqslant j\leqslant\ell_i}\)
-extends to a bounded invertible operator on \(H\) by using a unitary
-between the orthogonal complements of the two finite-dimensional
-spaces. For the resulting operator \(T'\) similar to \(T\), we have
-\(T'e_{i,j}=e_{i,j+1}\) for \(j<\ell_i\).
+Eisner~\cite[Theorem~2.2]{eisner} has shown that the unitary operators form
+a comeagre subset of $(B_1,\WOT)$. Every unitary operator $U$ on $H$ has a
+non-trivial closed invariant subspace: if $U$ is a scalar multiple of the
+identity, then every one-dimensional subspace is invariant, whereas otherwise
+$\sigma(U)$ contains at least two points, so that the spectral theorem
+provides a projection $P\notin\{0,I\}$ which commutes with~$U$, and then
+$P(H)$ is invariant under~$U$. Hence $\Ntr$ is meagre.
 
-Let \(J\) agree with \(T'\) on these non-terminal vectors and be zero on
-the orthogonal complement of their span. For \(0<s<1\), define an
-invertible contraction \(\Delta_s\) by
-\(\Delta_s e_{i,j}=s^{\ell_i-j}e_{i,j}\), taking \(\Delta_s=I\) on the
-orthogonal complement of the entire family. Then
-\(s\Delta_sT'\Delta_s^{-1}\) agrees with \(J\) on the non-terminal
-vectors. On the orthogonal complement of their span, \(\Delta_s^{-1}\)
-is the identity and \(J\) vanishes, whence
+To see that $\Ntr$ is coanalytic, we follow~\cite[proof of
+Corollary~3.3]{gmm}. Let $S_H$ denote the unit sphere of $H$ with the norm
+topology. An operator $T$ has a non-trivial closed invariant subspace if and
+only if there are $x,y\in S_H$ such that $\langle T^jx,y\rangle=0$ for every
+$j\geqslant0$. Indeed, if such vectors exist, then the closed linear span of
+$\{T^jx:j\geqslant0\}$ is a closed invariant subspace which contains $x\ne0$
+and is orthogonal to $y\ne0$; conversely, we may take $x$ in a non-trivial
+closed invariant subspace and $y$ in its orthogonal complement. Since
+multiplication is jointly SOT-continuous on bounded sets, the set
 \[
- \bigl\|s\Delta_sT'\Delta_s^{-1}-J\bigr\|\leqslant s\|T'\|.
+  \bigl\{(T,x,y)\in B_1\times S_H\times S_H:\langle
+  T^jx,y\rangle=0\ \text{for every}\ j\geqslant0\bigr\}
 \]
-It follows that \(\overline{\mathcal O_T}^{\|\cdot\|}\) contains the
-orthogonal sums of these Jordan blocks, extended by zero. The same closure
-is invariant under similarities. For a finite-rank nilpotent \(N\),
-the finite-dimensional space \(\operatorname{ran}N+\operatorname{ran}N^*\)
-reduces \(N\), which vanishes on its orthogonal complement. Jordan
-normal form on this space gives the claim for \(N\ne0\), while zero is
-the norm limit of \(sT\) as \(s\downarrow0\).
-
-It remains to approximate an arbitrary \(A\in B_\rho\) by finite-rank
-nilpotents in the same ball. The \(\mathrm{SOT}^*\)-density of
-nilpotent contractions was proved by Grivaux and Matheron~\cite[Proposition~4.6]{gm}.
-For the finite-rank approximation, let \(x_1,\ldots,x_q\in H\) and
-take a finite-dimensional subspace \(L\) containing \(x_i,Ax_i,A^*x_i\)
-for every \(i\). Set \(C=P_LA|_L\), where \(P_L\) is the orthogonal
-projection onto \(L\). Let \(J_m\) be the forward nilpotent shift on
-\(\mathbb C^m\) and \(v_m=m^{-1/2}(1,\ldots,1)\). We have
-\[
- \|J_m v_m-v_m\|=\|J_m^*v_m-v_m\|=m^{-1/2}.
-\]
-We may embed \(L\otimes\mathbb C^m\) isometrically in \(H\) so that
-\(u\otimes v_m\) is identified with \(u\) for every \(u\in L\).
-Extend \(C\otimes J_m\) by zero on the orthogonal complement of the
-embedded space to obtain a nilpotent \(N_m\in B_\rho\). Since
-\(Cx_i=Ax_i\) and \(C^*x_i=A^*x_i\),
-\[
- \|(N_m-A)x_i\|\leqslant \rho\|x_i\|/\sqrt m,\qquad
- \|(N_m^*-A^*)x_i\|\leqslant \rho\|x_i\|/\sqrt m .
-\]
-Finally, if \(S_j\in\mathcal O_T\) tends in norm to a finite-rank
-nilpotent \(N\in B_\rho\), the operators
-\(\min\{1,\rho/\|S_j\|\}S_j\) belong to \(\mathcal O_T\cap B_\rho\)
-and still tend in norm to \(N\). This proves the asserted density.
+is closed in $(B_1,\SOT)\times S_H\times S_H$. The Borel $\sigma$-algebras
+of $(B_1,\SOT)$ and $(B_1,\WOT)$ coincide, because both topologies are
+Polish and the identity map $(B_1,\SOT)\to(B_1,\WOT)$ is a continuous
+bijection~\cite[Theorem~15.1]{kechris}. Hence $B_1\setminus\Ntr$ is the
+projection of a Borel subset of $(B_1,\WOT)\times S_H\times S_H$, and is
+therefore analytic.
 \end{proof}
 
-\begin{proposition}\label{prop:hardness}
-The set \(\mathscr{N}\) is \(\boldsymbol{\Pi}^0_3\)-hard in
-\((B_1,\mathrm{WOT})\), and does not belong to \(\boldsymbol{\Sigma}^0_3\).
-\end{proposition}
-
-\begin{proof}
-Let \(P_3\) consist of all arrays in \(2^{\mathbb N\times\mathbb N}\)
-in which each row contains only finitely many ones. This set is
-\(\boldsymbol{\Pi}^0_3\)-complete for the product topology by
-\cite[Section~23.A, p.~179]{kechris}. We shall construct, for each
-array \(\omega\), a contraction \(B_\omega\) which is transitive
-precisely when \(\omega\in P_3\).
-
-Choose \(T_0\in\mathscr{N}\), let \(\lambda\in\sigma(T_0)\), and put
-\(A=T_0-\lambda I\). By Lemma~\ref{lem:transitive-basic}, the operator
-\(A\) is transitive and injective, with dense non-closed range.
-We choose inductively an orthonormal sequence
-\((e_n)_{n\geqslant1}\) in \(\operatorname{ran}A^*\) satisfying
-\(\|Ae_n\|\leqslant8^{-n}\). For this purpose, let \(G\) be the span
-of the vectors already chosen. If \(A\) were bounded below on
-\(G^\perp\), then \(A(G^\perp)\) would be closed and hence so would
-\(\operatorname{ran}A=A(G^\perp)+A(G)\), since \(A(G)\) is
-finite-dimensional. There are therefore unit vectors in \(G^\perp\)
-on which \(A\) is arbitrarily small. Moreover, \(\operatorname{ran}A^*\)
-is dense in \(H\) by injectivity of \(A\), and \(G\subseteq\operatorname{ran}A^*\).
-Subtracting the orthogonal projection onto \(G\) shows that
-\(\operatorname{ran}A^*\cap G^\perp\) is dense in \(G^\perp\), so
-approximation followed by normalisation now gives \(e_n\).
-Let \(K=\overline{\operatorname{span}}\{e_n:n\geqslant1\}\) and take
-\(f_n\in H\) with \(A^*f_n=e_n\).
-
-Fix a bijection \(\pi\colon\mathbb N\times\mathbb N\to\mathbb N\)
-such that \(\pi(i,j)<\pi(i,j+1)\) for all \(i,j\), for example
-\[
- \pi(i,j)=\frac{(i+j-2)(i+j-1)}{2}+i .
-\]
-Call an index \(n\) marked when \(\omega(\pi^{-1}(n))=1\). For a marked
-\(n\), its successor and predecessor, if present, are the next and
-previous marked indices in its row. Define \(W_\omega e_n=e_j\)
-when \(j\) is the successor of \(n\), and put \(W_\omega e_n=0\) when
-\(n\) is unmarked or has no successor. Together with \(W_\omega=0\)
-on \(K^\perp\), this defines a partial isometry because its distinct
-non-zero basis images are orthonormal. Put \(X_\omega=I-2W_\omega\).
-For each \(n\), \(W_\omega^*e_n\) depends only on the array entries
-of index at most \(n\). Since \(W_\omega^*\) vanishes on \(K^\perp\)
-and \(\|W_\omega^*\|\leqslant1\), it follows by approximation that
-\(\omega\mapsto X_\omega^*\) is SOT-continuous. In particular,
-\(\omega\mapsto X_\omega\) is WOT-continuous and
-\(\|X_\omega\|\leqslant3\).
-
-If \(n_0,n_1,\ldots\) are all the marked indices of a
-row containing infinitely many ones, in increasing order, then
-\(\sum_{j\geqslant0}2^{-j}e_{n_j}\in\ker X_\omega^*\).
-On a row with finitely many marks the equation \(X_\omega^*u=0\)
-forces the last marked coordinate to vanish and then, successively,
-all its predecessors to vanish. The same equation gives zero at every
-unmarked coordinate and on \(K^\perp\). We have proved that
-\begin{equation}\label{eq:complexity-dense}
-  \overline{\operatorname{ran}X_\omega}=H
-  \quad\Longleftrightarrow\quad \omega\in P_3 .
-\end{equation}
-
-Our next step is to factor \(A\) through \(X_\omega\). Put
-\[
-  h_{\omega,n}=\sum_{j=0}^{n-1}2^j(W_\omega^*)^j e_n .
-\]
-As each predecessor has a smaller index, \((W_\omega^*)^n e_n=0\)
-and hence \(X_\omega^*h_{\omega,n}=e_n\).
-Since \(h_{\omega,n}-e_n\) is a linear combination of
-\(e_1,\ldots,e_{n-1}\), induction shows that the \(h_{\omega,n}\)
-span a dense subspace of \(K\). Define
-\[
- Z_\omega z=Az+\sum_{n\geqslant1}
-                    \langle z,h_{\omega,n}-e_n\rangle Ae_n .
-\]
-Each summand depends only on finitely many coordinates of \(\omega\) and
-has operator norm at most \(2^n8^{-n}\). Thus the series converges
-uniformly in operator norm, \(\omega\mapsto Z_\omega\) is norm-continuous,
-and \(\|Z_\omega\|\leqslant\|A\|+1/3\).
-For each \(i\) we have
-\(\langle X_\omega e_i,h_{\omega,n}\rangle=\delta_{in}\). Since
-\(X_\omega e_i\) is a finite linear combination of the \(e_j\),
-substitution in the series yields
-\[
-  Z_\omega X_\omega e_i
-  =AX_\omega e_i+Ae_i-
-        \sum_{n\geqslant1}\langle X_\omega e_i,e_n\rangle Ae_n
-  =Ae_i .
-\]
-On \(K^\perp\), \(X_\omega=I\) and \(Z_\omega=A\), so
-\(Z_\omega X_\omega=A\) on \(H\).
-Moreover, \(\langle Ae_i,f_n\rangle=\delta_{in}\) gives
-\(\langle Z_\omega z,f_n\rangle=\langle z,h_{\omega,n}\rangle\).
-If \(Z_\omega z=0\), density of the span of the \(h_{\omega,n}\)
-in \(K\) forces \(z\in K^\perp\), whence \(Az=Z_\omega z=0\). Thus
-\(Z_\omega\) is injective.
-
-Reversing the factors and scaling, we obtain the contraction
-\[
-  B_\omega=(3\|A\|+1)^{-1}X_\omega Z_\omega .
-\]
-Its WOT-continuous dependence on \(\omega\) follows from the norm
-continuity of \(Z_\omega\) and the WOT continuity and uniform boundedness of
-\(X_\omega\). If \(\operatorname{ran}X_\omega\) is not dense, its closure
-is a proper closed \(B_\omega\)-invariant subspace, which is non-zero
-since \(Z_\omega X_\omega=A\ne0\). Conversely, suppose
-\(\operatorname{ran}X_\omega\) is dense and let \(M\ne\{0\}\) be closed
-and invariant under \(B_\omega\). The space \(\overline{Z_\omega M}\)
-is non-zero by injectivity of \(Z_\omega\), and is invariant under \(A\)
-because \(AZ_\omega=Z_\omega(X_\omega Z_\omega)\). Transitivity of
-\(A\) gives \(\overline{Z_\omega M}=H\), so
-\[
- M\supseteq\overline{X_\omega Z_\omega M}
-   \supseteq \overline{X_\omega H}=H .
-\]
-In view of~\eqref{eq:complexity-dense}, we have shown that
-\(P_3=\{\omega:B_\omega\in\mathscr{N}\}\).
-
-Now let \(Y\) be any zero-dimensional Polish space and let
-\(P\in\boldsymbol{\Pi}^0_3(Y)\). Completeness of \(P_3\) gives a
-continuous map \(h\colon Y\to2^{\mathbb N\times\mathbb N}\) such that
-\(P=h^{-1}(P_3)\). The continuous map \(y\mapsto B_{h(y)}\) therefore
-reduces \(P\) to \(\mathscr{N}\), proving \(\boldsymbol{\Pi}^0_3\)-hardness.
-Finally \(P_3\notin\boldsymbol{\Sigma}^0_3\), and that class is
-closed under continuous preimages, so \(\mathscr{N}\notin\boldsymbol{\Sigma}^0_3\).
-\end{proof}
-
-Propositions~\ref{prop:bounded-strong-star-density} and~\ref{prop:hardness},
-together with Theorem~\ref{thm:unconditional}, prove
-Theorem~\ref{thm:existence}.
-
-\begin{remark}
-The same construction shows that \(\mathscr{N}\) is also
-\(\boldsymbol{\Pi}^0_3\)-hard when \(B_1\) carries SOT. Indeed, the map
-\(\omega\mapsto B_\omega^*=(3\|A\|+1)^{-1}Z_\omega^*X_\omega^*\) is
-SOT-continuous, and Lemma~\ref{lem:transitive-basic}(i) gives
-\(B_\omega^*\in\mathscr{N}\) exactly when \(B_\omega\in\mathscr{N}\).
+\begin{remark}\label{rem:relative}
+It is essential that we work with the relative topology on a ball. Indeed,
+$(\B(H),\WOT)$ is meagre in itself, so that every subset of it is meagre.
+To see this, note that $\B(H)=\bigcup_{k\in\N}B_k$, where each $B_k$ is
+WOT-closed. Moreover, $B_k$ has empty WOT-interior: given a basic
+WOT-neighbourhood
+$\{T:|\langle(T-A)x_i,y_i\rangle|<\varepsilon\ (1\leqslant i\leqslant n)\}$
+of $A\in B_k$, choose a unit vector $u$ orthogonal to $x_1,\ldots,x_n$; then
+$A+c\langle\,\cdot\,,u\rangle u$ belongs to this neighbourhood for every
+$c>0$, but not to $B_k$ for $c>2k$.
 \end{remark}
 
-\section{Proof of Theorem~\ref{thm:spaceability}}\label{sec:space}
+\section{A weak-operator closed space of transitive
+operators}\label{sec:space}
 
-\subsection{The finite-dimensional construction and its parameters}
-We describe the additional information about a transitive operator used in
-this proof. If $t$ is a cyclic nilpotent of index $d$ on a $d$-dimensional
-Hilbert space, let $\mathscr J(t)=t^2\mathbb C[t]$ and let $\mathscr J_1(t)$
-be the closed unit ball of this ideal. Each $A\in\mathscr J_1(t)$ has a unique
-expression $A=t^2p_A(t)$ with $p_A(z)=\sum_{0\leqslant i<d-2}a_i z^i$,
-where an empty sum is zero. We put
-\[
- \Lambda(t)=\max\left\{1,\max_{A\in\mathscr J_1(t)}
-                    \sum_{0\leqslant i<d-2}(i+1)|a_i|\right\}.
-\]
-This maximum is finite by compactness.
+\subsection{The construction of~\cite{anthropic}}
+For an integer $D\geqslant3$, let $(\bfe_0,\ldots,\bfe_{D-1})$ denote the
+standard orthonormal basis of $\C^D$, which we call the \emph{slot vectors},
+and let $J_D\in\B(\C^D)$ be the forward shift, given by
+$J_D\bfe_j=\bfe_{j+1}$ for $j<D-1$ and $J_D\bfe_{D-1}=0$. We write $P_0$ and
+$P_{D-1}$ for the orthogonal projections onto $\C\bfe_0$ and $\C\bfe_{D-1}$,
+respectively, $\Theta_D=J_D^{D-1}$ for the rank-one partial isometry which
+maps $\bfe_0$ to $\bfe_{D-1}$, and $\rho_D=(\bfe_0+\bfe_{D-1})/\sqrt2$.
 
-\begin{proposition}\label{prop:tower}
-There are finite-dimensional Hilbert spaces $K_n$, cyclic nilpotent
-contractions $t_n$ on $K_n$ with cyclic vectors $e^{(n)}$, and positive
-numbers $\tau_n,\mu_n$ with the following properties. Initially
-$K_0=\mathbb C$, $t_0=0$, $e^{(0)}=1$, $\tau_0=1/2$ and $\mu_0=1$.
-At stage $n\geqslant1$, write $t=t_{n-1}$, $d=\dim K_{n-1}$ and $\tau=\tau_n$.
-\begin{enumerate}
-\item[(i)] After the preceding stages one may impose any finite list of
-positive upper bounds on $\tau$, in addition to
-\[
- \tau\leqslant\tau_{n-1}/2,\qquad
- 24\Lambda(t)\tau\leqslant 2^{-n-3}\min_{0\leqslant i<n}\mu_i.
-\]
-After $\tau$ has been fixed one may choose any sufficiently large
-integer $D=D_n\geqslant2d+1$. The next space is
-$K_n=K_{n-1}\otimes\mathbb C^D$, of dimension $d_n=dD$. The embedding
-of $K_{n-1}$ sends $v$ to $v\otimes(e_0+e_{D-1})/\sqrt2$, where
-$(e_j)_{j=0}^{D-1}$ is the standard basis of $\mathbb C^D$.
-\item[(ii)] There are multipliers $u_0=-1$, $u_{D-1}=1$, with
-$|u_j|\leqslant\tau\leqslant1$ at the intermediate indices, satisfying
-$\prod_{j=0}^{D-1}(1-u_jz)\equiv1\pmod{z^d}$.
-Let $L_D$ be the forward truncated shift on $\mathbb C^D$ and let
-$\Pi_-,\Pi_+$ be the projections in $K_n$ onto the first and last
-copies of $K_{n-1}$. Put
-\[
- x=t\otimes I,\qquad y=t\otimes\operatorname{diag}(u_j)+\tau I\otimes L_D,
- \qquad Z=x(\Pi_+-\Pi_-).
-\]
-Then $xy=yx$, $\|y\|\leqslant2$, and for $S=t_n$ and some
-$\varepsilon_n>0$ we have
-\[
-   \|S-x\|\leqslant\tau,\qquad \|y-Z\|\leqslant2\tau,\qquad
-   S^d=\varepsilon_n y .
-\]
-With $e^{(n)}=e^{(n-1)}\otimes e_0$, the vectors
-$g_{ij}=x^iy^je^{(n)}$ ($0\leqslant i<d$, $0\leqslant j<D$) form a
-basis. In the ordering $i+dj$, $S$ sends a basis vector to its successor
-with coefficient $1$ if $i<d-1$ and $\varepsilon_n$ if $i=d-1$.
-It annihilates the last vector.
-\item[(iii)] For $v\in K_n$ let $W_-v=\sqrt2\,v_0$ and
-$W_+v=\sqrt2\,v_{D-1}$. If $\|v\|,\|w\|\leqslant2$ and
-$\min\{\|W_-v\|,\|W_+w\|\}\geqslant1/2$, there is an $A\in\mathscr J_1(S)$
-with $\operatorname{Re}\langle Av,w\rangle\geqslant\mu_n$.
-For any $A_-,A_+\in\mathscr J_1(t)$ there is $G\in\mathscr J_1(S)$ with
-\[
- \|G-\operatorname{diag}(A_-,0,\ldots,0,A_+)\|\leqslant24\Lambda(t)\tau.
-\]
-\item[(iv)] Identify $H$ with the completion of $\bigcup_n K_n$ under
-the indicated embeddings. For each operator $A$ on $K_n$, let $\widehat A$
-be its ampliation to $H$ obtained by tensoring with the identity at every
-subsequent level. The operators $\widehat t_n$ converge in norm to a
-transitive contraction $T$, and $\|T-\widehat t_n\|\leqslant2\tau_{n+1}$.
+\begin{proposition}[{\cite[Lemmas~3.1--3.2 and Sections~4--5]{anthropic}}]\label{prop:blocks}
+Put $K_0=\C$, $d_0=1$ and $t_0=0$. The construction of~\cite{anthropic}
+is recursive: at each stage $n\in\N$, it takes as its input the data produced at the stages
+$1,\ldots,n-1$, including a cyclic nilpotent contraction $t=t_{n-1}$ of order
+$d=d_{n-1}=\dim K_{n-1}$ on $K_{n-1}$, and produces a tolerance
+$\tau_n\in(0,1]$, an integer $D=D_n\geqslant2d+1$, scalars
+$u_0,\ldots,u_{D-1}$, a number $\varepsilon_n>0$ and an operator $t_n$ on
+$K_n=K_{n-1}\otimes\C^D$ with the following properties.
+\begin{enumerate}[label=\textup{(P\arabic*)}]
+\item\label{H:freedom} \emph{Order of choices.} The tolerance $\tau_n$ is chosen first, subject
+  to finitely many inequalities of the form $\tau_n\leqslant\theta$, where
+  $\theta>0$ depends only on the data produced at the stages
+  $1,\ldots,n-1$; any finite number of additional inequalities of this
+  form may be imposed. Then $D_n$, $u_0,\ldots,u_{D-1}$, $\varepsilon_n$
+  and $t_n$ are chosen. Moreover, $D_n$ may be replaced by any larger
+  integer (see Lemma~\ref{lem:padding} below).
+\item\label{H:multipliers} $u_0=-1$, $u_{D-1}=1$ and $|u_j|\leqslant\tau_n$
+  for $0<j<D-1$.
+\item\label{H:perturbation} Let $x=t\otimes I$ and
+  $y=t\otimes\diag(u_0,\ldots,u_{D-1})+\tau_nI\otimes J_D$, regarded as
+  operators on $K_n$. Then $t_n$ is a contraction, $\|t_n-x\|\leqslant\tau_n$
+  and $t_n^d=\varepsilon_ny$.
+\item\label{H:basis} Let $\xi$ be a cyclic vector for $t$. The vectors
+  $\zeta_{i,j}=x^iy^j(\xi\otimes\bfe_0)$, where $0\leqslant i<d$ and
+  $0\leqslant j<D$, form a basis of $K_n$, and
+  \[
+    t_n\zeta_{i,j}=\zeta_{i+1,j}\ (i<d-1),\qquad
+    t_n\zeta_{d-1,j}=\varepsilon_n\zeta_{0,j+1}\ (j<D-1),\qquad
+    t_n\zeta_{d-1,D-1}=0.
+  \]
+  In particular, $t_n$ is a cyclic nilpotent operator of order $d_n=dD$.
+\item\label{H:transitive} \emph{Transitivity.} Identify $K_{n-1}$ with a
+  subspace of $K_n$ via the isometry $v\mapsto v\otimes\rho_{D_n}$, and let
+  $H$ be the completion of $\bigcup_{n\geqslant0}K_n$. If the tolerances
+  $\tau_n$ satisfy the inequalities required in~\cite{anthropic}, then the
+  ampliations
+  $\widehat{t_n}$ defined below converge in operator norm to a transitive
+  contraction $T\in\B(H)$.
 \end{enumerate}
 \end{proposition}
 
+Here, for $A\in\B(K_n)$, the \emph{ampliation} $\widehat A\in\B(H)$ is the
+unique bounded operator which acts as
+$A\otimes I_{\C^{D_{n+1}}\otimes\cdots\otimes\C^{D_k}}$ on $K_k$ for every
+$k\geqslant n$; these operators are compatible with the embeddings, so
+$\widehat A$ is well defined, and $\|\widehat A\|=\|A\|$. The map
+$A\mapsto\widehat A$ is a unital algebra homomorphism, and
+$\widehat{A\otimes I}=\widehat A$. The space $H$ is separable and
+infinite-dimensional.
+
+In~\cite{anthropic}, the number of slots and the multipliers are provided
+by~\cite[Lemma~3.1]{anthropic}, which yields an integer $D\geqslant2d+1$ and
+scalars $u_0,\ldots,u_{D-1}$ satisfying~\ref{H:multipliers} together with
+the identity
+\begin{equation}\label{eq:product}
+  \prod_{j=0}^{D-1}(1-u_jz)\equiv1\pmod{z^d},
+\end{equation}
+and the remainder of the construction at stage $n$ uses only these
+properties of the multipliers. The explicit value of $D$ produced in the
+proof of~\cite[Lemma~3.1]{anthropic} is not suitable for our purposes,
+because we shall require $D_n$ to satisfy certain divisibility conditions.
+The final clause of~\ref{H:freedom} is therefore justified by the following
+elementary observation.
+
+\begin{lemma}\label{lem:padding}
+Let $d,D\in\N$ with $D\geqslant2d+1$, let $\tau>0$, and let
+$u_0,\ldots,u_{D-1}\in\C$ satisfy $u_0=-1$, $u_{D-1}=1$, $|u_j|\leqslant\tau$
+for $0<j<D-1$, and~\eqref{eq:product}. For every integer $D'\geqslant D$,
+the scalars $u_0',\ldots,u_{D'-1}'$ given by $u_j'=u_j$ for $j<D-1$,
+$u_j'=0$ for $D-1\leqslant j<D'-1$ and $u_{D'-1}'=1$ have the same
+properties, with $D'$ in place of~$D$.
+\end{lemma}
+
 \begin{proof}
-Lemma~\ref{lem:step} in Appendix~\ref{app:finite} constructs the next
-block after $\tau$ has been chosen. Inserting zero multipliers before
-the last endpoint preserves the polynomial congruence, and the two
-estimates in~\textup{(iii)} hold for the resulting block with its own
-positive constant $\mu_n$. Appendix~\ref{app:limit} proves that the
-bounds in~\textup{(i)} suffice for convergence and transitivity, including
-when the dimensions and additional bounds are chosen inductively.
+The only property which is not immediate is~\eqref{eq:product}, and it
+holds because $\prod_{j=0}^{D'-1}(1-u_j'z)$ is obtained from
+$\prod_{j=0}^{D-1}(1-u_jz)$ by inserting $D'-D$ factors equal to~$1$.
 \end{proof}
 
-We start with $d_0=1$. At stage $n$ we take $D_n$ divisible by $2$ and
-by each previously defined $m_j$ ($1\leqslant j<n$), and then set
-$m_n=d_n-1$. Thus every $m_n$ is odd and positive
-($d_1\geqslant4$), and $m_j\mid d_{n-1}$ for $n\geqslant j+2$.
+By~\ref{H:perturbation}, $\|\widehat{t_n}-\widehat{t_{n-1}}\|=
+\|t_n-x\|\leqslant\tau_n$. Since $\tau_{n+1}\leqslant\tau_n/2$ (this is one of the conditions imposed
+in~\cite{anthropic}, and we include it in~\ref{C:tau} below), we obtain
+\begin{equation}\label{eq:T-tn}
+  \|T-\widehat{t_n}\|\leqslant\sum_{k>n}\tau_k\leqslant2\tau_{n+1}
+  \qquad(n\geqslant0).
+\end{equation}
 
-\subsection{The normalised top powers}
-For $j\geqslant1$, let $J_j$ be the matrix unit on $\mathbb C^{D_j}$
-which maps the first coordinate vector to the last and annihilates the
-orthogonal complement of the first coordinate line. We put
+\subsection{The top powers of the blocks}
+
+\begin{lemma}\label{lem:top-power}
+Let $n\in\N$, and use the notation of Proposition~\ref{prop:blocks} at
+stage~$n$. Then $y^D=0$ and
 \[
- c_j=\|t_j^{m_j}\|,\qquad b_j(z)=z^{m_j}/c_j,\qquad
- A_j=\widehat{b_j(t_j)}.
+  t_n^{dD-1}=(\varepsilon_n\tau_n)^{D-1}\,t^{d-1}\otimes\Theta_D.
 \]
-Cyclicity and nilpotence of index $d_j$ give $c_j>0$.
+\end{lemma}
 
-\begin{lemma}\label{lem:model}
-For every $j\geqslant1$ we have $b_j(t_j)=J_1\otimes\cdots\otimes J_j$.
-Furthermore, for all scalars $a_1,\ldots,a_N$,
-\begin{equation}\label{eq:spaceability-basis}
- \Big(\sum_{j=1}^N |a_j|^2\Big)^{1/2}
- \leqslant \Big\|\sum_{j=1}^N a_jA_j\Big\|
- \leqslant 2\Big(\sum_{j=1}^N |a_j|^2\Big)^{1/2}.
+\begin{proof}
+Since $t_n$ is nilpotent of order $dD$ and $t_n^d=\varepsilon_ny$, we have
+$y^D=\varepsilon_n^{-D}t_n^{dD}=0$. Order the basis $(\zeta_{i,j})$ by the
+index $i+dj\in\{0,\ldots,dD-1\}$. By~\ref{H:basis}, $t_n$ maps each basis
+vector to a positive multiple of its successor in this order, the factor
+being $\varepsilon_n$ exactly when $i$ passes from $d-1$ to $0$, and it
+annihilates the last basis vector. Hence
+$t_n^{dD-1}\zeta_{0,0}=\varepsilon_n^{D-1}\zeta_{d-1,D-1}$, while
+$t_n^{dD-1}$ annihilates every other basis vector. The operators $x$ and
+$y$ commute, so that $x^{d-1}y^{D-1}\zeta_{0,0}=\zeta_{d-1,D-1}$, while for
+$(i,j)\ne(0,0)$ we have
+$x^{d-1}y^{D-1}\zeta_{i,j}=x^{d-1+i}y^{D-1+j}(\xi\otimes\bfe_0)=0$ because
+$x^d=0$ and $y^D=0$. Consequently
+$t_n^{dD-1}=\varepsilon_n^{D-1}x^{d-1}y^{D-1}$.
+
+Now, writing $\Delta=I\otimes\diag(u_0,\ldots,u_{D-1})$, we have
+\[
+  y=x\Delta+\tau_n(I\otimes J_D),
+\]
+and $x$ commutes with both $\Delta$ and $I\otimes J_D$.
+Expanding $y^{D-1}$ as a sum of products of $D-1$ factors, we see that every
+product containing at least one factor of the first kind is of the form $xZ$
+for some operator $Z$ commuting with $x$, and is therefore annihilated by
+multiplication by $x^{d-1}$, because $x^d=0$. Hence
+\[
+  x^{d-1}y^{D-1}=\tau_n^{D-1}x^{d-1}(I\otimes J_D^{D-1})=
+  \tau_n^{D-1}t^{d-1}\otimes\Theta_D.\qedhere
+\]
+\end{proof}
+
+For $n\in\N$, put
+\[
+  m_n=d_n-1,\qquad c_n=\|t_n^{m_n}\|,\qquad
+  b_n(z)=\frac{z^{m_n}}{c_n}\qquad\text{and}\qquad
+  E_n=\widehat{b_n(t_n)}.
+\]
+Here $c_n>0$ because $t_n$ is nilpotent of order exactly~$d_n$.
+
+\begin{corollary}\label{cor:top-power}
+For each $n\in\N$, under the identification
+$K_n=\C\otimes\C^{D_1}\otimes\cdots\otimes\C^{D_n}$, we have
+$b_n(t_n)=1\otimes\Theta_{D_1}\otimes\cdots\otimes\Theta_{D_n}$.
+\end{corollary}
+
+\begin{proof}
+Since $m_n=d_{n-1}D_n-1$ and $m_{n-1}=d_{n-1}-1$,
+Lemma~\ref{lem:top-power} gives
+\[
+  t_n^{m_n}=(\varepsilon_n\tau_n)^{D_n-1}\,t_{n-1}^{m_{n-1}}\otimes
+  \Theta_{D_n},
+\]
+where $t_0^{m_0}=t_0^0=1$. By induction, $t_n^{m_n}$ is a
+positive multiple of $1\otimes\Theta_{D_1}\otimes\cdots\otimes\Theta_{D_n}$,
+an operator of norm one, and the conclusion follows.
+\end{proof}
+
+\begin{lemma}\label{lem:model-basis}
+For all $N\in\N$ and $a_1,\ldots,a_N\in\C$, we have
+\begin{equation}\label{eq:model-basis}
+  \Bigl(\sum_{j=1}^N|a_j|^2\Bigr)^{1/2}
+  \leqslant\Bigl\|\sum_{j=1}^Na_jE_j\Bigr\|
+  \leqslant2\Bigl(\sum_{j=1}^N|a_j|^2\Bigr)^{1/2}.
 \end{equation}
 \end{lemma}
-\begin{proof}
-At stage $j$ write $t=t_{j-1}$, $d=d_{j-1}$, $D=D_j$,
-$S=t_j$, $x=t\otimes I$, $\varepsilon=\varepsilon_j$ and $\tau=\tau_j$.
-In the basis $x^iy^l e^{(j)}$ from Proposition~\ref{prop:tower},
-$S^{dD-1}$ and $\varepsilon^{D-1}x^{d-1}y^{D-1}$ agree on the first
-basis vector, and both annihilate every subsequent one. For the latter
-operator this follows from $xy=yx$, $x^d=0$ and
-$y^D=\varepsilon^{-D}S^{dD}=0$. In the expansion of $x^{d-1}y^{D-1}$,
-each word containing the diagonal term $t\otimes\operatorname{diag}(u_i)$
-of $y$ has a factor $t^d$ on $K_{j-1}$ and vanishes. The remaining word
-uses only the shift term $\tau I\otimes L_D$, so that
-\[
- S^{dD-1}=(\varepsilon\tau)^{D-1}t^{d-1}\otimes J_j.
-\]
-The scalar is positive. Division by the norm and induction, starting
-with $t_0^0=I$ on $K_0=\mathbb C$, prove the tensor formula.
 
-For the lower bound in~\eqref{eq:spaceability-basis}, we apply the sum
-at level $N$ to the tensor of the first coordinate vectors. The images
-under the $N$ summands are orthogonal and have norms $|a_1|,\ldots,|a_N|$.
-For the upper bound we work at level $N+1$ and split each summand
-according as its $(j+1)$st input coordinate belongs to the first
-coordinate line or to its orthogonal complement. In the first sum
-the ranges are mutually orthogonal, since the first $j$ factors of
-the output lie in their last coordinate lines and the next factor
-lies in its first coordinate line. Its norm is therefore at most
-$\|(a_j)_{j=1}^N\|_2$. In the other sum the initial spaces are mutually
-orthogonal, since the first $j$ factors there lie in their first
-coordinate lines and the next lies in the orthogonal complement of its
-first coordinate line. If $P_{\mathrm{init},j}$ denotes the projection
-onto the corresponding initial space, then
+\begin{proof}
+Since ampliation is isometric, we may compute the norm at any level
+$k\geqslant N$. By Corollary~\ref{cor:top-power}, $E_j$ acts on $K_k$ as
+$1\otimes\Theta_{D_1}\otimes\cdots\otimes\Theta_{D_j}\otimes
+I\otimes\cdots\otimes I$. We suppress the trivial factor $1$, and we write
+$\bfe_{\mathrm{last}}$ for the final slot vector in each factor.
+
+For the lower estimate, apply $\sum_ja_jE_j$ to
+$\bfe_0\otimes\cdots\otimes\bfe_0\in K_N$. The vectors
+$E_j(\bfe_0\otimes\cdots\otimes\bfe_0)=\bfe_{\mathrm{last}}^{\otimes j}
+\otimes\bfe_0^{\otimes(N-j)}$ for $1\leqslant j\leqslant N$ are orthonormal,
+because $\bfe_0\perp\bfe_{\mathrm{last}}$ in each factor.
+
+For the upper estimate, we work at level $N+1$. For $1\leqslant j\leqslant
+N$, let $R_j^0$ be the projection onto the vectors whose $(j+1)$st factor
+lies in $\C\bfe_0$, and let $R_j$ be the projection onto
+$(\C\bfe_0)^{\otimes j}\otimes(\C\bfe_0)^\perp\otimes
+\C^{D_{j+2}}\otimes\cdots\otimes\C^{D_{N+1}}$. Since $E_j$ vanishes unless
+the first $j$ factors lie in $\C\bfe_0$, we have
+$E_j=E_jR_j^0+E_jR_j$. The ranges of the operators $E_jR_j^0$ are
+mutually orthogonal, because for $j<j'$ the $(j+1)$st factor of a vector in
+the range of $E_jR_j^0$ lies in $\C\bfe_0$, whereas that of a vector in the
+range of $E_{j'}R_{j'}^0$ lies in $\C\bfe_{\mathrm{last}}$. Hence
 \[
- \sum_{j=1}^N |a_j|\,\|P_{\mathrm{init},j}u\|
- \leqslant \|(a_j)_{j=1}^N\|_2\,\|u\|.
+  \Bigl\|\sum_ja_jE_jR_j^0u\Bigr\|^2=\sum_j|a_j|^2\|E_jR_j^0u\|^2
+  \leqslant\sum_j|a_j|^2\,\|u\|^2.
 \]
-The upper bound follows, since ampliation preserves the norm.
+The projections $R_j$ are mutually orthogonal, because for $j<j'$ the
+$(j+1)$st factor of a vector in the range of $R_j$ is orthogonal to $\bfe_0$,
+whereas that of a vector in the range of $R_{j'}$ lies in $\C\bfe_0$. By the
+Cauchy--Schwarz inequality,
+\[
+  \Bigl\|\sum_ja_jE_jR_ju\Bigr\|\leqslant\sum_j|a_j|\,\|R_ju\|
+  \leqslant\Bigl(\sum_j|a_j|^2\Bigr)^{1/2}\|u\|.
+\]
+Adding these two estimates, we obtain the upper bound
+in~\eqref{eq:model-basis}.
 \end{proof}
 
-\subsection{Interpolation on the endpoint copies}
-At stage $n$ we write $t=t_{n-1}$, $d=d_{n-1}$, $x=t\otimes I$ and
-$S=t_n$. We denote the projections on $K_n$ onto the first and last
-copies of $K_{n-1}$ by $\Pi_-$ and $\Pi_+$, respectively. Their difference
-$\Sigma=\Pi_+-\Pi_-$ satisfies $Z=x\Sigma$, where $Z$ is the operator
-appearing in Proposition~\ref{prop:tower}. We shall use the ampliation
-$\mathsf E_n=\widehat{\Pi_-+\Pi_+}$ on $H$.
+\subsection{Polynomial interpolation on the endpoint slots}
 
 \begin{lemma}\label{lem:interpolation}
-Once the blocks through level $n-1$ have been chosen, there is a
-constant $C_n\geqslant1$ with the following property. Let
-$f=\sum_{i<n}a_i b_i$, where $|a_i|\leqslant1$, and suppose that the
-least index $j$ with $a_j\ne0$ satisfies $|a_j|\geqslant 1/n$ and
-$m_j\mid d$. For every polynomial $p$ of degree less than $d$,
-divisible by $z^{m_j+1}$ and satisfying $\|p(t)\|\leqslant1$, there
-is a polynomial $Q$ divisible by $z^2$ such that
-\begin{equation}\label{eq:spaceability-interpolation}
- \|Q(f(S))-p(x)(\Pi_-+\Pi_+)\|\leqslant C_n\tau_n.
+Let $n\geqslant2$, use the notation of Proposition~\ref{prop:blocks} at
+stage~$n$, and let $\mathscr A_n$ be the set of pairs $(f,p)$ of polynomials
+such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $f=\sum_{i<n}a_ib_i$, where $|a_i|\leqslant1$ for each $i$, and the
+  first non-zero coefficient $a_{j_0}$ satisfies $|a_{j_0}|\geqslant1/n$,
+  and $m_{j_0}$ is odd and divides $d$;
+\item $p$ has degree less than $d$, all of its terms have degree at least
+  $m_{j_0}+1$, and $\|p(t)\|\leqslant1$.
+\end{enumerate}
+Then there is a constant $C_n$, which depends only on $n$ and on
+$t_1,\ldots,t_{n-1}$, but not on $\tau_n$, $D_n$ or $\varepsilon_n$, with
+the following property: for each $(f,p)\in\mathscr A_n$, there is a
+polynomial $Q=Q_{f,p}$ with $Q(0)=Q'(0)=0$ such that
+\begin{equation}\label{eq:interpolation}
+  \bigl\|Q(f(t_n))-p(x)\bigl(I\otimes(P_0+P_{D-1})\bigr)\bigr\|
+  \leqslant C_n\tau_n.
 \end{equation}
-Once the block $S$ has been constructed, the degrees and coefficients of
-these polynomials $Q$ can be bounded uniformly in $f$ and $p$.
+Moreover, writing $Q_{f,p}(s)=\sum_{k\geqslant2}\beta_ks^k$, we have
+\[
+  \Gamma_n:=\sup\Bigl\{1+\sum_{k\geqslant2}k4^k|\beta_k|:(f,p)\in
+  \mathscr A_n\Bigr\}<\infty,
+\]
+where $\Gamma_n$ may depend on $\varepsilon_n$. If $\mathscr A_n=\varnothing$,
+we set $\Gamma_n=1$.
 \end{lemma}
+
 \begin{proof}
-Let $m=m_j$, $l=d/m$ and $f(z)=z^m h(z)$, so that $h(0)\ne0$.
-Put $w(z)=z h(z)^l$. For $m+1\leqslant r<d$, we consider the
-polynomials
-\[
- H_r(v,u)=\begin{cases}
-  u^r,&r\text{ even},\\
-  vu^{r-m},&r\text{ odd}.
- \end{cases}
-\]
-Each is even in $u$ and divisible by $u^2$, since $m$ is odd and
-$r-m\geqslant2$ when $r$ is odd. The lowest non-zero term of
-$H_r(f(z),w(z))$ has degree $r$. Its coefficient is $h(0)^{lr}$ for
-even $r$ and $h(0)^{1+l(r-m)}$ for odd $r$. Matching coefficients in
-increasing order gives a polynomial $\Psi(v,u)=\sum_r c'_rH_r(v,u)$
-with $\Psi(f(z),w(z))=p(z)\pmod {z^d}$. If there are no such indices
-$r$, then $p=\Psi=0$. For fixed $j$, the admissible coefficient tuples
-$(a_i)_{i<n}$ form a compact set on which $h(0)$ is bounded away from
-zero. The admissible coefficient tuples of $p$ are also compact, since
-evaluation at the cyclic nilpotent $t$ is injective on the polynomials
-of degree less than $d$. The triangular calculation of the $c'_r$ is
-continuous on these sets. As there are only finitely many $j$, all the
-coefficient bounds obtained here depend only on the preceding blocks.
+Let $(f,p)\in\mathscr A_n$, write $m=m_{j_0}$ and $\nu=d/m$. Since $m_i\geqslant m$
+for $i\geqslant j_0$, we can write $f(z)=z^mh(z)$, where
+$h(0)=a_{j_0}/c_{j_0}\ne0$. Put $w(z)=zh(z)^\nu$.
 
-By Proposition~\ref{prop:tower}, $S^d=\varepsilon_n y$ and
-$\|y-Z\|\leqslant2\tau_n$. In particular,
+We first work in the algebra $\C[z]/(z^d)$. For $m+1\leqslant k\leqslant
+d-1$, define
 \[
- W=\varepsilon_n^{-1}f(S)^l=y h(S)^l,
- \qquad \Sigma w(x)=Z h(x)^l.
+  \Psi_k(v,u)=
+  \begin{cases}
+    u^k&\text{if $k$ is even},\\
+    vu^{k-m}&\text{if $k$ is odd}.
+  \end{cases}
 \]
-Both $S$ and $x$ are contractions, $\|S-x\|\leqslant\tau_n$, and
-$\|y\|\leqslant2$. Telescoping the monomials of $f$ and of $h^l$
-therefore bounds $\|f(S)-f(x)\|$ and $\|W-\Sigma w(x)\|$ by fixed
-multiples of $\tau_n$. All four operators in these two differences are
-uniformly bounded. A further telescoping estimate for the finitely many
-monomials of $\Psi$ now gives
-\[
- \|\Psi(f(S),W)-\Psi(f(x),\Sigma w(x))\|\leqslant C_n\tau_n,
-\]
-where $C_n$ depends only on the compact coefficient sets described
-above, hence is independent of $D_n$, $\varepsilon_n$ and $\tau_n$.
-The operator $\Psi(f(x),\Sigma w(x))$ acts on each endpoint copy as
-$p(t)$ by evenness in $u$ and the identity $t^d=0$. It vanishes on all
-intermediate copies because $u^2$ divides $\Psi$. Taking
-$Q(z)=\Psi(z,\varepsilon_n^{-1}z^l)$ proves the estimate. This
-polynomial is divisible by $z^2$ and has the asserted uniform bounds
-after $\varepsilon_n$ has been fixed.
-\end{proof}
-
-\subsection{Choice of the tolerances and the closed linear span}
-After the stage-$n$ block has been constructed, the last assertion of
-Lemma~\ref{lem:interpolation} allows us to choose $\Gamma_n\geqslant1$
-so that every interpolant $Q(z)=\sum_{s\geqslant2}q_sz^s$ constructed
-there satisfies $1+\sum_{s\geqslant2}s4^s|q_s|\leqslant\Gamma_n$.
-We take $\Gamma_n=1$ if there are no admissible coefficient tuples.
-Put
-\[
- \beta_n=\sum_{i=1}^{n}m_i/c_i,\qquad
- \kappa_n=\frac{2^{-n-3}}{n\max_{1\leqslant j\leqslant n}\Gamma_j}.
-\]
-
-\begin{lemma}\label{lem:tolerances}
-The tolerances in Proposition~\ref{prop:tower} can be chosen so that
-$C_n\tau_n\leqslant2^{-n}$ for each $n\geqslant1$ and the transitive
-limit contraction $T$ satisfies, with $B_j=b_j(T)$,
-\begin{align}
- \|B_n-A_n\|&\leqslant 2^{-n-3},&
- \|B_iB_n\|&\leqslant\kappa_n\quad(1\leqslant i\leqslant n),
- \label{eq:space-small-products}\\
- \|T^{d_n}\|&\leqslant 2^{-n d_n},&
- \Gamma_n\beta_n\|T-\widehat t_n\|&\leqslant2^{-n}.
- \label{eq:space-tracking}
-\end{align}
-\end{lemma}
-\begin{proof}
-The inductive choices at successive stages are summarised by
-\[
- \begin{aligned}
- t_{n-1}&\ \longrightarrow\ C_n\ \longrightarrow\ \tau_n
- \ \longrightarrow\ (D_n,\varepsilon_n,t_n)\\[-1mm]
- &\ \longrightarrow\ (\Gamma_n,\beta_n,\kappa_n)
- \ \longrightarrow\ C_{n+1}\ \longrightarrow\ \tau_{n+1}.
- \end{aligned}
-\]
-Indeed, the proof of Lemma~\ref{lem:interpolation} determines
-$C_{n+1}$ from the blocks through level $n$. When choosing $\tau_{n+1}$
-we therefore impose $C_{n+1}\tau_{n+1}\leqslant2^{-n-1}$, the bounds
-in Proposition~\ref{prop:tower}, and the four bounds below.
-\begin{align*}
- 2\tau_{n+1}\frac{m_n}{c_n}&\leqslant2^{-n-3},&
- 2\tau_{n+1}\Gamma_n\beta_n&\leqslant2^{-n},\\
- 2\tau_{n+1}\max_{1\leqslant i\leqslant n}\frac{m_i+m_n}{c_i c_n}
- &\leqslant\kappa_n,&
- 2\tau_{n+1}d_n&\leqslant2^{-n d_n}.
-\end{align*}
-All these requirements are positive upper bounds. At the initial stage
-we impose $C_1\tau_1\leqslant2^{-1}$ and the initial bounds of the
-proposition. The transitive contraction furnished by that proposition
-satisfies $\|T-\widehat t_n\|\leqslant2\tau_{n+1}$. Since
-$\|V^s-V'^s\|\leqslant s\|V-V'\|$ for contractions $V,V'$, the
-assertions follow by telescoping. For the product estimate we use
-$(b_i b_n)(t_n)=0$, since $m_n=d_n-1$ and every $m_i$ is positive.
-\end{proof}
-
-\begin{lemma}\label{lem:span}
-The map $U\colon\ell^2\to\mathscr B(H)$ given by
-$U(a)=\sum_{j\geqslant1}a_jB_j$ is an isomorphism onto its norm-closed
-range $\mathcal M$. Its members commute with one another and are
-quasinilpotent. More precisely, with
-$\delta=(\sum_{j\geqslant1}2^{-2j-6})^{1/2}<1/8$, we have
-\[
- (1-\delta)\|a\|_2\leqslant\|U(a)\|\leqslant(2+\delta)\|a\|_2
- \qquad(a\in\ell^2).
-\]
-\end{lemma}
-\begin{proof}
-By Lemma~\ref{lem:model} the series $\sum_{j\geqslant1}a_jA_j$ converges
-in norm. By~\eqref{eq:space-small-products} and Cauchy--Schwarz,
-$\sum_{j\geqslant1}|a_j|\|B_j-A_j\|\leqslant\delta\|a\|_2$.
-These facts give convergence of the series defining $U$ and the two
-bounds above. The lower bound gives closedness of the range. All its
-members are norm limits of polynomials in $T$, so they commute.
-By~\eqref{eq:space-tracking} and the spectral radius formula, $T$ is
-quasinilpotent. Each partial sum for $U(a)$ has spectral radius zero
-by spectral mapping, since its polynomial vanishes at zero. If $S$
-is any such partial sum, the subadditivity of the spectral radius for
-commuting operators yields $r(U(a))\leqslant r(S)+\|U(a)-S\|$.
-Passing to the limit proves the assertion.
-\end{proof}
-
-\subsection{Transitivity}
-\begin{lemma}\label{lem:transitivity}
-Every non-zero member of $\mathcal M$ is transitive.
-\end{lemma}
-\begin{proof}
-Since multiplication by a non-zero scalar preserves invariant subspaces,
-we may consider $a\in\ell^2$ with $\|a\|_2=1$. Let $j_0$ be the least
-index with $a_{j_0}\ne0$, put $m=m_{j_0}$ and fix
-$k\in\{m+1,m+2\}$. We shall show that $T^k$ is a $\mathrm{SOT}^*$-limit of
-polynomials in $U(a)$. For all sufficiently large $n$ we have
-$j_0<n$, $k<d_{n-1}$, $m\mid d_{n-1}$ and $|a_{j_0}|\geqslant1/n$.
-We write
-\[
- f_{<n}=\sum_{i<n}a_i b_i,\qquad
- f_{\leqslant n}=\sum_{i\leqslant n}a_i b_i,\qquad
- S_n(a)=f_{\leqslant n}(T),\qquad H_n(a)=U(a)-S_n(a).
-\]
-By Lemma~\ref{lem:span} the operators $U(a)$, $S_n(a)$ and $H_n(a)$
-have norm at most $3$. Applying Lemma~\ref{lem:interpolation} with
-$f=f_{<n}$ and $p(z)=z^k$ gives an interpolant $Q_n$, since
-$\|t_{n-1}^k\|\leqslant1$. We first compare the evaluation of this
-polynomial on the finite block with its evaluation at $S_n(a)$.
-The term $b_n(\widehat t_n)$ squares to zero and annihilates
-$f_{<n}(\widehat t_n)$, since $m_i+m_n\geqslant d_n$ for
-$1\leqslant i\leqslant n$. As $z^2$ divides $Q_n$, we obtain
-\[
- Q_n\bigl(f_{\leqslant n}(\widehat t_n)\bigr)
- =Q_n\bigl(f_{<n}(\widehat t_n)\bigr).
-\]
-Moreover, telescoping gives
-\[
- \|S_n(a)-f_{\leqslant n}(\widehat t_n)\|
- \leqslant\beta_n\|T-\widehat t_n\|\leqslant 2^{-n}/\Gamma_n
-\]
-by~\eqref{eq:space-tracking}. Since $\|S_n(a)\|\leqslant3$ and $2^{-n}/\Gamma_n\leqslant1$, both
-arguments have norm at most $4$. The definition of $\Gamma_n$ yields
-\begin{equation}\label{eq:space-prefix}
- \|Q_n(S_n(a))-Q_n(f_{<n}(\widehat t_n))\|\leqslant2^{-n}.
+Each $\Psi_k$ is an even polynomial in $u$ which is divisible by $u^2$; for
+odd $k$, this uses that $k-m$ is even and $k\geqslant m+2$, both of which
+follow from the oddness of~$m$. Moreover, $\Psi_k(f,w)$ equals $z^kh^{\nu k}$
+for even $k$ and $z^kh^{1+\nu(k-m)}$ for odd $k$, so its lowest-order term
+has degree exactly $k$ and a non-zero coefficient. Solving a triangular
+system by forward substitution, we therefore find unique scalars
+$\gamma_{m+1},\ldots,\gamma_{d-1}$ such that
+$\Psi=\sum_k\gamma_k\Psi_k$ satisfies
+\begin{equation}\label{eq:Psi}
+  \Psi(f,w)\equiv p\pmod{z^d}.
 \end{equation}
+The scalars $\gamma_k$ depend continuously on the coefficients of $f$ and
+$p$, as long as $j_0$ is fixed and $h(0)\ne0$. For fixed $j_0$, the
+admissible coefficient vectors $(a_1,\ldots,a_{n-1})$ form a compact set on
+which $|h(0)|\geqslant1/(nc_{j_0})$. The admissible polynomials $p$ form a
+compact set as well, because $t$ is a cyclic nilpotent operator of order
+$d$, so that $I,t,\ldots,t^{d-1}$ are linearly independent and $p\mapsto
+\|p(t)\|$ is a norm on the polynomials of degree less than~$d$. Since there
+are only finitely many choices of $j_0$, the coefficients of $h$ and the
+scalars $\gamma_k$ are bounded uniformly over $\mathscr A_n$, by a bound
+which depends only on $n$ and $t_1,\ldots,t_{n-1}$.
 
-To pass to the full series, we abbreviate $S=S_n(a)$ and $H'=H_n(a)$
-in the following estimate. Since $|a_j|\leqslant1$,
+Let $\sigma=I\otimes(P_{D-1}-P_0)$ and $Z=\sigma x$. By
+\ref{H:multipliers} and~\ref{H:perturbation}, we have
 \[
- \|SH'\|+\|(H')^2\|
- \leqslant\sum_{j>n}\big(n+2(j-n)-1\big)\kappa_j
- \leqslant 2\sum_{j>n}j\kappa_j\leqslant 2^{-n-2}/\Gamma_n.
+  \|t_n-x\|\leqslant\tau_n,\qquad\|y-Z\|\leqslant2\tau_n,\qquad
+  \|y\|\leqslant2.
 \]
-In fact, for each $j>n$, the number of ordered pairs with larger index
-$j$ is $n$ in $SH'$ and $2(j-n)-1$ in $(H')^2$. The numerical
-majorant is summable, so the estimate passes from finite sums to
-their norm limits. For $s\geqslant2$, we telescope $U(a)^s-S^s$ and
-use commutativity to pair $H'$ in each summand with $S$ or $U(a)$.
-Since $H'U(a)=SH'+(H')^2$, this yields
+Set $W=yh(t_n)^\nu$. Since $f(t_n)^\nu=t_n^{m\nu}h(t_n)^\nu=t_n^dh(t_n)^\nu$
+and $t_n^d=\varepsilon_ny$, we have $W=\varepsilon_n^{-1}f(t_n)^\nu$, so
+that $W$ is a polynomial in~$t_n$. Using~\eqref{eq:telescope} and the
+uniform coefficient bounds, we see that $\|f(t_n)-f(x)\|$ and
+$\|W-Zh(x)^\nu\|=\|W-\sigma w(x)\|$ are bounded by a constant multiple of
+$\tau_n$, and then, since $f(t_n)$ commutes with $W$ and $f(x)$ commutes
+with $\sigma w(x)$, that
 \[
- \|U(a)^s-S^s\|\leqslant s3^{s-2}\bigl(\|SH'\|+\|(H')^2\|\bigr).
+  \|\Psi(f(t_n),W)-\Psi(f(x),\sigma w(x))\|\leqslant C_n\tau_n,
 \]
-The coefficient bound defining $\Gamma_n$ now gives
-\[
-  \|Q_n(U(a))-Q_n(S_n(a))\|\leqslant2^{-n-2}.
-\]
-By~\eqref{eq:space-prefix}, the ampliation of
-\eqref{eq:spaceability-interpolation} and Lemma~\ref{lem:tolerances},
-it follows that
-\[
- \|Q_n(U(a))-\mathsf E_n\widehat t_{n-1}^{\,k}\|
- \leqslant 2^{-n-2}+2^{-n}+2^{-n}.
-\]
-The projection $\mathsf E_n$ fixes $K_{n-1}$ pointwise, so
-$\mathsf E_n\to I$ strongly by density of $\bigcup_n K_n$. It commutes
-with $\widehat t_{n-1}$, and $\widehat t_{n-1}^{\,k}\to T^k$ in norm.
-Consequently the operators $Q_n(U(a))$ and their adjoints converge
-strongly to $T^k$ and its adjoint, respectively.
+where $C_n$ depends only on $n$ and $t_1,\ldots,t_{n-1}$.
 
-Let $M$ be a non-zero closed subspace invariant under $U(a)$. The
-preceding argument shows that $M$ is invariant under $T^{m+1}$ and
-$T^{m+2}$. These relatively prime exponents generate every sufficiently
-large integer by addition. We may thus take $r$ such that
-$T^{r+l}M\subseteq M$ for every $l\geqslant0$. Given $0\ne x\in M$,
-transitivity of $T$ implies that $T$ is injective and that $T^rx$
-is cyclic for $T$. Since the polynomial orbit of $T^rx$ lies in $M$,
-we conclude that $M=H$, as required.
+The operators $x$ and $\sigma$ commute, and each of the subspaces
+$K_{n-1}\otimes\bfe_j$ is invariant under both of them. On
+$K_{n-1}\otimes\bfe_{D-1}$ and $K_{n-1}\otimes\bfe_0$, the operator
+$\Psi(f(x),\sigma w(x))$ acts as $\Psi(f(t),w(t))$ and $\Psi(f(t),-w(t))$,
+respectively, both of which are equal to $p(t)$ by evenness
+and~\eqref{eq:Psi}, since $t^d=0$. On $K_{n-1}\otimes\bfe_j$ for $0<j<D-1$,
+it vanishes because each $\Psi_k$ is divisible by $u^2$. Hence
+$\Psi(f(x),\sigma w(x))=p(x)\bigl(I\otimes(P_0+P_{D-1})\bigr)$.
+
+Finally, set $Q(s)=\Psi(s,\varepsilon_n^{-1}s^\nu)$. Then
+$Q(f(t_n))=\Psi(f(t_n),W)$, which proves~\eqref{eq:interpolation}. Each
+$\Psi_k(s,\varepsilon_n^{-1}s^\nu)$ is divisible by $s^{2\nu}$, so that
+$Q(0)=Q'(0)=0$. The degree of $Q$ is at most $\nu d$, and its coefficients
+are bounded in terms of the bounds on the $\gamma_k$ and $\varepsilon_n$,
+which shows that $\Gamma_n<\infty$.
 \end{proof}
 
-\subsection{Closure in the weak operator topology}
-
-The last step uses a rank-one factorisation of functionals as in property $\mathbb A_1(r)$ in the theory of dual operator
-algebras~\cite{bfp}. For the linear space $\mathcal M$ constructed here,
-we obtain such a factorisation for every member of its norm dual.
-
-\begin{lemma}\label{lem:vector-factorisation}
-For each $\varphi\in\mathcal M^*$ there exist $x,y\in H$ such that
+\subsection{The choice of the parameters}\label{subsec:parameters}
+We now carry out the construction of Proposition~\ref{prop:blocks}, making the
+following choices at each stage $n\in\N$. Recall that $m_j$, $c_j$ and
+$\Gamma_j$ are available for $j<n$, and that $C_n$ is available before
+$\tau_n$ is chosen. For $j\in\N$, put
 \[
- \varphi(S)=\langle Sx,y\rangle\quad(S\in\mathcal M),\qquad
- \|x\|\,\|y\|\leqslant
- \frac{2+\delta}{(1-2^{-1/2})^2}\,\|\varphi\|.
+  L_j=\sum_{i=1}^j\frac{m_i}{c_i}\qquad\text{and}\qquad
+  \eta_j=\frac{2^{-j-3}}{j\max_{1\leqslant i\leqslant j}\Gamma_i},
 \]
-\end{lemma}
-
-\begin{proof}
-For fixed $x\in H$, we first show that the evaluation maps
-$a\mapsto U(a)x$ and $a\mapsto U(a)^*x$ from $\ell^2$ to $H$ are
-compact, the latter being conjugate-linear. Let $P_N^-$ and $P_N^+$
-project onto the subspaces in which the first $N$ tensor factors all
-lie, respectively, in their first or their last coordinate lines. For
-$u\in K_m$ and $N\geqslant m$, the reference vectors in the next
-$N-m$ factors give
+where $\Gamma_1=1$.
+\begin{enumerate}[label=\textup{(C\arabic*)}]
+\item\label{C:tau} The tolerance $\tau_n\in(0,1]$ satisfies the
+  inequalities required in~\cite{anthropic}, $\tau_n\leqslant\tau_{n-1}/2$
+  if $n\geqslant2$, $C_n\tau_n\leqslant2^{-n}$ if $n\geqslant2$, and, if
+  $n\geqslant2$, the following four inequalities with $j=n-1$:
+  \begin{align}
+    2\tau_{j+1}\frac{m_j}{c_j}&\leqslant2^{-j-3},&
+    2\tau_{j+1}\Gamma_jL_j&\leqslant2^{-j},\label{eq:C1}\\
+    2\tau_{j+1}\max_{1\leqslant i\leqslant j}\frac{m_i+m_j}{c_ic_j}
+    &\leqslant\eta_j,&
+    2\tau_{j+1}d_j&\leqslant2^{-jd_j}.\label{eq:C2}
+  \end{align}
+\item\label{C:D} The number $D_n$ is even and divisible by
+  $m_1,\ldots,m_{n-1}$.
+\end{enumerate}
+These choices are permitted by~\ref{H:freedom}. Then $d_n=d_{n-1}D_n$ is even
+and $m_n=d_n-1$ is odd for every $n\in\N$, and $m_j$ divides $d_{n-1}$
+whenever $j\leqslant n-2$. Let $T$ be the transitive contraction provided
+by~\ref{H:transitive}, and set
 \[
- \|P_N^\pm u\|\leqslant 2^{-(N-m)/2}\|u\|.
+  G_j=b_j(T)\qquad(j\in\N).
 \]
-Since $\bigcup_m K_m$ is dense, both sequences of projections converge
-strongly to zero. Lemma~\ref{lem:model} gives $A_j=A_jP_N^-$ and
-$A_j^*=A_j^*P_N^+$ for $j>N$. By the upper estimate of that lemma,
-for $\|a\|_2\leqslant 1$ we have
-\[
- \left\|\sum_{j>N}a_j B_jx\right\|
- \leqslant 2\|P_N^-x\|+
- \|x\|\left(\sum_{j>N}\|B_j-A_j\|^2\right)^{1/2}.
-\]
-The same bound with $P_N^+$ holds for
-$\sum_{j>N}\overline{a_j}B_j^*x$. By Lemma~\ref{lem:span} both
-bounds tend to zero. Thus each evaluation map is the norm limit of
-its finite-rank truncations.
 
-For $u,v\in H$, let $\Phi(u,v)=(\langle B_j u,v\rangle)_{j\geqslant1}$.
-The bound $\|U\|\leqslant 2+\delta$ gives
-$\|\Phi(u,v)\|_2\leqslant (2+\delta)\|u\|\,\|v\|$. Moreover,
-if $w_k\rightharpoonup0$ in $H$, then for fixed $x,y\in H$,
-\begin{equation}\label{eq:wot-cross-terms}
- \|\Phi(w_k,y)\|_2\longrightarrow0,\qquad
- \|\Phi(x,w_k)\|_2\longrightarrow0.
-\end{equation}
-In fact the first norm is $\sup_{\|a\|_2\leqslant1}
-|\langle w_k,U(a)^*y\rangle|$, and the second is the corresponding
-supremum of $|\langle U(a)x,w_k\rangle|$. Both sets of test vectors
-have norm-compact closures by the preceding paragraph, so weak
-convergence is uniform on each of them.
-
-We next approximate an arbitrary non-zero $h=(h_j)\in\ell^2$ by
-$\Phi(u_k,v_k)$ with both sequences weakly null. Put $s=\|h\|_2$
-and choose $N$ so that $\|(h_j)_{j>N}\|_2\leqslant s/8$. Take a unit
-tensor $v_0$ in the first $N+1$ factors, using the first coordinate in
-each of the first $N$ factors and a coordinate distinct from both
-endpoints in factor $N+1$. Let $(\xi_k)$ be an orthonormal sequence
-in the remaining infinite-dimensional tensor product, and put
-$z_k=v_0\otimes\xi_k$. The formula for $A_j$ in Lemma~\ref{lem:model}
-shows that $A_1z_k,\ldots,A_Nz_k$ are orthonormal, since their
-initial strings of last coordinates have different lengths.
-The choice in factor $N+1$ gives $A_jz_k=0$ for every $j>N$.
-We set
-\[
- u_k=\sqrt{s}\,z_k,\qquad
- v_k=s^{-1/2}\sum_{j=1}^N\overline{h_j}\,A_jz_k.
-\]
-Both sequences are weakly null, since $z_k\rightharpoonup0$ and the
-sum is finite, and both norms are at most $\sqrt{s}$. The inner
-product is linear in its first variable, so
-$(\langle A_j u_k,v_k\rangle)_j=(h_1,\ldots,h_N,0,\ldots)$. Hence
-\[
- \|h-\Phi(u_k,v_k)\|_2
- \leqslant s/8+\left(\sum_j\|B_j-A_j\|^2\right)^{1/2}
-               \|u_k\|\,\|v_k\|
- \leqslant s/4,
-\]
-where we used $\delta<1/8$.
-
-To obtain an exact representation, we start with $x=y=0$. If the
-residual $h-\Phi(x,y)$ has norm $s>0$, we apply the preceding
-approximation to this residual. By~\eqref{eq:wot-cross-terms} we may
-choose $k$ so that
-$\|\Phi(u_k,y)\|_2+\|\Phi(x,v_k)\|_2\leqslant s/4$. The new pair
-$(x+u_k,y+v_k)$ has residual of norm at most $s/2$. Iteration gives
-norm-convergent sums for $x$ and $y$, since their successive
-increments have norms at most $2^{-m/2}\sqrt{\|h\|_2}$ at step
-$m\geqslant0$. If the residual vanishes at a finite step, the remaining
-increments are zero. Continuity of $\Phi$ now gives
-\[
- \Phi(x,y)=h,\qquad
- \|x\|\,\|y\|\leqslant (1-2^{-1/2})^{-2}\|h\|_2 .
-\]
-This also holds for $h=0$ on taking $x=y=0$.
-
-Finally $h_j=\varphi(B_j)$ are the coefficients of the functional
-$\varphi\circ U$ on $\ell^2$, so $\|h\|_2\leqslant(2+\delta)\|\varphi\|$.
-For the pair representing this $h$, the functionals $\varphi$ and
-$S\mapsto\langle Sx,y\rangle$ agree on each $B_j$ and hence on their
-closed linear span $\mathcal M$.
-\end{proof}
-
-\begin{proof}[Completion of the proof of Theorem~\ref{thm:spaceability}]
-Let $A$ belong to the WOT-closure of $\mathcal M$ in $\mathscr B(H)$.
-Each $\varphi\in\mathcal M^*$ extends, by
-Lemma~\ref{lem:vector-factorisation}, to a vector functional on
-$\mathscr B(H)$ with norm at most $C\|\varphi\|$, where
-$C=(2+\delta)(1-2^{-1/2})^{-2}$. If $\widetilde\varphi$ is any
-extension which is a finite sum of vector functionals, then
-$\widetilde\varphi(A)$ is independent of this choice, because the
-difference of two such extensions is WOT-continuous and vanishes on
-$\mathcal M$. Evaluation at $A$ thus defines a linear functional on
-$\mathcal M^*$ of norm at most $C\|A\|$. As $\mathcal M$ is reflexive
-by Lemma~\ref{lem:span}, this functional is evaluation at some
-$B\in\mathcal M$. In particular, applying it to the restriction of
-each vector functional gives $\langle Ax,y\rangle=\langle Bx,y\rangle$
-for all $x,y\in H$. Hence $A=B\in\mathcal M$, proving WOT-closedness.
-\end{proof}
-
-\section{Lean formalisation}\label{sec:lean}
-
-In the accompanying Lean~4 project, an operator on $H$ is a continuous
-complex-linear map from $H$ to itself. The predicate
-\texttt{Ubiquitous.Transitive} quantifies over closed complex linear
-subspaces of $H$ and requires every invariant one to be either $\{0\}$ or
-$H$. Mathlib takes the inner product to be linear in its second variable,
-so the formal expression for our matrix coefficient $\langle Tx,y\rangle$
-has $y$ as its first argument and $Tx$ as its second.
-
-For Theorem~\ref{thm:unconditional}, the declaration
-\texttt{Ubiquitous.theoremA} proves that $\mathscr N$ is meagre and
-that its complement is analytic in the relative WOT on $B_1$. Thus coanalyticity of $\mathscr N$ follows directly from the formal statement.
-The proof uses no existence hypothesis. For Theorem~\ref{thm:existence},
-\texttt{Ubiquitous.theoremB\_of\_transitive} takes a single transitive
-operator as an argument. Lean checks both the strong$^*$ approximation
-and the continuous reduction. For every $\boldsymbol{\Pi}^{0}_{3}$
-set $D$ in a zero-dimensional Polish space $X$, the proof gives a
-continuous $f\colon X\to(B_1,\mathrm{WOT})$ with
-$f^{-1}(\mathscr N)=D$. In particular, the formal statement gives the
-lower bound on complexity without assuming that $\mathscr N$ is Borel.
-The declaration \texttt{Ubiquitous.theoremB} discharges the existence
-hypothesis by transporting the operator in Claude's formal proof
-of~\cite{tower} from $\ell^2$ to $H$ along a unitary isomorphism.
-
-For Theorem~\ref{thm:spaceability}, the declaration
-\texttt{Ubiquitous.theoremC} constructs the subspace. The proof chooses
-each new block dimension and perturbation tolerance after the preceding
-blocks have been fixed. On this one tower it verifies the two-sided
-$\ell^2$ estimate for finite sums of the normalised powers, polynomial
-approximation of two consecutive powers of the limit operator, and
-the representation of functionals needed for WOT-closedness. The
-resulting subspace is WOT-closed in the full algebra $\mathscr B(H)$
-and isomorphic to $\ell^2$ in the operator norm. Its members commute
-pairwise and have spectral radius zero. Every non-zero member is
-transitive. This is the part of the formalisation that modifies
-Claude's construction.
-
-\begin{sloppypar}
-The remaining assertions were formalised with the assistance of Claude
-(Anthropic). The declaration
-\texttt{Ubiquitous.theoremA\_polish} adds the facts from
-Section~\ref{sec:preliminaries} that $(B_1,\mathrm{WOT})$ is compact and,
-for separable $H$, Polish. Hence the meagre set $\mathscr N$ has a dense
-comeagre complement. The declaration \texttt{Ubiquitous.theoremB\_sot}
-proves the $\boldsymbol{\Pi}^0_3$-hardness of $\mathscr N$ and its failure
-to be $\boldsymbol{\Sigma}^0_3$ when $B_1$ carries SOT, as in the remark
-following Proposition~\ref{prop:hardness}. The declaration
-\texttt{Ubiquitous.theoremC\_ball} shows that $B_1\cap\mathcal M$ is
-WOT-compact and that its non-zero members belong to $\mathscr N$. For
-Lemma~\ref{lem:transitive-basic}(i), see
-\texttt{Ubiquitous.transitive\_adjoint\_iff},
-\texttt{Ubiquitous.transitive\_affine\_iff} and
-\texttt{Ubiquitous.Density.transitive\_similarity}.
-\end{sloppypar}
-
-The project pins Lean~4.34.1 and the revision of mathlib.
-At the repository root, \texttt{lake build} checks the proofs.
-The command \texttt{lake env lean scripts/Audit.lean} then checks
-the axiom dependencies of the project and upstream theorems.
-For each of the three main results the only axioms used are
-propositional extensionality, classical choice and quotient soundness.
-
-\appendix
-
-\section{The finite-dimensional construction}\label{app:finite}
-
-This appendix and Appendix~\ref{app:limit} adapt the construction in
-Sections~2--5 of the AI-generated preprint~\cite{tower}, whose PDF bears
-the byline Claude and whose Hexagon record names Anthropic as contributor.
-The preprint is distributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC~BY~4.0}.
-We make the choices of dimension and perturbation size explicit and give
-the estimates for these choices.
-
-Let $K$ be a $d$-dimensional complex Hilbert space and let $t$ be
-nilpotent with cyclic vector $e$. We use $\mathscr J(t)$, $\mathscr J_1(t)$,
-$p_A$ and $\Lambda(t)$ as defined before Proposition~\ref{prop:tower}.
-For any contractions $B,C$ on a common Hilbert space and any
-$A\in\mathscr{J}_1(t)$ we have
-\begin{align}
- \|p_A(B)\|&\leqslant\Lambda(t),\nonumber\\
- \|p_A(B)-p_A(C)\|&\leqslant\Lambda(t)\|B-C\|,\label{eq:finite-lambda}\\
- \|B^2p_A(B)-C^2p_A(C)\|&\leqslant2\Lambda(t)\|B-C\|.\nonumber
-\end{align}
-Indeed, telescoping $B^r-C^r$ gives a bound of $r\|B-C\|$ for each
-monomial, and $j+2\leqslant2(j+1)$.
-
-On $K^D$ we number the coordinates from $0$ to $D-1$, and write $[b]_j$
-for the vector supported in coordinate $j$ with value $b$. The orthogonal
-projections onto the first and last copies of $K$ are $\Pi_-$ and $\Pi_+$.
-The corresponding maps to $K$ are $W_-v=\sqrt2\,v_0$ and
-$W_+v=\sqrt2\,v_{D-1}$.
-
-\begin{lemma}\label{lem:step}
-Suppose that $\tau>0$ and $\|t\|+\tau\leqslant1$. For every sufficiently
-large integer $D$ there are multipliers $u_0,\ldots,u_{D-1}$ with
-$u_0=-1$, $u_{D-1}=1$, and $|u_j|\leqslant\tau$ at all intermediate
-coordinates. If $U=\operatorname{diag}(u_0,\ldots,u_{D-1})$ and $L_D$
-is the forward truncated shift on $\mathbb C^D$, put
-\[
- x=t\otimes I,\qquad y=t\otimes U+\tau I\otimes L_D,
- \qquad Z=x(\Pi_+-\Pi_-).
-\]
-There exist a cyclic nilpotent contraction $S$ on $K^D$, a number
-$\varepsilon>0$ and a number $\mu>0$ satisfying
-\[
- \|S-x\|\leqslant\tau,\qquad S^d=\varepsilon y,\qquad
- \|y-Z\|\leqslant2\tau.
-\]
-The vector $[e]_0$ is cyclic for $S$. The following properties hold.
-\begin{enumerate}
-\item If $\|v\|,\|w\|\leqslant2$ and
-$\min\{\|W_-v\|,\|W_+w\|\}\geqslant1/2$, there is
-$A\in\mathscr{J}_1(S)$ with $\operatorname{Re}\langle Av,w\rangle
-\geqslant\mu$.
-\item For $A_-,A_+\in\mathscr{J}_1(t)$ there is $G\in\mathscr{J}_1(S)$
-satisfying
-\[
- \bigl\|G-(A_-\oplus0\oplus\cdots\oplus0\oplus A_+)\bigr\|
- \leqslant24\Lambda(t)\tau.
-\]
+\begin{lemma}\label{lem:estimates}
+For every $n\in\N$, the following hold:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{lem:estimates:i} $\|G_n-E_n\|\leqslant2^{-n-3}$;
+\item\label{lem:estimates:ii} $\|G_iG_n\|\leqslant\eta_n$ for
+  $1\leqslant i\leqslant n$;
+\item\label{lem:estimates:iii} $\|T^{d_n}\|\leqslant2^{-nd_n}$; in
+  particular, $T$ is quasinilpotent;
+\item\label{lem:estimates:iv} $\|f(T)-f(\widehat{t_n})\|\leqslant
+  2^{-n}/\Gamma_n$ for every polynomial $f=\sum_{i\leqslant n}a_ib_i$ with
+  $|a_i|\leqslant1$ for each $i$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-We first arrange $\prod_{j=0}^{D-1}(1-u_jz)\equiv1\pmod{z^d}$.
-For an integer $N\geqslant1$, let $q_N$ be the Taylor polynomial through
-degree $d-1$ of the germ $(1-z^2)^{-1/N}$ taking the value $1$ at $0$.
-Each non-constant coefficient tends to zero as $N\to\infty$, by the
-binomial formula. These polynomials have bounded degree, so $q_N\to1$
-uniformly on $|z|\leqslant1/\tau$. We choose $N$ for which $q_N$ has
-no zero there. In the factorisation $q_N(z)=\prod_i(1-c_i z)$, every
-$c_i$ therefore has modulus less than $\tau$. Taking $N$ copies of this
-list between the endpoints $-1,1$ gives the required congruence, since
-$(1-z^2)q_N(z)^N\equiv1\pmod{z^d}$. A zero multiplier contributes the
-factor $1$. Thus every sufficiently large length $D$ is available by
-inserting zeros before the last endpoint. We take $D\geqslant2d+1$.
-
-The operators $x$ and $y$ commute. To verify $y^D=0$, regard $y$ as a
-lower triangular $D$-by-$D$ matrix with entries in the commutative
-algebra $\mathbb C[t]$. Its diagonal entries are $u_jt$, so its
-characteristic polynomial is $\prod_j(s-u_jt)=s^D$. In fact, the
-coefficients of $s^{D-k}$ for $1\leqslant k<d$ vanish by the congruence,
-and those for $k\geqslant d$ contain $t^k=0$. Cayley--Hamilton over a
-commutative ring gives the assertion. Also $\|y\|\leqslant\|t\|+\tau
-\leqslant1$. Subtracting $Z$ removes the two endpoint diagonal entries
-of $y$ and leaves its shift part intact, whence
-$\|y-Z\|\leqslant\tau\|t\|+\tau\leqslant2\tau$.
-
-Let $g_{ij}=x^iy^j[e]_0$ for $0\leqslant i<d$ and $0\leqslant j<D$.
-Its coordinates after $j$ vanish, while its coordinate at $j$ is
-$\tau^j t^ie$. Indeed, to reach $j$ in $j$ factors of $y$ one must
-use the forward shift in every factor. For each fixed $j$, the vectors
-$\tau^jt^ie$ form a basis of $K$. Successive elimination of the last
-non-zero coordinate proves that all $dD$ vectors $g_{ij}$ form a basis
-of $K^D$. Set $g_{i,D}=0$. On this basis let $R$ be zero for $i<d-1$
-and let $Rg_{d-1,j}=g_{0,j+1}$. We can now choose $\varepsilon>0$ with
-$\varepsilon\|R\|\leqslant\tau$ and put $S=x+\varepsilon R$.
-In the ordering $i+dj$, $S$ sends each basis vector to the next,
-with coefficient $1$ when $i<d-1$ and $\varepsilon$ when $i=d-1$.
-It kills the last vector. Consequently $S$ is cyclic with nilpotence
-index $q=dD$, and every $d$ consecutive steps introduce exactly one
-factor $\varepsilon$ unless they reach zero. This proves
-$S^dg_{ij}=\varepsilon g_{i,j+1}=\varepsilon y g_{ij}$, using $y^D=0$
-in the final column. Moreover $\|S-x\|\leqslant\tau$ and $\|S\|\leqslant1$.
-
-For the first endpoint property, write $v$ in the cyclic basis
-$S^r[e]_0$, $0\leqslant r<q$, and let $k$ be its first non-zero coefficient
-index. Then $v=S^k h(S)[e]_0$ with $h(0)\ne0$. The inverse of $h(S)$
-is a polynomial in $S$, by the finite geometric series for its nilpotent
-part. Hence $\mathbb C[S]v=\operatorname{ran}S^k$ and
-$\mathscr{J}(S)v=\operatorname{ran}S^{k+2}$. Now $S^{d^2}=\varepsilon^d y^d$.
-Its range has zero first coordinate, since $(y^dh)_0=(-t)^d h_0=0$.
-Its kernel contains the last copy of $K$, since $y$ acts there as $t$.
-The cyclic basis also gives $\ker S^{d^2}=\operatorname{ran}S^{q-d^2}$.
-The condition $v_0\ne0$ forces $k<d^2$, and $q\geqslant2d^2+d$ gives
-$k+2\leqslant q-d^2$. Thus $\mathscr{J}(S)v$ contains the last copy
-of $K$. In particular an element of this ideal maps $v$ to $[w_{D-1}]_{D-1}$,
-whose inner product with $w$ is strictly positive.
-
-After normalisation we obtain a positive value of
-$\Phi(v,w)=\max_{A\in\mathscr{J}_1(S)}\operatorname{Re}\langle Av,w\rangle$.
-This maximum exists by compactness, and its change under replacing $(v,w)$
-by $(v',w')$ is bounded by $\|v-v'\|\|w\|+\|v'\|\|w-w'\|$. The pairs in
-part~(1) form a non-empty compact set (unit vectors supported in the first
-and last coordinates give an example). The minimum of $\Phi$ there is the
-required $\mu>0$.
-
-To prove the second property we approximate $x^2\Pi_-$ and $x^2\Pi_+$
-by polynomials in $S$. The identities
-$2x^2\Pi_\pm=Z^2\pm xZ$ follow from the three diagonal values of
-$\Pi_+-\Pi_-$. Define
-\[
- B_\pm=\tfrac12(y^2\pm Sy)
-      =\tfrac12(\varepsilon^{-2}S^{2d}\pm\varepsilon^{-1}S^{d+1})
-      \in\mathscr{J}(S).
-\]
-Since $y,Z,S,x$ are contractions, we have
-$\|y^2-Z^2\|\leqslant2\|y-Z\|\leqslant4\tau$ and
-$\|Sy-xZ\|\leqslant\|y-Z\|+\|S-x\|\leqslant3\tau$. Consequently
-$\|B_\pm-x^2\Pi_\pm\|\leqslant7\tau/2$. Let $p_\pm=p_{A_\pm}$ and
-$B=p_-(S)B_-+p_+(S)B_+$. The prescribed diagonal operator is
-$C=p_-(x)x^2\Pi_-+p_+(x)x^2\Pi_+$. By~\eqref{eq:finite-lambda}, replacing
-$B_\pm$ by $x^2\Pi_\pm$ and then $p_\pm(S)$ by $p_\pm(x)$ gives
-\[
- \|B-C\|\leqslant 2\Lambda(t)(7\tau/2+\tau)=9\Lambda(t)\tau.
-\]
-We have $B\in\mathscr{J}(S)$ and $\|C\|\leqslant1$. Taking
-$G=B/\max\{1,\|B\|\}$ incurs a further error of at most $\|B-C\|$.
-The resulting bound $18\Lambda(t)\tau$ implies the stated estimate.
+By~\eqref{eq:T-tn}, $\|T-\widehat{t_n}\|\leqslant2\tau_{n+1}$, and $T$ and
+$\widehat{t_n}$ are contractions, so~\eqref{eq:telescope} gives
+$\|T^k-\widehat{t_n}^k\|\leqslant2k\tau_{n+1}$ for every $k\in\N$.
+Since $b_n(\widehat{t_n})=E_n$, assertion~\ref{lem:estimates:i} follows
+from~\eqref{eq:C1}. For~\ref{lem:estimates:ii}, note that $m_i\geqslant1$,
+so that $m_i+m_n\geqslant d_n$, and hence
+$(b_ib_n)(\widehat{t_n})=0$; now apply~\eqref{eq:C2}. Similarly,
+$\widehat{t_n}^{d_n}=0$, so that~\eqref{eq:C2} gives
+\ref{lem:estimates:iii}, and then $r(T)\leqslant\|T^{d_n}\|^{1/d_n}\leqslant
+2^{-n}$ for every $n$. Finally, \ref{lem:estimates:iv} follows
+from~\eqref{eq:C1}, because
+$\|f(T)-f(\widehat{t_n})\|\leqslant\sum_{i\leqslant n}\|b_i(T)-
+b_i(\widehat{t_n})\|\leqslant2\tau_{n+1}L_n$.
 \end{proof}
 
-\section{The limit and its invariant subspaces}\label{app:limit}
+\subsection{The space $\M$}
 
-We prove the assertions about the limit in Proposition~\ref{prop:tower}.
-The argument below gives the estimates from the finite blocks through to
-a matrix coefficient of a polynomial in the limit operator. It follows
-the construction of \cite[Sections~4 and~5]{tower}.
-
-We start with \(K_0=\mathbb C\) and \(t_0=0\). For convenience put
-\(\tau_0=1/2\) and \(\mu_0=1\). Suppose that \(K_{j-1}\), \(t_{j-1}\)
-and the constants \(\mu_i>0\) for \(i<j\) have been chosen. We take
-\(0<\tau_j\leqslant\tau_{j-1}/2\) sufficiently small that
+\begin{proposition}\label{prop:M}
+Let
 \[
-   \gamma_j:=24\Lambda(t_{j-1})\tau_j
-      \leqslant 2^{-j-3}\min_{0\leqslant i<j}\mu_i .
+  \delta=\Bigl(\sum_{j\in\N}4^{-j-3}\Bigr)^{1/2}=\frac{1}{8\sqrt3}.
 \]
-Any further positive upper bounds specified at this stage can be imposed
-at the same time. Since \(\sum_{j\geqslant1}\tau_j\leqslant1/2\),
-the estimate \(\|t_{j-1}\|\leqslant\sum_{i=1}^{j-1}\tau_i\)
-leaves room for the perturbation in Lemma~\ref{lem:step}.
-That lemma supplies \(K_j=K_{j-1}^{D_j}\), a cyclic nilpotent \(t_j\)
-satisfying \(\|t_j-t_{j-1}\otimes I\|\leqslant\tau_j\), and the
-constant \(\mu_j>0\) in the endpoint pairing estimate. In this application
-the list of multipliers may be padded by zeros between its two endpoints
-as in Lemma~\ref{lem:step}. We use the pairing constant for the block
-with its chosen size. It enters the choice of later tolerances only.
-For every \(n\geqslant1\) we consequently have
-\begin{equation}\label{eq:appendix-gamma-tail}
-   \sum_{j>n}\gamma_j\leqslant\mu_n/4 .
+For every $a=(a_j)\in\ell^2$, the series $U(a)=\sum_{j\in\N}a_jG_j$
+converges in operator norm, and
+\begin{equation}\label{eq:U}
+  (1-\delta)\|a\|_2\leqslant\|U(a)\|\leqslant(2+\delta)\|a\|_2.
+\end{equation}
+Consequently $\M=U(\ell^2)$ is a norm-closed subspace of $\B(H)$ which is
+isomorphic to $\ell^2$. The members of $\M$ commute with one another and are
+quasinilpotent.
+\end{proposition}
+
+\begin{proof}
+For a finitely supported sequence $a$,
+Lemma~\ref{lem:estimates}\ref{lem:estimates:i} and the Cauchy--Schwarz
+inequality give $\|\sum_ja_j(G_j-E_j)\|\leqslant\sum_j|a_j|2^{-j-3}
+\leqslant\delta\|a\|_2$, which together with~\eqref{eq:model-basis}
+yields~\eqref{eq:U}. Applying the upper estimate to blocks of consecutive
+coordinates, we see that the partial sums of $\sum_ja_jG_j$ form a Cauchy
+sequence for every $a\in\ell^2$, and~\eqref{eq:U} persists in the limit. Thus
+$U\colon\ell^2\to\B(H)$ is an isomorphism onto its range~$\M$, which is
+therefore closed.
+
+Each $G_j$ is a polynomial in $T$, so the members of $\M$ commute. Let
+$a\in\ell^2$, and let $U_N=\sum_{j\leqslant N}a_jG_j$. Then $U_N=q_N(T)$ for
+a polynomial $q_N$ with $q_N(0)=0$, so that
+$\sigma(U_N)=q_N(\sigma(T))=\{0\}$ by the spectral mapping theorem and
+Lemma~\ref{lem:estimates}\ref{lem:estimates:iii}. Since the spectral radius
+is subadditive on commuting operators, we obtain
+$r(U(a))\leqslant r(U_N)+\|U(a)-U_N\|=\|U(a)-U_N\|\to0$ as $N\to\infty$.
+\end{proof}
+
+\begin{proposition}\label{prop:M-transitive}
+Every non-zero member of $\M$ is transitive.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:elementary}\ref{lem:elementary:i}, it suffices to
+consider $U(a)$ for $a\in\ell^2$ with $\|a\|_2=1$; in particular,
+$|a_j|\leqslant1$ for every~$j$. Let $j_0$ be the least index with
+$a_{j_0}\ne0$, put $m=m_{j_0}$, and fix $k_0\in\{m+1,m+2\}$. Choose $n_0$
+such that, for every $n\geqslant n_0$, we have $j_0\leqslant n-2$ (so that
+$m$ divides $d_{n-1}$), $k_0<d_{n-1}$ and $|a_{j_0}|\geqslant1/n$. For such
+$n$, put
+\[
+  f_{<n}=\sum_{i<n}a_ib_i,\qquad f_{\leqslant n}=\sum_{i\leqslant n}a_ib_i,
+  \qquad F_n=f_{\leqslant n}(T)\qquad\text{and}\qquad J_n=U(a)-F_n.
+\]
+By~\eqref{eq:U}, $\|F_n\|$, $\|J_n\|$ and $\|U(a)\|$ are at most $3$.
+
+Let $p(z)=z^{k_0}$. Then $\|p(t_{n-1})\|\leqslant1$, and $m$ is odd
+by~\ref{C:D}, so $(f_{<n},p)\in\mathscr A_n$, and Lemma~\ref{lem:interpolation} provides a polynomial
+$Q_n=Q_{f_{<n},p}=\sum_{k\geqslant2}\beta_ks^k$. We estimate
+$\|Q_n(U(a))-\widehat{t_{n-1}}^{\,k_0}\Pi_n\|$, where
+$\Pi_n=\widehat{I\otimes(P_0+P_{D_n-1})}$ is the ampliation of the
+projection onto the two endpoint slots at stage~$n$, in three steps.
+
+First, since $b_n(t_n)^2=0$ and $b_n(t_n)b_i(t_n)=0$ for $i<n$ (because
+$m_i+m_n\geqslant d_n$), and since $Q_n$ has no constant or linear term, we
+have $Q_n(f_{\leqslant n}(\widehat{t_n}))=Q_n(f_{<n}(\widehat{t_n}))$, and
+by~\eqref{eq:interpolation} and the choice $C_n\tau_n\leqslant2^{-n}$,
+\[
+  \bigl\|Q_n(f_{\leqslant n}(\widehat{t_n}))-\widehat{t_{n-1}}^{\,k_0}\Pi_n
+  \bigr\|\leqslant2^{-n}.
+\]
+
+Second, by Lemma~\ref{lem:estimates}\ref{lem:estimates:iv},
+$\|F_n-f_{\leqslant n}(\widehat{t_n})\|\leqslant2^{-n}/\Gamma_n$, and both
+operators have norm at most $4$. By~\eqref{eq:telescope},
+\[
+  \|Q_n(F_n)-Q_n(f_{\leqslant n}(\widehat{t_n}))\|\leqslant
+  \sum_{k\geqslant2}|\beta_k|k4^{k-1}\cdot\frac{2^{-n}}{\Gamma_n}
+  \leqslant2^{-n}.
+\]
+
+Third, we control the infinitely many remaining coefficients, without any
+assumption on their rate of decay. By
+Lemma~\ref{lem:estimates}\ref{lem:estimates:ii} and $|a_j|\leqslant1$,
+\[
+  \|F_nJ_n\|+\|J_n^2\|\leqslant\sum_{j>n}\bigl(n+2(j-n)-1\bigr)\eta_j
+  \leqslant2\sum_{j>n}j\eta_j\leqslant
+  \frac{2}{\Gamma_n}\sum_{j>n}2^{-j-3}=\frac{2^{-n-2}}{\Gamma_n}.
+\]
+Indeed, for each $j>n$, the expansion of $F_nJ_n$ contains $n$ products
+$G_iG_j$ with $i\leqslant n$, and the expansion of $J_n^2$ contains
+$2(j-n)-1$ ordered products whose larger index is $j$; each of these has norm
+at most $\eta_j$, and $\max_{i\leqslant j}\Gamma_i\geqslant\Gamma_n$. Since
+the majorant is summable, the estimate passes from finite sums to their norm
+limits. As all operators involved commute, for $k\geqslant2$ we have
+\[
+  U(a)^k-F_n^k=\sum_{l=0}^{k-1}U(a)^{k-1-l}J_nF_n^l
+  =U(a)^{k-2}(F_nJ_n+J_n^2)+\sum_{l=1}^{k-1}U(a)^{k-1-l}F_n^{l-1}(F_nJ_n),
+\]
+so that $\|U(a)^k-F_n^k\|\leqslant k3^{k-2}(\|F_nJ_n\|+\|J_n^2\|)$. Summing
+against $|\beta_k|$, we obtain $\|Q_n(U(a))-Q_n(F_n)\|\leqslant2^{-n-2}$.
+
+Combining these three estimates, we conclude that
+\[
+  \bigl\|Q_n(U(a))-\widehat{t_{n-1}}^{\,k_0}\Pi_n\bigr\|\leqslant
+  2^{-n+1}+2^{-n-2}\qquad(n\geqslant n_0).
+\]
+The projection $\Pi_n$ fixes $K_{n-1}$ pointwise, because $\rho_{D_n}$ lies
+in the span of the two endpoint slot vectors, and $\|\Pi_n\|=1$; since
+$\bigcup_kK_k$ is dense in $H$, it follows that $\Pi_n\to I$ in the strong
+operator topology. Moreover, $\Pi_n$ commutes with $\widehat{t_{n-1}}$, and
+$\widehat{t_{n-1}}^{\,k_0}\to T^{k_0}$ in norm by~\eqref{eq:T-tn}. Hence
+$Q_n(U(a))\to T^{k_0}$ in the strong operator topology.
+
+Now let $M\ne\{0\}$ be a closed subspace of $H$ which is invariant
+under~$U(a)$. Then $M$ is invariant under each $Q_n(U(a))$, and hence under
+$T^{m+1}$ and $T^{m+2}$. Since every integer $k\geqslant m(m+1)$ is a sum of
+copies of $m+1$ and $m+2$, the subspace $M$ is invariant under $T^k$ for
+every $k\geqslant r=m(m+1)$. Take $x\in M\setminus\{0\}$. Since $T$ is
+transitive, it is injective by
+Lemma~\ref{lem:elementary}\ref{lem:elementary:iii} (applied with
+$\lambda=0\in\sigma(T)$), so $T^rx\ne0$ is cyclic for $T$. As
+$q(T)T^rx\in M$ for every polynomial $q$, we conclude that $M=H$.
+\end{proof}
+
+\subsection{Weak-operator closedness}
+For $N\in\N$, the space $H$ may be identified with $K_N\otimes H_{>N}$, where
+$H_{>N}$ is the completion of the increasing union of the spaces
+$\C^{D_{N+1}}\otimes\cdots\otimes\C^{D_k}$ ($k>N$) with respect to the
+embeddings $w\mapsto w\otimes\rho_{D_{k+1}}$; under this identification,
+$\widehat A=A\otimes I$ for $A\in\B(K_N)$, and $H_{>N}$ is
+infinite-dimensional. Let $P_N^-$ and $P_N^+$ be the ampliations of the
+projections in $\B(K_N)$ onto $(\C\bfe_0)^{\otimes N}$ and
+$(\C\bfe_{\mathrm{last}})^{\otimes N}$, respectively.
+
+\begin{lemma}\label{lem:compact}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{lem:compact:i} $P_N^\pm\to0$ in the strong operator topology as
+  $N\to\infty$, and $E_j=E_jP_N^-$ and $E_j^*=E_j^*P_N^+$ for $j\geqslant N$.
+\item\label{lem:compact:ii} For each $x\in H$, the linear map $a\mapsto
+  U(a)x$ and the conjugate-linear map $a\mapsto U(a)^*x$ from $\ell^2$
+  to $H$ are compact.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{lem:compact:i} For $v\in K_k$ and $N\geqslant k$, the vector $v$ is
+represented at level $N$ by $v\otimes\rho_{D_{k+1}}\otimes\cdots\otimes
+\rho_{D_N}$, and $\|P_0\rho_D\|=\|P_{D-1}\rho_D\|=2^{-1/2}$, so that
+$\|P_N^\pm v\|\leqslant2^{-(N-k)/2}\|v\|$. Since $\|P_N^\pm\|=1$ and
+$\bigcup_kK_k$ is dense, the first claim follows. The second follows from
+Corollary~\ref{cor:top-power}, because $\Theta_D=\Theta_DP_0$ and
+$\Theta_D^*=\Theta_D^*P_{D-1}$.
+
+\ref{lem:compact:ii} By~\ref{lem:compact:i} and~\eqref{eq:model-basis},
+$\|\sum_{j>N}a_jE_jx\|=\|\sum_{j>N}a_jE_jP_N^-x\|\leqslant
+2\|a\|_2\|P_N^-x\|$, and similarly
+$\|\sum_{j>N}\overline{a_j}E_j^*x\|\leqslant2\|a\|_2\|P_N^+x\|$. By
+Lemma~\ref{lem:estimates}\ref{lem:estimates:i}, replacing $E_j$ by $G_j$
+increases these bounds by at most
+$\|a\|_2\|x\|(\sum_{j>N}\|G_j-E_j\|^2)^{1/2}$. Hence both maps are norm
+limits of finite-rank maps, and are therefore compact.
+\end{proof}
+
+For $u,v\in H$, set $\Phi(u,v)=(\langle G_ju,v\rangle)_{j\in\N}$. Since
+$\sum_ja_j\langle G_ju,v\rangle=\langle U(a)u,v\rangle$ for finitely
+supported $a$, \eqref{eq:U} shows that $\Phi(u,v)\in\ell^2$ with
+$\|\Phi(u,v)\|_2\leqslant(2+\delta)\|u\|\,\|v\|$. The following lemma is an
+instance of the approximation technique familiar from the theory of dual
+algebras; compare property $(\mathbb A_1(r))$ in~\cite{bfp}.
+
+\begin{lemma}\label{lem:factorisation}
+For every $\lambda\in\ell^2$, there are $x,y\in H$ such that
+$\Phi(x,y)=\lambda$ and $\|x\|\,\|y\|\leqslant\kappa\|\lambda\|_2$, where
+$\kappa=(1-2^{-1/2})^{-2}$.
+\end{lemma}
+
+\begin{proof}
+We first observe that if $u_k\to0$ and $v_k\to0$ weakly, then for fixed
+$x,y\in H$,
+\begin{equation}\label{eq:cross}
+  \|\Phi(u_k,y)\|_2\to0\qquad\text{and}\qquad\|\Phi(x,v_k)\|_2\to0.
+\end{equation}
+Indeed, $\|\Phi(u_k,y)\|_2=\sup_{\|a\|_2\leqslant1}|\langle
+u_k,U(a)^*y\rangle|$, and a bounded weakly null sequence converges to $0$
+uniformly on the relatively compact set $\{U(a)^*y:\|a\|_2\leqslant1\}$ (see
+Lemma~\ref{lem:compact}\ref{lem:compact:ii}); the second assertion is
+analogous.
+
+Next, let $\lambda\in\ell^2\setminus\{0\}$ and $r=\|\lambda\|_2$. We claim
+that there are weakly null sequences $(u_k)$ and $(v_k)$ with
+$\|u_k\|,\|v_k\|\leqslant\sqrt r$ and $\|\lambda-\Phi(u_k,v_k)\|_2\leqslant
+r/4$ for every $k$. Choose $N$ such that
+$\|(\lambda_j)_{j>N}\|_2\leqslant r/8$. Let $(\psi_k)$ be an orthonormal
+sequence in $H_{>N+1}$, and set
+$z_k=\bfe_0^{\otimes N}\otimes\bfe_1\otimes\psi_k\in
+K_N\otimes\C^{D_{N+1}}\otimes H_{>N+1}=H$. Then $z_k\to0$ weakly; the
+vectors $E_jz_k=\bfe_{\mathrm{last}}^{\otimes j}\otimes
+\bfe_0^{\otimes(N-j)}\otimes\bfe_1\otimes\psi_k$ for $1\leqslant j\leqslant
+N$ are orthonormal; and $E_jz_k=0$ for $j>N$, because $\Theta_{D_{N+1}}
+\bfe_1=0$. Set
+\[
+  u_k=\sqrt r\,z_k\qquad\text{and}\qquad
+  v_k=r^{-1/2}\sum_{j=1}^N\overline{\lambda_j}\,E_jz_k.
+\]
+Both sequences are weakly null, $\|u_k\|=\sqrt r$ and $\|v_k\|\leqslant
+\sqrt r$, and $\langle E_ju_k,v_k\rangle=\lambda_j$ for $j\leqslant N$, while
+$\langle E_ju_k,v_k\rangle=0$ for $j>N$. By
+Lemma~\ref{lem:estimates}\ref{lem:estimates:i} and the Cauchy--Schwarz
+inequality,
+\[
+  \|\lambda-\Phi(u_k,v_k)\|_2\leqslant\frac r8+\Bigl(\sum_{j\in\N}
+  \|G_j-E_j\|^2\Bigr)^{1/2}\|u_k\|\,\|v_k\|\leqslant\frac r8+\delta r
+  \leqslant\frac r4.
+\]
+
+We now construct $x$ and $y$ recursively. Start with $x_0=y_0=0$. Given
+$x_l,y_l$ such that the residual $\lambda-\Phi(x_l,y_l)$ has norm
+$r_l>0$, apply the claim to this residual to obtain sequences $(u_k)$ and
+$(v_k)$, and use~\eqref{eq:cross} to choose $k$ such that
+$\|\Phi(u_k,y_l)\|_2+\|\Phi(x_l,v_k)\|_2\leqslant r_l/4$. Set
+$x_{l+1}=x_l+u_k$ and $y_{l+1}=y_l+v_k$. Since $\Phi$ is sesquilinear, the
+new residual has norm at most $r_l/2$. (If a residual vanishes, we stop.)
+Hence $r_l\leqslant2^{-l}\|\lambda\|_2$, and the increments at step $l$ have
+norm at most $\sqrt{r_l}\leqslant2^{-l/2}\|\lambda\|_2^{1/2}$. Consequently,
+$(x_l)$ and $(y_l)$ converge in norm to vectors $x$ and $y$ with
+$\|x\|,\|y\|\leqslant(1-2^{-1/2})^{-1}\|\lambda\|_2^{1/2}$, and
+$\Phi(x,y)=\lambda$ by continuity. For $\lambda=0$, take $x=y=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:wot-closed}
+The subspace $\M$ is closed in the weak operator topology.
+\end{proposition}
+
+\begin{proof}
+We first show that every $\varphi\in\M^*$ is the restriction of a vector
+functional $\omega_{x,y}\colon S\mapsto\langle Sx,y\rangle$ with
+$\|x\|\,\|y\|\leqslant\kappa(2+\delta)\|\varphi\|$. Let
+$\lambda_j=\varphi(G_j)$. Then $\varphi\circ U(a)=\sum_ja_j\lambda_j$ for
+$a\in\ell^2$, so $\lambda\in\ell^2$ with
+$\|\lambda\|_2=\|\varphi\circ U\|\leqslant(2+\delta)\|\varphi\|$.
+Lemma~\ref{lem:factorisation} provides $x,y\in H$ with
+$\Phi(x,y)=\lambda$ and $\|x\|\,\|y\|\leqslant\kappa\|\lambda\|_2$. Then
+$\omega_{x,y}$ and $\varphi$ agree on each $G_j$, and hence on~$\M$, by
+linearity and continuity.
+
+Now let $S$ belong to the WOT-closure of $\M$. For $\varphi\in\M^*$, define
+$\Lambda(\varphi)=\widetilde\varphi(S)$, where $\widetilde\varphi$ is any
+finite sum of vector functionals whose restriction to $\M$ is $\varphi$.
+This is well defined: two such sums agree on $\M$, and since they are
+WOT-continuous, they also agree on its WOT-closure, and in particular at~$S$.
+The map $\Lambda$ is linear, and by the first part of the proof,
+$|\Lambda(\varphi)|\leqslant\kappa(2+\delta)\|S\|\,\|\varphi\|$. Since $\M$
+is isomorphic to $\ell^2$, it is reflexive, so there is $S_0\in\M$ such that
+$\Lambda(\varphi)=\varphi(S_0)$ for every $\varphi\in\M^*$. Applying this
+identity to the restriction of $\omega_{x,y}$ to $\M$, we obtain $\langle
+Sx,y\rangle=\langle S_0x,y\rangle$ for all $x,y\in H$, so that
+$S=S_0\in\M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spaceability}]
+Assertions (i)--(iii) are contained in
+Propositions~\ref{prop:M},~\ref{prop:M-transitive}
+and~\ref{prop:wot-closed}. Since $B_1$ is WOT-compact and $\M$ is
+WOT-closed, $B_1\cap\M$ is WOT-compact, and
+$(B_1\cap\M)\setminus\{0\}\subseteq\Ntr$ by~(iii).
+\end{proof}
+
+\section{The proof of Theorem~\ref{thm:hardness}}\label{sec:hardness}
+
+By Theorem~\ref{thm:spaceability}, the set $\Ntr$ is non-empty. The
+argument below uses nothing beyond this fact. Choose
+$T_0\in\Ntr$ and $\lambda\in\sigma(T_0)$, and set $A=T_0-\lambda I$. By
+Lemma~\ref{lem:elementary}\ref{lem:elementary:iii}, $A$ is transitive and
+injective, and $\ran A$ is dense, but not closed. Since $A$ is injective,
+$\ran A^*$ is dense in~$H$.
+
+\begin{lemma}\label{lem:almost-kernel}
+There is an orthonormal sequence $(e_n)_{n\in\N}$ in $\ran A^*$ such that
+$\|Ae_n\|\leqslant8^{-n}$ for every $n\in\N$.
+\end{lemma}
+
+\begin{proof}
+We proceed by recursion. Suppose that $e_1,\ldots,e_{n-1}$ have been
+chosen, and let $F$ be their linear span. If $A$ were bounded below on
+$F^\perp$, then $A(F^\perp)$ would be closed, and hence so would
+$\ran A=A(F^\perp)+A(F)$, being the sum of a closed subspace and a
+finite-dimensional subspace. Therefore there is a unit vector $h\in F^\perp$
+such that $\|Ah\|<8^{-n}/2$. Since $F\subseteq\ran A^*$, we have
+$w-P_Fw\in\ran A^*\cap F^\perp$ for every $w\in\ran A^*$, so that
+$\ran A^*\cap F^\perp$ is dense in~$F^\perp$. Approximating $h$ by a vector
+in this set and normalising, we obtain a unit vector
+$e_n\in\ran A^*\cap F^\perp$ with $\|Ae_n\|\leqslant8^{-n}$.
+\end{proof}
+
+We fix such a sequence $(e_n)$ for the remainder of this section, and we
+choose $f_n\in H$ with $A^*f_n=e_n$ for each $n\in\N$, so that
+\begin{equation}\label{eq:biorth}
+  \langle Ae_i,f_n\rangle=\langle e_i,e_n\rangle=\delta_{i,n}
+  \qquad(i,n\in\N).
+\end{equation}
+Let $K$ denote the closed linear span of $\{e_n:n\in\N\}$.
+
+\subsection{The coding}
+Fix a bijection $\pi\colon\N\times\N\to\N$ such that $\pi(i,j)<\pi(i,j+1)$
+for all $i,j\in\N$. Let $\omega\in2^{\N\times\N}$. We say that
+$n=\pi(i,j)$ is \emph{marked} if $\omega(i,j)=1$; in this case, its
+\emph{successor} is $\pi(i,j')$, where $j'>j$ is the least integer with
+$\omega(i,j')=1$, provided that such an integer exists, and its
+\emph{predecessor} is $\pi(i,j'')$, where $j''<j$ is the greatest integer
+with $\omega(i,j'')=1$, provided that such an integer exists. Note that the
+predecessor of $n$ is smaller than~$n$. Define $V_\omega\in\B(H)$ by
+$V_\omega=0$ on $K^\perp$ and
+\[
+  V_\omega e_n=
+  \begin{cases}
+    e_{n'} & \text{if $n$ is marked and has successor $n'$},\\
+    0 & \text{otherwise},
+  \end{cases}
+\]
+and set $X_\omega=I-2V_\omega$.
+
+\begin{lemma}\label{lem:X}
+Let $\omega\in2^{\N\times\N}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{lem:X:i} The operator $V_\omega$ is a partial isometry; $V_\omega^*$
+  vanishes on $K^\perp$, and $V_\omega^*e_n=e_{n''}$ if $n$ is marked and
+  has predecessor $n''$, while $V_\omega^*e_n=0$ otherwise. In particular,
+  $\|X_\omega\|\leqslant3$.
+\item\label{lem:X:ii} The map $\omega\mapsto X_\omega^*$ is continuous from
+  $2^{\N\times\N}$ to $(B_3,\SOT)$.
+\item\label{lem:X:iii} The range of $X_\omega$ is dense in $H$ if and only
+  if $\omega\in\Ptr$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{lem:X:i} Distinct marked indices have distinct successors, so
+$V_\omega$ maps an orthonormal subset of $\{e_n:n\in\N\}$ bijectively onto
+another one and vanishes on the orthogonal complement of the former. The
+formula for $V_\omega^*$ follows.
+
+\ref{lem:X:ii} For $n=\pi(i,j)$, the vector $V_\omega^*e_n$ depends only on
+the values $\omega(i,j')$ for $j'\leqslant j$, and the corresponding indices
+$\pi(i,j')$ are at most~$n$. Hence $\omega\mapsto V_\omega^*x$ is locally
+constant for every $x$ in the dense subspace $\spn\{e_n:n\in\N\}+K^\perp$.
+Since $\|V_\omega^*\|\leqslant1$ for every $\omega$, a standard
+$\varepsilon/3$-argument shows that $\omega\mapsto V_\omega^*x$ is continuous
+for every $x\in H$.
+
+\ref{lem:X:iii} The range of $X_\omega$ is dense if and only if
+$\ker X_\omega^*=\{0\}$. Let $u\in H$, and write
+$u=\sum_nu_ne_n+u_\perp$ with $u_\perp\in K^\perp$. Since $\ran
+V_\omega^*\subseteq K$ and
+$\langle V_\omega^*u,e_n\rangle=\langle u,V_\omega e_n\rangle$, the
+equation $X_\omega^*u=0$, that is, $u=2V_\omega^*u$, holds if and only if
+$u_\perp=0$, $u_n=2u_{n'}$ whenever $n$ is marked and has successor $n'$,
+and $u_n=0$ for every other $n$.
+
+Suppose that $\omega\in\Ptr$, and let $X_\omega^*u=0$. Then $u_n=0$
+whenever $n$ is unmarked. Each row contains only finitely many marked
+indices; the last of them has no successor, so the corresponding coordinate
+of $u$ vanishes, and moving backwards along the row, we see that all
+coordinates of $u$ indexed by marked elements of this row vanish. Hence
+$u=0$.
+
+Conversely, suppose that $\omega\notin\Ptr$, so that some row contains
+infinitely many marked indices $n_0<n_1<n_2<\cdots$, and let
+$u=\sum_{k\geqslant0}2^{-k}e_{n_k}$. Then $u\ne0$, and the above
+description shows that $X_\omega^*u=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:Y}
+For $\omega\in2^{\N\times\N}$ and $n\in\N$, set
+\[
+  g_n^\omega=\sum_{k=0}^{n-1}2^k(V_\omega^*)^ke_n
+  \quad\text{and}\quad
+  Y_\omega z=Az+\sum_{n\in\N}\langle z,g_n^\omega-e_n\rangle Ae_n
+  \quad(z\in H).
+\]
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{lem:Y:i} $X_\omega^*g_n^\omega=e_n$ and $g_n^\omega-e_n\in
+  \spn\{e_1,\ldots,e_{n-1}\}$ for every $n\in\N$; in particular, the linear
+  span of $\{g_n^\omega:n\in\N\}$ is dense in~$K$.
+\item\label{lem:Y:ii} The series defining $Y_\omega$ converges in operator
+  norm, $\|Y_\omega\|\leqslant\|A\|+1/3$, and the map $\omega\mapsto
+  Y_\omega$ is norm-continuous.
+\item\label{lem:Y:iii} $Y_\omega X_\omega=A$.
+\item\label{lem:Y:iv} $Y_\omega$ is injective.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{lem:Y:i} By Lemma~\ref{lem:X}\ref{lem:X:i}, $(V_\omega^*)^ke_n$ is
+either $0$ or $e_{n_k}$, where $n_k$ is the $k$th iterated predecessor of
+$n$; in the latter case $n_k\leqslant n-k$. Hence $(V_\omega^*)^ne_n=0$, so
+that
+$X_\omega^*g_n^\omega=(I-2V_\omega^*)g_n^\omega=e_n-2^n(V_\omega^*)^ne_n=e_n$,
+and $g_n^\omega-e_n\in\spn\{e_1,\ldots,e_{n-1}\}$. By induction,
+$\spn\{g_1^\omega,\ldots,g_n^\omega\}=\spn\{e_1,\ldots,e_n\}$ for every
+$n$, which implies the final clause.
+
+\ref{lem:Y:ii} The $n$th summand is a rank-one operator of norm at most
+$\|g_n^\omega-e_n\|\,\|Ae_n\|\leqslant(2^n-1)8^{-n}<4^{-n}$, and
+$\sum_n4^{-n}=1/3$. Moreover, the $n$th summand depends only on the values of
+$\omega$ at the positions $\pi^{-1}(\{1,\ldots,n\})$, so it is locally
+constant in~$\omega$. Being the uniform limit of locally constant maps,
+$\omega\mapsto Y_\omega$ is norm-continuous.
+
+\ref{lem:Y:iii} On $K^\perp$, both $X_\omega$ and $Y_\omega$ act as $I$ and
+$A$, respectively, because $V_\omega$ vanishes there and each
+$g_n^\omega-e_n$ belongs to~$K$. Now let $w\in\spn\{e_n:n\in\N\}$. Then
+$\sum_n\langle w,e_n\rangle Ae_n=Aw$, so that
+$Y_\omega w=\sum_n\langle w,g_n^\omega\rangle Ae_n$. For $w=X_\omega e_j$,
+which is a finite linear combination of the vectors $e_n$, we have
+$\langle X_\omega e_j,g_n^\omega\rangle=\langle
+e_j,X_\omega^*g_n^\omega\rangle=\delta_{j,n}$ by~\ref{lem:Y:i}, and hence
+$Y_\omega X_\omega e_j=Ae_j$. Since $\spn\{e_n:n\in\N\}+K^\perp$ is dense,
+the identity $Y_\omega X_\omega=A$ follows.
+
+\ref{lem:Y:iv} By~\eqref{eq:biorth},
+$\langle Y_\omega z,f_n\rangle=\langle z,A^*f_n\rangle+\langle
+z,g_n^\omega-e_n\rangle=\langle z,g_n^\omega\rangle$ for every $z\in H$ and
+$n\in\N$. Suppose that $Y_\omega z=0$. Then $z$ is orthogonal to every
+$g_n^\omega$, so $z\in K^\perp$ by~\ref{lem:Y:i}, and therefore
+$0=Y_\omega z=Az$. Since $A$ is injective, $z=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hardness}]
+For $\omega\in2^{\N\times\N}$, set
+\[
+  B_\omega=(3\|A\|+1)^{-1}X_\omega Y_\omega.
+\]
+By Lemmas~\ref{lem:X}\ref{lem:X:i} and~\ref{lem:Y}\ref{lem:Y:ii},
+$\|B_\omega\|\leqslant1$. For $x,y\in H$, we have
+$\langle B_\omega x,y\rangle=(3\|A\|+1)^{-1}\langle Y_\omega
+x,X_\omega^*y\rangle$, where both $\omega\mapsto Y_\omega x$ and
+$\omega\mapsto X_\omega^*y$ are norm-continuous by
+Lemmas~\ref{lem:Y}\ref{lem:Y:ii} and~\ref{lem:X}\ref{lem:X:ii}. Hence the
+map $\omega\mapsto B_\omega$ is continuous from $2^{\N\times\N}$ to
+$(B_1,\WOT)$. We claim that
+\begin{equation}\label{eq:reduction}
+  B_\omega\in\Ntr\quad\Longleftrightarrow\quad\omega\in\Ptr.
 \end{equation}
 
-We identify \(u\in K_{j-1}\) with
-\(2^{-1/2}(u,0,\ldots,0,u)\in K_j\). The completion of the increasing
-union of these spaces is a separable infinite-dimensional Hilbert space,
-which we identify unitarily with \(H\). An operator \(A\) on
-\(K_j\) acts on every later level by applying it to each copy of
-\(K_j\). These actions respect the embeddings and have common norm
-\(\|A\|\), so they define \(\widehat A\in\mathscr B(H)\).
-This extension agrees with \(A\) on \(K_j\) and respects sums,
-products and adjoints. In particular,
-\(\|\widehat t_j-\widehat t_{j-1}\|\leqslant\tau_j\).
-The limit \(T\) in operator norm is a contraction and satisfies
-\begin{equation}\label{eq:appendix-limit-tail}
-    \|T-\widehat t_j\|\leqslant 2\tau_{j+1}.
-\end{equation}
+Suppose first that $\omega\notin\Ptr$. By
+Lemma~\ref{lem:X}\ref{lem:X:iii}, the closure $M_0$ of $\ran X_\omega$ is a
+proper closed subspace of~$H$. It is non-zero because $X_\omega\ne0$, and it
+is invariant under $B_\omega$ because $\ran B_\omega\subseteq\ran X_\omega$.
+Hence $B_\omega\notin\Ntr$.
 
-Let \(\xi,\zeta\in H\) be unit vectors. We shall find a polynomial
-\(q\) such that \(\operatorname{Re}\langle q(T)\xi,\zeta\rangle>0\).
-Let \(P_j\) be the orthogonal projection onto \(K_j\). Choose \(n\)
-so large that \(a=P_{n-1}\xi\) and \(b=P_{n-1}\zeta\) satisfy
-\(\|\xi-a\|,\|\zeta-b\|\leqslant1/16\). The level \(n\), and hence
-\(\mu_n\), will be fixed. For any \(N\geqslant n\), put
-\(v=P_N\xi\) and \(w=P_N\zeta\).
+Suppose next that $\omega\in\Ptr$, and let $M\ne\{0\}$ be a closed subspace
+of $H$ which is invariant under~$B_\omega$, so that
+$X_\omega Y_\omega M\subseteq M$. The closure $M_1$ of $Y_\omega M$ is
+non-zero by Lemma~\ref{lem:Y}\ref{lem:Y:iv}, and it is invariant under~$A$
+because Lemma~\ref{lem:Y}\ref{lem:Y:iii} gives
+\[
+  AY_\omega M=Y_\omega(X_\omega Y_\omega M)\subseteq Y_\omega M.
+\]
+Since $A$ is transitive, $M_1=H$. By continuity of $X_\omega$, we obtain
+$X_\omega H=X_\omega M_1\subseteq\overline{X_\omega Y_\omega M}\subseteq M$,
+and since $X_\omega$ has dense range by Lemma~\ref{lem:X}\ref{lem:X:iii},
+we conclude that $M=H$. Hence $B_\omega\in\Ntr$, which completes the proof
+of~\eqref{eq:reduction}.
 
-Write \(W_{j,-},W_{j,+}:K_j\to K_{j-1}\) for \(\sqrt2\) times
-extraction of the first and last coordinates, respectively. Both maps
-recover \(u\) from the embedded copy of \(u\in K_{j-1}\). With
-\(\Pi_{j,-}\) and \(\Pi_{j,+}\) denoting the orthogonal projections onto the first and last copies of \(K_{j-1}\),
-we have
-\[
-  \tfrac12\big(\|W_{j,-}z\|^2+\|W_{j,+}z\|^2\big)
-  =\|\Pi_{j,-}z\|^2+\|\Pi_{j,+}z\|^2\leqslant\|z\|^2.
-\]
-Give each sign string \(s=(s_{n+1},\ldots,s_N)\) equal weight, and set
-\(W_s=W_{n+1,s_{n+1}}\cdots W_{N,s_N}:K_N\to K_n\), with the
-identity for the empty string. Averaging the preceding inequality one
-coordinate at a time gives \(\mathbb E_s\|W_s z\|^2\leqslant\|z\|^2\).
-Since \(W_sa=a\) and \(\|v-a\|\leqslant1/16\),
-\[
- \mathbb E_s\|W_s v-a\|^2\leqslant 1/256 .
-\]
-The same estimate holds for \(W_sw-b\). Each distance exceeds
-\(1/4\) on a set of weight at most \(1/16\), so both are at most
-\(1/4\) on a set of weight at least \(7/8\). On this set both
-\(W_sv\) and \(W_sw\) have norm at most \(5/4\). Furthermore
-\[
- \|W_{n,-}W_s v\|\geqslant \|a\|-\sqrt2/4
-                     \geqslant 15/16-\sqrt2/4>1/2 .
-\]
-The same argument gives \(\|W_{n,+}W_s w\|>1/2\).
-Lemma~\ref{lem:step} therefore supplies \(A_s\in\mathscr{J}_1(t_n)\)
-with \(\operatorname{Re}\langle A_sW_s v,W_sw\rangle\geqslant\mu_n\)
-on this set. We use \(A_s=0\) on the other strings. The operator
-\[
-     C_N=\mathbb E_s W_s^* A_s W_s
-\]
-then satisfies \(\operatorname{Re}\langle C_Nv,w\rangle\geqslant\mu_n/2\).
+Now let $Y$ be a zero-dimensional Polish space, and let $A_0\subseteq Y$ be
+a $\boldsymbol{\Pi}^0_3$-set. Since $\Ptr$ is
+$\boldsymbol{\Pi}^0_3$-complete, there is a continuous map
+$g\colon Y\to2^{\N\times\N}$ such that $A_0=g^{-1}(\Ptr)$, and
+by~\eqref{eq:reduction}, $A_0$ is the preimage of $\Ntr$ under the
+continuous map $y\mapsto B_{g(y)}$. This shows that $\Ntr$ is
+$\boldsymbol{\Pi}^0_3$-hard. As explained in Section~\ref{sec:prelim}, it
+follows that $\Ntr\notin\boldsymbol{\Sigma}^0_3$.
+\end{proof}
 
-For any such family of assignments \(A_s\in\mathscr{J}_1(t_n)\),
-we claim that one can choose \(B_N\in\mathscr{J}_1(t_N)\) with
-\[
-    \|B_N-C_N\|\leqslant\sum_{n<j\leqslant N}\gamma_j .
-\]
-At \(N=n\) there is just one assignment and nothing to approximate.
-For the induction step, fix the last sign and take the average over the
-preceding signs. This gives two operators \(C_-,C_+\) on \(K_{N-1}\).
-The identity
-\(\tfrac12 W_{N,\pm}^* C_\pm W_{N,\pm}
-    =(C_\pm\otimes I)\Pi_{N,\pm}\)
-shows that \(C_N\) acts as \(C_-\) and \(C_+\) on the first and last
-copies of \(K_{N-1}\) and vanishes on the intermediate copies. The induction hypothesis gives
-approximants \(B_-,B_+\in\mathscr{J}_1(t_{N-1})\).
-Placing these in the first and last copies costs only the larger of
-the two approximation errors, since the copies are orthogonal. The splitting
-estimate of Lemma~\ref{lem:step} approximates that block-diagonal
-operator by an element of \(\mathscr{J}_1(t_N)\) with additional error
-at most \(\gamma_N\). This proves the claim.
+\begin{remark}\label{rem:sot}
+Theorem~\ref{thm:hardness} remains true for the strong operator topology on
+$B_1$. Indeed, the map $\omega\mapsto B_\omega^*=(3\|A\|+1)^{-1}Y_\omega^*
+X_\omega^*$ is continuous from $2^{\N\times\N}$ to $(B_1,\SOT)$ by
+Lemmas~\ref{lem:X}\ref{lem:X:ii} and~\ref{lem:Y}\ref{lem:Y:ii}, and
+$B_\omega^*\in\Ntr$ if and only if $B_\omega\in\Ntr$ by
+Lemma~\ref{lem:elementary}\ref{lem:elementary:i}.
+\end{remark}
 
-For the assignments chosen above we obtain
-\(\operatorname{Re}\langle B_Nv,w\rangle
- \geqslant \mu_n/2-\sum_{n<j\leqslant N}\gamma_j\).
-Let \(q_N(z)=z^2\sum_i c_i z^i\) be the representative of \(B_N\)
-of degree less than \(\dim K_N\). The coefficient bound defining
-\(\Lambda(t_N)\) gives \(\sum_i(i+2)|c_i|\leqslant2\Lambda(t_N)\).
-For contractions \(U,V\), telescoping bounds
-\(\|U^k-V^k\|\) by \(k\|U-V\|\). Therefore
-\[
- \|q_N(T)-\widehat B_N\|
- \leqslant 2\Lambda(t_N)\|T-\widehat t_N\|
- \leqslant4\Lambda(t_N)\tau_{N+1}\leqslant\gamma_{N+1}.
-\]
-Since \(\widehat B_N\) is a contraction extending \(B_N\), replacing
-\(v,w\) by \(\xi,\zeta\) in its matrix coefficient costs at most
-\(\delta_N=\|\xi-v\|+\|\zeta-w\|\). From
-\eqref{eq:appendix-gamma-tail} we conclude that
-\[
-  \operatorname{Re}\langle q_N(T)\xi,\zeta\rangle
-  \geqslant\mu_n/2-\sum_{n<j\leqslant N+1}\gamma_j-\delta_N
-  \geqslant\mu_n/4-\delta_N .
-\]
-The projections \(P_N\) converge strongly to the identity, so the last
-quantity is positive for all sufficiently large \(N\). If a non-zero
-proper closed subspace were invariant under \(T\), we could take
-\(\xi\) in it and \(\zeta\) in its orthogonal complement. Every
-polynomial matrix coefficient of this pair would vanish. This
-contradiction proves transitivity.
+\section{Bounded strong$^*$ density}\label{sec:density}
 
-\section*{Funding}
-Funding received from NCN Sonata-Bis 13 (2023/50/E/ST1/00067) is
-acknowledged with thanks.
+The purpose of this section is to show that the observation of Hadwin,
+Nordgren, Radjavi and Rosenthal~\cite[Remark~2(c)]{hadwin} recalled in the
+Introduction remains true within each closed ball of $\B(H)$, and with
+respect to the strong$^*$ operator topology. As in the proof
+of~\cite[Theorem~1]{hadwin}, the starting point is the linear independence
+of orbits (Lemma~\ref{lem:elementary}\ref{lem:elementary:ii}; compare
+statement~II in~\cite{hadwin}).
+
+\begin{proposition}\label{prop:density}
+Let $T\in\B(H)$ be transitive, and let $R>0$. Then the set
+\[
+  \bigl\{\alpha STS^{-1}:\alpha\in\C\setminus\{0\},\ S\in\B(H)\
+  \text{invertible},\ \|\alpha STS^{-1}\|\leqslant R\bigr\}
+\]
+is SOT$^*$-dense in $B_R$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathscr D=\{\alpha STS^{-1}:\alpha\in\C\setminus\{0\},\ S\in\B(H)\
+\text{invertible}\}$. Since $\mathscr D$ is invariant under similarities
+and under multiplication by non-zero scalars, so is its norm
+closure~$\overline{\mathscr D}$. The proof proceeds in three steps.
+
+\emph{Step 1: $\overline{\mathscr D}$ contains every nilpotent operator of
+finite rank.} We begin with a special class of such operators. Let
+$k\in\N$, let $d_1,\ldots,d_k\geqslant0$ be integers, let
+$(e_{i,j})_{1\leqslant i\leqslant k,\,0\leqslant j\leqslant d_i}$ be an
+orthonormal family in $H$ with closed linear span $E$, and let $J\in\B(H)$
+be given by $Je_{i,j}=e_{i,j+1}$ for $j<d_i$, $Je_{i,d_i}=0$ and $J=0$ on
+$E^\perp$. We shall show that $J\in\overline{\mathscr D}$.
+
+Fix $u\in H\setminus\{0\}$. By
+Lemma~\ref{lem:elementary}\ref{lem:elementary:ii}, the vectors
+$f_{i,j}=T^{l_i+j}u$, where $l_i=\sum_{i'<i}(d_{i'}+1)$, are linearly
+independent; let $W$ be their linear span. The linear bijection
+$W\to E$ given by $f_{i,j}\mapsto e_{i,j}$ extends to an invertible operator
+$S\in\B(H)$ by mapping $W^\perp$ unitarily onto $E^\perp$, which is possible
+because both of these spaces are separable and infinite-dimensional. The
+operator $T'=STS^{-1}$ then satisfies
+$T'e_{i,j}=STf_{i,j}=Sf_{i,j+1}=e_{i,j+1}$ for $j<d_i$.
+
+For $0<s<1$, let $\Delta_s\in\B(H)$ be given by
+$\Delta_se_{i,j}=s^{d_i-j}e_{i,j}$ and $\Delta_s=I$ on $E^\perp$; this is an
+invertible contraction. A direct computation shows that
+$s\Delta_sT'\Delta_s^{-1}e_{i,j}=e_{i,j+1}=Je_{i,j}$ for $j<d_i$. Let $E_0$
+be the linear span of $\{e_{i,j}:j<d_i\}$. On $E_0^\perp$, which is the
+closed linear span of $E^\perp$ and $\{e_{i,d_i}:1\leqslant i\leqslant k\}$,
+the operator $\Delta_s^{-1}$ acts as the identity and $J$ vanishes.
+Consequently $s\Delta_sT'\Delta_s^{-1}-J=s\Delta_sT'P_{E_0^\perp}$, so that
+\[
+  \|s\Delta_sT'\Delta_s^{-1}-J\|\leqslant s\|T'\|\longrightarrow0
+  \quad\text{as}\quad s\to0.
+\]
+Since $s\Delta_sT'\Delta_s^{-1}\in\mathscr D$, this shows that
+$J\in\overline{\mathscr D}$.
+
+Now let $N\in\B(H)$ be a non-zero nilpotent operator of finite rank. The
+finite-dimensional subspace $F=\ran N+\ran N^*$ is invariant under $N$ and
+$N^*$, and $N$ vanishes on $F^\perp=\ker N^*\cap\ker N$. By the Jordan
+normal form, there are an invertible operator $R_0$ on $F$ and an
+orthonormal basis of $F$ with respect to which $R_0N|_FR_0^{-1}$ is an
+operator $J$ of the kind considered above. Setting $R=R_0\oplus I_{F^\perp}$,
+we obtain $N=R^{-1}JR\in\overline{\mathscr D}$. Finally, $0=\lim_{s\to0}sT$
+belongs to $\overline{\mathscr D}$.
+
+\emph{Step 2: the nilpotent operators of finite rank in $B_R$ are
+SOT$^*$-dense in $B_R$.} The strong$^*$ density of the nilpotent
+contractions was also proved by Grivaux and Matheron~\cite{gm}; we include
+the short argument for completeness. Let $A\in B_R$, and let
+$x_1,\ldots,x_k\in H$. Let $F$ be the linear span of the vectors $x_i$,
+$Ax_i$ and $A^*x_i$ for $1\leqslant i\leqslant k$, and let
+$C=P_FA|_F\in\B(F)$. Then $\|C\|\leqslant R$, and $Cx_i=Ax_i$ and
+$C^*x_i=A^*x_i$ for each~$i$. For $m\in\N$, let $J_m$ be the forward shift
+on $\C^m$, so that $J_m$ is nilpotent and $\|J_m\|=1$, and let
+$v_m=m^{-1/2}(1,\ldots,1)\in\C^m$. Then
+\[
+  \|J_mv_m-v_m\|=\|J_m^*v_m-v_m\|=m^{-1/2}.
+\]
+Since $F^\perp$ is infinite-dimensional, there is an isometry
+$\iota\colon F\otimes\C^m\to H$ such that $\iota(u\otimes v_m)=u$ for every
+$u\in F$. Let $N_m=\iota(C\otimes J_m)\iota^*$. Then $N_m$ has finite rank,
+$\|N_m\|\leqslant R$, and $N_m^m=\iota(C^m\otimes J_m^m)\iota^*=0$ because
+$\iota^*\iota=I$. Since $\iota^*u=u\otimes v_m$ for $u\in F$, we have
+\[
+  \|N_mx_i-Ax_i\|=\|Cx_i\otimes(J_mv_m-v_m)\|\leqslant R\|x_i\|m^{-1/2},
+\]
+and similarly $\|N_m^*x_i-A^*x_i\|\leqslant R\|x_i\|m^{-1/2}$, as required.
+
+\emph{Step 3: conclusion.} Let $N\in B_R$ be a nilpotent operator of finite
+rank. By Step~1, there are operators $T_k\in\mathscr D$ such that
+$\|T_k-N\|\to0$. Put $c_k=\min\{1,R/\|T_k\|\}$; this makes sense because
+$T_k\ne0$, and $c_kT_k\in\mathscr D\cap B_R$. Since
+$(1-c_k)\|T_k\|=\max\{0,\|T_k\|-R\}\leqslant\|T_k-N\|$, we have
+$\|c_kT_k-N\|\leqslant2\|T_k-N\|\to0$. Norm convergence implies
+SOT$^*$-convergence, so $N$ lies in the SOT$^*$-closure of
+$\mathscr D\cap B_R$, and the conclusion follows from Step~2.
+\end{proof}
+
+\begin{corollary}\label{cor:density}
+The set $\Ntr$ is SOT$^*$-dense in $B_1$; in particular, $\Ntr$ is a dense, meagre subset of $(B_1,\WOT)$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:spaceability}, $\Ntr$ contains an operator $T$. Now
+combine Proposition~\ref{prop:density} (with $R=1$),
+Lemma~\ref{lem:elementary}\ref{lem:elementary:i} and
+Proposition~\ref{prop:known}.
+\end{proof}
+
+\begin{remark}
+In~\cite[Remark~3]{hadwin}, Hadwin, Nordgren, Radjavi and Rosenthal ask
+for a description of the strong$^*$ closure of the similarity orbit
+$\{STS^{-1}:S\in\B(H)\ \text{invertible}\}$ of an operator $T\in\B(H)$.
+Proposition~\ref{prop:density} shows that, for a transitive operator $T$,
+the strong$^*$ closure of the set of non-zero scalar multiples of operators
+in this orbit is all of $\B(H)$. We do not know whether the same is true of
+the similarity orbit itself. Note that the scalar factors are needed in
+Step~1 of the proof whenever $T$ is not quasinilpotent: by the upper
+semicontinuity of the spectrum, every norm limit of operators similar to
+$T$ has spectrum containing $\sigma(T)$, so that it cannot be nilpotent.
+\end{remark}
+
+\section{Lean formalisation}\label{sec:lean}
+\begin{sloppypar}
+The results of this paper have been formalised in Lean~4 using the mathlib
+library; the project is available at~\cite{lean}. The weak operator topology on $B_1$ is the relative
+topology induced by mathlib's \texttt{ContinuousLinearMapWOT}.
+
+The formal statements correspond to the results of this paper as follows.
+\begin{itemize}[leftmargin=*]
+\item Theorem~\ref{thm:spaceability} is \texttt{Ubiquitous.theoremC}. It
+  asserts the existence of a complex-linear subspace of $\B(H)$ which is
+  closed in the weak operator topology on the whole of $\B(H)$, is
+  isomorphic to $\ell^2$ via a continuous linear equivalence, consists of
+  pairwise commuting operators of spectral radius zero, and has only
+  transitive non-zero members. The proof follows Section~\ref{sec:space}. The final
+  clause of Theorem~\ref{thm:spaceability} is
+  \texttt{Ubiquitous.theoremC\_ball}.
+\item Theorem~\ref{thm:hardness} is contained in
+  \texttt{Ubiquitous.theoremB}. For every
+  $\boldsymbol{\Pi}^0_3$-subset $A$ of a zero-dimensional Polish space $Y$,
+  it provides a continuous map $g\colon Y\to(B_1,\WOT)$ with
+  $g^{-1}(\Ntr)=A$, and it shows that $\Ntr\notin\boldsymbol{\Sigma}^0_3$.
+  The same declaration contains Corollary~\ref{cor:density}. The variant
+  \texttt{Ubiquitous.theoremB\_of\_transitive} derives these conclusions
+  from an arbitrary transitive operator given as a hypothesis, in
+  accordance with the remark at the beginning of
+  Section~\ref{sec:hardness}. Remark~\ref{rem:sot} is
+  \texttt{Ubiquitous.theoremB\_sot}.
+\item Proposition~\ref{prop:known} is \texttt{Ubiquitous.theoremA}, which
+  uses no existence hypothesis; \texttt{Ubiquitous.theoremA\_polish} adds
+  that $(B_1,\WOT)$ is compact and Polish.
+\end{itemize}
+
+The existence of a transitive operator, and the properties of the
+finite-dimensional blocks recalled in Proposition~\ref{prop:blocks}, are
+taken from the Lean proof accompanying~\cite{anthropic}, whose main theorem
+is \texttt{IspMinimal.exists\_no\_invariant\_subspace}. This proof is
+included in the project, together with its licence and attribution notices,
+as a copy of the source~\cite{formalmath} at a fixed commit; apart from
+three import statements, its files are identical to the upstream ones. The
+declaration \texttt{Ubiquitous.theoremB} obtains its transitive operator by
+transporting the operator of that proof from $\ell^2$ to $H$ along a
+unitary isomorphism, and the proof of \texttt{Ubiquitous.theoremC}
+modifies the upstream construction as described in
+Section~\ref{sec:space}.
+
+The project pins Lean~4.34.1 and mathlib revision
+\texttt{d13f23b7}. Running
+\texttt{lake build} at the root of the repository checks all proofs, and
+\texttt{lake env lean scripts/Audit.lean} then verifies that the formal
+theorems, including the upstream one, depend only on the axioms of
+propositional extensionality, choice and quotient soundness. Neither
+Proposition~\ref{prop:density} for general $R>0$ nor the remarks of
+Sections~\ref{sec:prelim} and~\ref{sec:density} have been formalised.
+\end{sloppypar}
 
 \section*{Acknowledgement of AI assistance}
-ChatGPT assisted with developing the arguments and with drafting and
-revising the manuscript and with writing the accompanying Lean code.
-Claude (Anthropic) checked the proofs and completed the Lean
-formalisation of the remaining assertions listed in
-Section~\ref{sec:lean}.
-The finite-dimensional construction underlying
-Proposition~\ref{prop:tower} is credited separately in Appendix~\ref{app:finite}.
+ChatGPT assisted with developing the arguments, with drafting and revising
+the manuscript and with writing the accompanying Lean code. Claude
+(Anthropic) checked the proofs, completed the Lean formalisation of the
+remaining assertions listed in Section~\ref{sec:lean}, and assisted with
+the present revision of the manuscript, including its reorganisation in
+response to the comments acknowledged below. The finite-dimensional
+construction underlying Proposition~\ref{prop:blocks} is taken from the
+AI-generated preprint~\cite{anthropic}, whose PDF bears the byline Claude
+and whose Hexagon record names Anthropic as contributor; it is distributed
+under the CC~BY~4.0 licence. The author takes full responsibility for the
+content of this paper.
+
+\section*{Acknowledgements}
+The author is grateful to Jonathan Partington for his interest in an
+earlier version of this paper and for circulating it and forwarding the
+resulting comments, and to William T. Ross for his interest and for passing
+the paper on to colleagues. Special thanks are due to Michael Hartz for
+pointing out that the meagreness of $\Ntr$ is due to Eisner and that the
+strong density of the set of transitive operators, whenever it is
+non-empty, was already observed by Hadwin, Nordgren, Radjavi and Rosenthal; these comments led to
+the present reorganisation of the paper and to the change of its title. The
+author also thanks Isabelle Chalendar and Eva A.~Gallardo-Guti\'errez for
+their interest in this work.
 
 \begin{thebibliography}{99}
-\raggedright
 
-\bibitem{tower}
+\bibitem{anthropic}
 Anthropic, \emph{A counterexample to the invariant subspace problem on
-$\ell^2$}, Hexagon preprint 2612.00240v1, 2 December 2026.
+$\ell^2$}, preprint, 2 December 2026, hexagon:2612.00240v1.
 \url{https://hexagonmath.org/2612.00240v1}.
 
-\bibitem{argyroshaydon}
-S.~A. Argyros and R.~G. Haydon,
-\emph{A hereditarily indecomposable $\mathscr L_\infty$-space that
-solves the scalar-plus-compact problem}, Acta Math. \textbf{206} (2011),
-1--54.
-\url{https://doi.org/10.1007/s11511-011-0058-y}.
+\bibitem{formalmath}
+Anthropic, \texttt{isp-hilbert-spaces}, Lean source in the GitHub
+repository \texttt{anthropics/formal-math}, commit \texttt{6bb031d7}, 2026.
 
-\bibitem{argyrosmotakis}
-S.~A. Argyros and P.~Motakis,
-\emph{A reflexive hereditarily indecomposable space with the hereditary
-invariant subspace property}, Proc. Lond. Math. Soc. (3) \textbf{108}
-(2014), 1381--1416.
-\url{https://doi.org/10.1112/plms/pdt062}.
-
-\bibitem{linebook}
-R.~M. Aron, L.~Bernal Gonz\'alez, D.~M. Pellegrino and
-J.~B. Seoane Sep\'ulveda, \emph{Lineability: The Search for Linearity
-in Mathematics}, Monographs and Research Notes in Mathematics,
-CRC Press, Boca Raton, FL, 2016.
-\url{https://doi.org/10.1201/b19277}.
-
-\bibitem{linepams}
-R.~Aron, V.~I. Gurariy and J.~B. Seoane,
+\bibitem{ags}
+R.~M. Aron, V.~I. Gurariy and J.~B. Seoane-Sep\'ulveda,
 \emph{Lineability and spaceability of sets of functions on $\mathbb R$},
 Proc. Amer. Math. Soc. \textbf{133} (2005), 795--803.
-\url{https://doi.org/10.1090/S0002-9939-04-07533-1}.
 
-\bibitem{aronszajnsmith}
-N.~Aronszajn and K.~T. Smith,
-\emph{Invariant subspaces of completely continuous operators},
-Ann. of Math. (2) \textbf{60} (1954), 345--350.
-\url{https://doi.org/10.2307/1969637}.
+\bibitem{lineability}
+R.~M. Aron, L. Bernal Gonz\'alez, D.~M. Pellegrino and J.~B. Seoane
+Sep\'ulveda, \emph{Lineability: the search for linearity in mathematics},
+Monographs and Research Notes in Mathematics, CRC Press, Boca Raton, FL,
+2016.
 
 \bibitem{bfp}
-H.~Bercovici, C.~Foia\c{s} and C.~Pearcy,
-\emph{Dual Algebras with Applications to Invariant Subspaces and Dilation
-Theory}, CBMS Regional Conference Series in Mathematics, vol.~56,
-American Mathematical Society, Providence, RI, 1985.
-\url{https://doi.org/10.1090/cbms/056}.
+H. Bercovici, C. Foias and C. Pearcy, \emph{Dual algebras with applications
+to invariant subspaces and dilation theory}, CBMS Regional Conference Series
+in Mathematics, vol.~56, American Mathematical Society, Providence, RI,
+1985.
 
 \bibitem{eisner}
-T.~Eisner, \emph{A \textup{``}typical\textup{''} contraction is unitary},
-Enseign. Math. (2) \textbf{56} (2010), 403--410.
-\url{https://doi.org/10.4171/LEM/56-3-6}.
+T.~Eisner, \emph{A \textup{\lq\lq}typical\textup{\rq\rq} contraction is
+unitary}, Enseign. Math. (2) \textbf{56} (2010), 403--410.
 
-\bibitem{enflopre}
-P.~Enflo, \emph{On the invariant subspace problem in Banach spaces},
-S\'eminaire Maurey--Schwartz (1975--1976), expos\'es nos.~14--15,
-1--6, \'Ecole Polytechnique, Palaiseau, 1976.
-\url{https://www.numdam.org/item/SAF_1975-1976____A11_0/}.
+\bibitem{enflo}
+P. Enflo, \emph{On the invariant subspace problem for Banach spaces}, Acta
+Math. \textbf{158} (1987), 213--313.
 
-\bibitem{enfloprimary}
-P.~Enflo, \emph{On the invariant subspace problem for Banach spaces},
-Acta Math. \textbf{158} (1987), 213--313.
-\url{https://doi.org/10.1007/BF02392260}.
-
-\bibitem{read}
+\bibitem{gr}
 E.~A. Gallardo-Guti\'errez and C.~J. Read,
 \emph{Operators having no non-trivial closed invariant subspaces on
 $\ell^1$: a step further}, Proc. Lond. Math. Soc. (3) \textbf{118}
-(2019), 649--674. \url{https://doi.org/10.1112/plms.12194}.
+(2019), 649--674.
 
 \bibitem{gm}
 S.~Grivaux and \'E.~Matheron, \emph{Local spectral properties of
 typical contractions on $\ell_p$-spaces}, Anal. Math. \textbf{48}
-(2022), 755--778. \url{https://doi.org/10.1007/s10476-022-0168-0}.
+(2022), 755--778.
 
 \bibitem{gmm}
 S.~Grivaux, \'E.~Matheron and Q.~Menet,
 \emph{Does a typical $\ell_p$-space contraction have a non-trivial
 invariant subspace?}, Trans. Amer. Math. Soc. \textbf{374} (2021),
-7359--7410. \url{https://doi.org/10.1090/tran/8446}.
+7359--7410.
 
 \bibitem{hadwin}
 D.~W. Hadwin, E.~A. Nordgren, H.~Radjavi and P.~Rosenthal,
 \emph{Most similarity orbits are strongly dense}, Proc. Amer. Math.
 Soc. \textbf{76} (1979), 250--252.
-\url{https://doi.org/10.1090/S0002-9939-1979-0537082-1}.
+
+\bibitem{herrero}
+D.~A. Herrero, \emph{Approximation of Hilbert space operators. Vol.~1},
+2nd ed., Pitman Research Notes in Mathematics Series, vol.~224, Longman
+Scientific \& Technical, Harlow, 1989.
+
+\bibitem{lean}
+T.~Kania, \emph{Lean formalisation of the results of this paper}, GitHub
+repository, 2026.
+\url{https://github.com/tomaszkania/ubiquitous-transitive-operators}.
 
 \bibitem{kechris}
-A.~S. Kechris, \emph{Classical Descriptive Set Theory},
+A.~S. Kechris, \emph{Classical descriptive set theory},
 Graduate Texts in Mathematics, vol.~156, Springer-Verlag, New York,
-1995. \url{https://doi.org/10.1007/978-1-4612-4190-4}.
+1995.
 
-\bibitem{read1984}
-C.~J. Read, \emph{A solution to the invariant subspace problem},
-Bull. London Math. Soc. \textbf{16} (1984), 337--401.
-\url{https://doi.org/10.1112/blms/16.4.337}.
-
-\bibitem{readprimary}
-C.~J. Read, \emph{A solution to the invariant subspace problem on the
-space $\ell_1$}, Bull. London Math. Soc. \textbf{17} (1985), 305--317.
-\url{https://doi.org/10.1112/blms/17.4.305}.
+\bibitem{read85}
+C.~J. Read, \emph{A solution to the invariant subspace problem on the space
+$\ell_1$}, Bull. London Math. Soc. \textbf{17} (1985), 305--317.
 
 \end{thebibliography}
-
 \end{document}
