@@ -4,7 +4,7 @@
 
 [Read the paper (PDF)](paper/operators_without_invariant_subspaces.pdf) · [LaTeX source](paper/operators_without_invariant_subspaces.tex) · [Lean entry point](Ubiquitous.lean)
 
-Let $H$ be a separable infinite-dimensional complex Hilbert space. An operator is *transitive* if its only closed invariant complex linear subspaces are zero and the whole space. The paper constructs a weak-operator closed subspace of the algebra of bounded operators, isomorphic to ℓ², whose non-zero members are transitive, and shows that the transitive contractions form a Π⁰₃-hard subset of the WOT contraction ball. All non-zero members of that subspace generate the same WOT-closed algebra and have the same commutant. The paper also shows that the similarity orbit of every transitive operator is strong-star dense, with norm control above the spectral radius, and that the hardness holds in every non-empty open subset of the ball.
+Let $H$ be a separable infinite-dimensional complex Hilbert space. An operator is *transitive* if its only closed invariant complex linear subspaces are zero and the whole space. The paper constructs a weak-operator closed subspace of the algebra of bounded operators, isomorphic to ℓ², whose non-zero members are transitive, and shows that the transitive contractions form a Π⁰₃-hard subset of the WOT contraction ball. All non-zero members of that subspace generate the same WOT-closed algebra and have the same commutant. The subspace contains no non-zero subalgebra, but the construction can be arranged so that a free commutative algebra on continuum many generators, whose norm closure contains the subspace, consists of transitive operators. The paper also shows that the similarity orbit of every transitive operator is strong-star dense, with norm control above the spectral radius, and that the hardness holds in every non-empty open subset of the ball.
 
 ## Reproducing the verification
 
@@ -42,7 +42,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error operators_without_invariant
 
 For Theorem 1.1, the proof chooses the block dimensions and perturbation tolerances using the preceding finite stages. Two-sided norm estimates give the isomorphism with ℓ². Approximation of two consecutive powers transfers transitivity to every nonzero member. Vector functionals give WOT-closedness in the full algebra. These arguments use the same operator and the same family of normalised powers. [Adaptive choices](Ubiquitous/AdaptiveSchedule.lean) · [Model estimates](Ubiquitous/TensorPolicyBounds.lean) · [Consecutive powers](Ubiquitous/ScheduledEndpoint.lean) · [WOT closure](Ubiquitous/WeakClosurePolicy.lean) · [Assembly](Ubiquitous/TheoremC.lean)
 
-Not formalised: Proposition 5.1, the remaining parts of Theorem 3.13, Proposition 3.14, Theorems 5.3, 5.4 and 6.1, and Corollary 6.2. Theorems 5.3 and 5.4 use results of Barría, Herrero and Lomonosov that are not in mathlib.
+Not formalised: Proposition 5.1, the remaining parts of Theorem 3.13, Propositions 3.14 and 3.15, Lemma 3.16, Theorem 3.17, Theorems 5.3, 5.4 and 6.1, Corollary 6.2, and Remark 5.5. Theorems 5.3 and 5.4 use results of Barría, Herrero and Lomonosov that are not in mathlib.
 
 Whether the set of transitive contractions is Borel remains open in the paper.
 

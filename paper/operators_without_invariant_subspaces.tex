@@ -55,7 +55,10 @@ subspace of $\B(H)$, isomorphic to $\ell^2$, which consists of mutually
 commuting quasi-nilpotent operators, each non-zero member of which has only
 the trivial closed invariant subspaces. All non-zero members of this space
 generate the same weak-operator closed algebra and have the same commutant,
-and the space is the range of a bounded projection on $\B(H)$. We also show
+and the space is the range of a bounded projection on $\B(H)$. The space
+contains no non-zero subalgebra, but the construction can be arranged so that
+a free commutative algebra on $2^{\aleph_0}$ generators, whose norm closure
+contains the space, consists of transitive operators. We also show
 that the set of contractions on $H$ without non-trivial closed invariant
 subspaces is $\boldsymbol{\Pi}^0_3$-hard in every non-empty relatively open
 subset of the closed unit ball of $\B(H)$ endowed with the weak operator
@@ -119,7 +122,8 @@ if $p(T)$ has infinite rank for every non-zero polynomial $p$ of degree at
 most two, which is the case for every transitive operator $T$
 (Theorem~\ref{thm:orbit}). For transitive $T$, we also obtain the bounded
 version: $\Sim(T)\cap B_R$ is SOT$^*$-dense in $B_R$ for every $R>r(T)$
-(Theorem~\ref{thm:orbit-bounded}).
+(Theorem~\ref{thm:orbit-bounded}), whereas for $R=r(T)$ this intersection may
+be empty (Remark~\ref{rem:orbits}).
 
 Our main result shows that, despite being meagre, the set of transitive
 operators on $H$ is spaceable. Recall that a subset $\mathscr S$ of a
@@ -168,7 +172,16 @@ the strong$^*$ operator topology, and $\M$ is the range of a bounded
 projection on $\B(H)$ which annihilates every compact operator. The members
 of $\M$ are quasidiagonal with respect to one sequence of finite-rank
 projections, and their essential norms equal their norms
-(Proposition~\ref{prop:qd}). Quasi-nilpotent, quasidiagonal operators without
+(Proposition~\ref{prop:qd}). On the other hand, $\M$ contains no non-zero
+subalgebra of $\B(H)$: for every non-zero $S\in\M$, the closed linear span
+of the powers of $S$ contains a copy of $\ell^1$
+(Proposition~\ref{prop:l1}). Nevertheless, the parameters can be chosen so
+that, in addition, there is a free commutative algebra on $2^{\aleph_0}$
+generators whose norm closure contains $\M$ and all of whose non-zero
+members are transitive, and so that $g(T^2+T^3)$ is transitive for every
+non-constant analytic germ $g$ at the origin
+(Theorem~\ref{thm:algebras}); compare the result of Gallardo-Guti\'errez and
+Read on~$\ell^1$ recalled above. Quasi-nilpotent, quasidiagonal operators without
 non-trivial closed invariant subspaces have recently been studied by
 Badea~\cite{badea}. In the opposite direction, Sendall~\cite{sendall}
 constructs, for each $m\geqslant2$, a transitive quasi-nilpotent contraction
@@ -233,14 +246,17 @@ drafting the manuscript and with writing the Lean code. Claude~5.5
 (Anthropic) checked the proofs, completed the Lean formalisation of the
 assertions listed in Section~\ref{sec:lean}, and assisted with the revisions
 of the manuscript, including checking and incorporating the results added in
-the present version (Theorem~\ref{thm:common}, Proposition~\ref{prop:qd},
-Theorems~\ref{thm:orbit}, \ref{thm:orbit-bounded} and~\ref{thm:local}).
+the present version (Theorem~\ref{thm:common}, Propositions~\ref{prop:qd}
+and~\ref{prop:l1}, Lemma~\ref{lem:germs}, Theorems~\ref{thm:algebras},
+\ref{thm:orbit}, \ref{thm:orbit-bounded} and~\ref{thm:local}, and
+Remark~\ref{rem:orbits}).
 
 The results whose proofs have been verified in Lean~4 are listed precisely
 in Section~\ref{sec:lean}; the arguments of Theorem~\ref{thm:common},
-Proposition~\ref{prop:qd}, Theorems~\ref{thm:orbit},
-\ref{thm:orbit-bounded} and~\ref{thm:local}, and of
-Proposition~\ref{prop:density} for general $R$, have not been formalised. No
+Propositions~\ref{prop:qd} and~\ref{prop:l1}, Lemma~\ref{lem:germs},
+Theorems~\ref{thm:algebras}, \ref{thm:orbit}, \ref{thm:orbit-bounded}
+and~\ref{thm:local}, and of Proposition~\ref{prop:density} for general
+$R$, have not been formalised. No
 other mathematical software was used. The author takes full responsibility
 for the content of this paper.
 
@@ -1205,6 +1221,256 @@ because the essential norm and the norm are $1$-Lipschitz. Finally, $P_{K_j}\to 
 strongly because $\bigcup_jK_j$ is dense in~$H$.
 \end{proof}
 
+By Theorem~\ref{thm:common}\ref{thm:common:i}, all non-zero members of $\M$
+generate the same WOT-closed algebra. This raises two questions: is there an
+algebra of operators all of whose non-zero members are transitive, and can
+such a non-zero algebra lie inside~$\M$? The second question has a negative
+answer, even for a single generator and without any closedness assumption.
+
+\begin{proposition}\label{prop:l1}
+For every $S\in\M\setminus\{0\}$, the norm-closed linear span of
+$\{S,S^2,S^3,\ldots\}$ contains a closed subspace isomorphic to $\ell^1$.
+Consequently, $\M$ contains no non-zero subalgebra of $\B(H)$.
+\end{proposition}
+
+\begin{proof}
+Scaling $S$ does not change the span in question, so we may write $S=U(a)$
+with $\|a\|_2=1$. Let $m$, $n_0$ and the polynomials $Q_n$ be as in the proof
+of Proposition~\ref{prop:M-transitive}, with $k_0=m+1$, and put $k=m+1$.
+The polynomials $Q_n$ have zero constant term, and
+\[
+  \|Q_n(S)-T^k\Pi_n\|\longrightarrow0\qquad(n\to\infty),
+\]
+because $\widehat{t_{n-1}}^{\,k}\to T^k$ in norm and $\|\Pi_n\|=1$. Since $T$
+is injective, $T^k\ne0$, so we may choose $r\in\N$ such that
+$B=\widehat{t_r}^{\,k}$ satisfies $\|T^k-B\|<\|B\|/16$, and then $n_1>r$
+such that
+\[
+  \|Q_n(S)-B\Pi_n\|<\|B\|/8\qquad(n\geqslant n_1).
+\]
+
+Let $F$ be a non-empty finite subset of $\{n_1,n_1+1,\ldots\}$, let
+$N=\max F$, and let $\alpha_n\in\C$ for $n\in F$. Under the identification
+$H=K_r\otimes\C^{D_{r+1}}\otimes\cdots\otimes\C^{D_N}\otimes H_{>N}$, the
+operator $B$ acts as $t_r^k\otimes I$, whereas for $n\in F$ the projection
+$\Pi_n$ acts as $P_0+P_{D_n-1}$ on the factor $\C^{D_n}$ and as the identity
+on the other factors. Since $D_n\geqslant3$, each of these projections has
+non-zero range and kernel, and they act on distinct factors, so every
+pattern in $\{0,1\}^F$ occurs as a joint eigenvalue pattern. Hence
+\[
+  \Bigl\|\sum_{n\in F}\alpha_nB\Pi_n\Bigr\|
+  =\|B\|\max_{J\subseteq F}\Bigl|\sum_{n\in J}\alpha_n\Bigr|
+  \geqslant\frac{\|B\|}{4}\sum_{n\in F}|\alpha_n|;
+\]
+for the inequality, note that the sums of the positive and of the negative
+parts of the real and of the imaginary parts of the numbers $\alpha_n$ are
+each bounded by the maximum. It follows that
+\[
+  \frac{\|B\|}{8}\sum_{n\in F}|\alpha_n|
+  \leqslant\Bigl\|\sum_{n\in F}\alpha_nQ_n(S)\Bigr\|
+  \leqslant\frac{9\|B\|}{8}\sum_{n\in F}|\alpha_n|,
+\]
+so $(Q_n(S))_{n\geqslant n_1}$ is equivalent to the unit vector basis
+of~$\ell^1$, and each $Q_n(S)$ lies in the linear span of
+$\{S,S^2,S^3,\ldots\}$.
+
+If a subalgebra of $\B(H)$ contained in $\M$ contained some $S\ne0$, then all
+the operators $Q_n(S)$ would belong to the norm-closed subspace $\M$, and so
+would their closed linear span. This span is not reflexive, whereas $\M$ is
+isomorphic to $\ell^2$, a contradiction.
+\end{proof}
+
+\subsection{Algebras of transitive operators}\label{subsec:algebras}
+The first question has an affirmative answer if no closedness is required.
+For this, we strengthen the choice of parameters in
+Section~\ref{subsec:parameters}. Recall that a germ $f$ of an analytic
+function at $0$ defines an operator $f(X)$ by the holomorphic functional
+calculus whenever $X$ is quasi-nilpotent; for $f(0)=0$, we call $f$
+\emph{even} if $f(-z)=f(z)$ near~$0$.
+
+\begin{lemma}\label{lem:germs}
+In addition to~\ref{C:tau} and~\ref{C:D}, the parameters can be chosen so
+that, for every germ $f$ of an analytic function at $0$ with $f(0)=0$ which
+is not even, the strong closure of the set of polynomials in $f(T)$ with zero
+constant term contains $T^k$ for all sufficiently large~$k$.
+\end{lemma}
+
+\begin{proof}
+We retain~\ref{C:tau} and~\ref{C:D} and require, in addition, that $n!$
+divides $D_n$ for every $n$; this is permitted by Lemma~\ref{lem:padding}.
+We also impose further upper bounds on $\tau_n$ and $\tau_{n+1}$ at stage
+$n$, in the order allowed by~\ref{H:freedom}.
+
+Let $n\geqslant2$, and put $d=d_{n-1}$ and $t=t_{n-1}$. Let $\mathscr G_n$
+be the set of germs $f(z)=\sum_{j\geqslant1}a_jz^j$ with
+$|a_j|\leqslant n^{j+1}$ for every $j$ such that, if $m$ denotes the least
+index with $a_m\ne0$ and $b$ the least odd index with $a_b\ne0$, then
+\[
+  m\leqslant b<n,\qquad b+2<d\qquad\text{and}\qquad
+  |a_m|,|a_b|\geqslant1/n.
+\]
+By Cauchy's estimates, every germ as in the statement belongs to
+$\mathscr G_n$ for all sufficiently large~$n$. For $f\in\mathscr G_n$, the
+integer $m$ divides $d$, because $m<n$ and $(n-1)!$ divides $D_{n-1}$. Write
+$f(z)=z^mh(z)$, $\nu=d/m$ and $w(z)=zh(z)^\nu$, so that $h(0)=a_m$ and $w$
+has non-zero linear coefficient.
+
+\emph{The triangular system.} There is an even polynomial $R$, divisible by
+$u^2$ if non-zero, such that $f-R(w)$ has order exactly~$b$. Indeed, if $m$
+is odd, then $m=b$, and we take $R=0$. Otherwise, we successively cancel the
+coefficients of degrees $m,m+2,\ldots,b-1$ by subtracting suitable multiples
+of $w^m,w^{m+2},\ldots,w^{b-1}$. Since $f$, and hence $h$, has no odd terms
+below degrees $b$ and $b-m$, respectively, the power $w^l=z^lh^{\nu l}$ with
+$l$ even has no odd terms below degree $l+b-m$, so no odd term below degree
+$b$ is introduced, and only the first subtraction, of
+$h(0)^{1-d}w^m=h(0)^{1-d}z^mh^d$, contributes in degree~$b$. Its coefficient
+there is $da_b$, so the remaining coefficient in degree $b$ is
+$(1-d)a_b\ne0$.
+
+For $b+1\leqslant k<d$, define
+\[
+  \Psi_k(v,u)=
+  \begin{cases}
+    u^k&\text{if $k$ is even},\\
+    (v-R(u))u^{k-b}&\text{if $k$ is odd}.
+  \end{cases}
+\]
+Each $\Psi_k$ is even in $u$ and divisible by $u^2$, and $\Psi_k(f,w)$ has
+order exactly~$k$. Hence, for each $p\in\{z^{b+1},z^{b+2}\}$, triangular
+elimination gives a linear combination $\Psi$ of the polynomials $\Psi_k$
+with $\Psi(f,w)\equiv p\pmod{z^d}$. For fixed $m$ and $b$, the coefficients
+of $R$ and of $\Psi$ depend continuously on finitely many coefficients of
+$f$, which range over a compact set on which $|a_m|$ and $|a_b|$ are bounded
+away from zero; since only finitely many pairs $(m,b)$ occur, these
+coefficients are bounded uniformly over $\mathscr G_n$.
+
+\emph{Uniform estimates before $\tau_n$ is chosen.} Let $x=t\otimes I$ and
+$\varrho=1/(2n)$. Since $x$ is a nilpotent contraction of order $d$, its
+resolvent has norm at most $M_n=\sum_{j=0}^{d-1}\varrho^{-j-1}$ on
+$\{|z|\geqslant\varrho\}$. We require that $4\tau_nM_n\leqslant1$. Then every
+operator within $2\tau_n$ of $x$, or of its ampliation, has spectrum in
+$\{|z|<\varrho\}$ and resolvent of norm at most $2M_n$ on the circle
+$|z|=\varrho$. On this circle, $|f|\leqslant n$ and
+$|h|\leqslant n\varrho^{-m}$ for $f\in\mathscr G_n$. The Cauchy integral
+formula and the resolvent identity therefore give uniform bounds for the
+norms and the Lipschitz constants of $X\mapsto f(X)$ and $X\mapsto h(X)$ on
+these balls, independent of $D_n$, $\varepsilon_n$ and~$\tau_n$.
+
+Let $y$ and $\sigma=I\otimes(P_{D_n-1}-P_0)$ be as in the proof of
+Lemma~\ref{lem:interpolation}, and put
+$W=yh(t_n)^\nu=\varepsilon_n^{-1}f(t_n)^\nu$. Since $\|t_n-x\|\leqslant\tau_n$
+and $\|y-\sigma x\|\leqslant2\tau_n$, these estimates give
+$\|f(t_n)-f(x)\|+\|W-\sigma w(x)\|\leqslant\widetilde C_n\tau_n$, where
+$\widetilde C_n$ depends only on $n$ and $t_1,\ldots,t_{n-1}$. Put
+$Q(s)=\Psi(s,\varepsilon_n^{-1}s^\nu)$. Then $Q(0)=0$, because $\Psi$ is
+divisible by $u^2$, and $Q(f(t_n))=\Psi(f(t_n),W)$. As in the proof of
+Lemma~\ref{lem:interpolation}, evenness, divisibility by $u^2$ and
+$t^d=0$ give $\Psi(f(x),\sigma w(x))=p(x)\bigl(I\otimes(P_0+P_{D_n-1})\bigr)$.
+After enlarging $\widetilde C_n$, we obtain
+\[
+  \bigl\|Q(f(t_n))-p(x)\bigl(I\otimes(P_0+P_{D_n-1})\bigr)\bigr\|
+  \leqslant\widetilde C_n\tau_n,
+\]
+and we require that $\widetilde C_n\tau_n\leqslant2^{-n}$.
+
+\emph{Passage to the limit.} Once $\varepsilon_n$ has been chosen, the
+degrees and the coefficients of the polynomials $Q$ are bounded uniformly
+over $\mathscr G_n$, so the maps $X\mapsto Q(f(X))$ have a common Lipschitz
+constant $\widetilde L_n$ on the ball of radius $2\tau_n$ about
+$\widehat{t_{n-1}}$. We require that
+$2\widetilde L_n\tau_{n+1}\leqslant2^{-n}$. Since
+$\|T-\widehat{t_n}\|\leqslant2\tau_{n+1}\leqslant\tau_n$ and
+$\|\widehat{t_n}-\widehat{t_{n-1}}\|\leqslant\tau_n$, both $T$ and
+$\widehat{t_n}$ lie in this ball, and therefore
+\[
+  \|Q(f(T))-p(\widehat{t_{n-1}})\Pi_n\|\leqslant2^{1-n}.
+\]
+Now fix $f$ as in the statement. Applying this for all sufficiently large
+$n$, and using that $\Pi_n\to I$ strongly and
+$p(\widehat{t_{n-1}})\to p(T)$ in norm, we see that $T^{b+1}$ and
+$T^{b+2}$ belong to the strong closure of the polynomials in $f(T)$ with
+zero constant term. This closure is an algebra, because multiplication is
+separately continuous in the strong operator topology, so it contains $T^k$
+for every $k\geqslant b(b+1)$, as at the end of the proof of
+Proposition~\ref{prop:M-transitive}.
+\end{proof}
+
+\begin{theorem}\label{thm:algebras}
+The parameters in Section~\ref{subsec:parameters} can be chosen so that the
+conclusions of Theorems~\ref{thm:spaceability} and~\ref{thm:common} hold
+and, in addition:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{thm:algebras:i} for $A=T^2+T^3$ and every non-constant germ $g$
+  of an analytic function at $0$, the operator $g(A)$ is transitive;
+\item\label{thm:algebras:ii} there is a free commutative non-unital
+  subalgebra $\mathscr A$ of $\B(H)$ on $2^{\aleph_0}$ generators whose norm
+  closure contains $\M$, such that every non-zero $S\in\mathscr A$ is
+  quasi-nilpotent and transitive and satisfies
+  \[
+    \Alg_{\WOT}(S)=\Alg_{\WOT}(T^2,T^3)\qquad\text{and}\qquad S'=T'.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Choose the parameters as in Lemma~\ref{lem:germs}; the proofs of
+Theorems~\ref{thm:spaceability} and~\ref{thm:common} apply unchanged. Let $f$
+be a germ with $f(0)=0$ which is not even. Every non-zero closed subspace
+which is invariant under $f(T)$ is invariant under the strong limits of the
+polynomials in $f(T)$ with zero constant term, so by
+Lemma~\ref{lem:germs} it contains $T^kx$ for some non-zero vector $x$ and
+all sufficiently large~$k$; since $T^kx\ne0$ is cyclic for $T$, the subspace
+is equal to~$H$. Thus $f(T)$ is transitive, and it is quasi-nilpotent by the
+spectral mapping theorem. If, moreover, $f$ vanishes to order at least two at
+$0$, then its Taylor series at $T$ converges in norm because $r(T)=0$, so
+that $f(T)\in\Alg_{\WOT}(T^2,T^3)$. Conversely, $\Alg_{\WOT}(f(T))$ contains
+$T^k$ for all sufficiently large $k$, and hence $T^2$ and $T^3$ by the second
+paragraph of the proof of Theorem~\ref{thm:common}\ref{thm:common:i}. The
+identity of the commutants then follows as in that proof.
+
+\ref{thm:algebras:i} Write $g(s)-g(0)=as^q+O(s^{q+1})$ with $a\ne0$ and
+$q\geqslant1$. Then $g(A)-g(0)I=f(T)$, where
+\[
+  f(z)=g(z^2+z^3)-g(0)=az^{2q}+qaz^{2q+1}+O(z^{2q+2}).
+\]
+This germ is not even, so $f(T)$ is transitive, and so is~$g(A)$.
+
+\ref{thm:algebras:ii} Choose a set $\Lambda\subseteq(0,\infty)$ of
+cardinality $2^{\aleph_0}$ which is linearly independent over $\mathbb Q$
+and has $0$ in its closure; for instance, take the absolute values of the
+elements of a Hamel basis of $\mathbb R$ over $\mathbb Q$ and multiply the
+members of a countable subset by suitable positive rationals. Let
+$\mathscr A$ be the non-unital algebra generated by the operators
+$S_\lambda=T^2e^{\lambda T}$ for $\lambda\in\Lambda$. A polynomial with zero
+constant term in finitely many distinct generators
+$S_{\lambda_1},\ldots,S_{\lambda_l}$, with coefficients $c_\alpha$ indexed
+by non-zero multi-indices $\alpha\in\N_0^l$, is equal to $f(T)$, where
+\[
+  f(z)=\sum_{\alpha\ne0}c_\alpha z^{2|\alpha|}e^{(\alpha\cdot\lambda)z}.
+\]
+The exponents $\alpha\cdot\lambda$ are distinct and positive. If some
+$c_\alpha$ is non-zero, then, as $x\to+\infty$, we have $f(-x)\to0$, whereas
+$|f(x)|\to\infty$ because of the term with the largest exponent, so that
+$f$ is not even. By the first paragraph, $f(T)$ is a transitive,
+quasi-nilpotent operator with the stated algebra and commutant; in
+particular $f(T)\ne0$, so $\mathscr A$ is free on the generators
+$S_\lambda$. Finally, $S_\lambda\to T^2$ and $(S_\lambda-T^2)/\lambda\to T^3$
+in norm as $\lambda\to0$ in $\Lambda$. Hence the norm closure of $\mathscr A$
+contains $T^k$ for every $k\geqslant2$, and therefore~$\M$.
+\end{proof}
+
+\begin{remark}\label{rem:algebra-closure}
+By the power series of $e^{\lambda T}$, the norm closure of the algebra
+$\mathscr A$ in Theorem~\ref{thm:algebras} is the norm-closed linear span of
+$\{T^k:k\geqslant2\}$. The algebra $\mathscr A$ itself is not norm-closed:
+for a generator $S$, the series $B=\sum_{k\geqslant1}S^k$ converges in norm
+by quasi-nilpotence, and if $B$ belonged to $\mathscr A$, the identity
+$B-SB=S$ would give a polynomial identity in the free generators, which is
+impossible, as one sees by setting the variable corresponding to $S$ equal
+to one. We do not know whether all non-zero members of the norm closure of
+$\mathscr A$ are transitive.
+\end{remark}
+
 \section{The proof of Theorem~\ref{thm:hardness}}\label{sec:hardness}
 
 By Theorem~\ref{thm:spaceability}, the set $\Ntr$ is non-empty. The
@@ -1656,14 +1922,28 @@ $T\in\M$ is transitive and quasi-nilpotent.
   SOT$^*$-dense in $B_R$; that is, Proposition~\ref{prop:density} holds with
   one fixed scalar, and with $\alpha=1$ if $T$ is quasi-nilpotent.
 \item The hypothesis $R>r(T)$ cannot be replaced by $R<r(T)$, since every
-  operator similar to $T$ has norm at least $r(T)$. We do not know what
-  happens for $R=r(T)$.
+  operator similar to $T$ has norm at least $r(T)$. In general, it cannot be
+  weakened to $R\geqslant r(T)$ either. Indeed, fix $0\ne Q\in\M$. For
+  $\zeta\in\{1,-1,i,-i\}$, the operator $T_\zeta=I+\zeta Q$ is transitive
+  and has spectral radius one. If all four of these operators were power
+  bounded, then the identity
+  \[
+    e^{t\zeta Q}=e^{-t}\sum_{n=0}^\infty\frac{t^n}{n!}T_\zeta^n
+    \qquad(t\geqslant0)
+  \]
+  would give a uniform bound for $\|e^{zQ}\|$ on the real and imaginary
+  axes, and since $e^{(x+iy)Q}=e^{xQ}e^{iyQ}$, the square of this bound would
+  bound $\|e^{zQ}\|$ on the whole plane. Liouville's theorem, applied to the
+  matrix coefficients, would then give $e^{zQ}=I$ for every $z\in\C$, and
+  hence $Q=0$. Thus some $T_\zeta$ is not power bounded, and so
+  $\Sim(T_\zeta)\cap B_1=\varnothing$, because every contraction is power
+  bounded and power boundedness is preserved by similarity.
 \item Step~1 of the proof of Proposition~\ref{prop:density} uses scalar
   factors whenever $T$ is not quasi-nilpotent: by the upper semicontinuity
   of the spectrum, every norm limit of operators similar to $T$ has spectrum
   containing $\sigma(T)$, and so it cannot be nilpotent. The proof of
-  Theorem~\ref{thm:orbit-bounded} avoids this obstruction by approximating a
-  normal operator whose spectrum is a disc rather than a nilpotent operator.
+  Theorem~\ref{thm:orbit-bounded} avoids this obstruction by approximating an
+  operator whose spectrum is a disc rather than a nilpotent operator.
   For norm approximation of infinite ampliations of nilpotent matrices, see
   Badea~\cite[Theorem~A]{badea}.
 \end{enumerate}
@@ -1745,7 +2025,7 @@ topologies; they do not bear on whether $\Ntr$ is a Borel set
 
 \section{Lean formalisation}\label{sec:lean}
 \begin{sloppypar}
-The results of this paper have been formalised in Lean~4 using the mathlib
+The results listed below have been formalised in Lean~4 using the mathlib
 library; the project is available at~\cite{lean}. The weak operator topology on $B_1$ is the relative
 topology induced by mathlib's \texttt{ContinuousLinearMapWOT}.
 
@@ -1818,8 +2098,9 @@ The project pins Lean~4.34.1 and mathlib revision
 theorems, including the upstream one, depend only on the axioms of
 propositional extensionality, choice and quotient soundness. The following
 have not been formalised: Proposition~\ref{prop:density}, the remaining
-parts of Theorem~\ref{thm:common}, Proposition~\ref{prop:qd},
-Theorems~\ref{thm:orbit}, \ref{thm:orbit-bounded} and~\ref{thm:local},
+parts of Theorem~\ref{thm:common}, Propositions~\ref{prop:qd}
+and~\ref{prop:l1}, Lemma~\ref{lem:germs}, Theorems~\ref{thm:algebras},
+\ref{thm:orbit}, \ref{thm:orbit-bounded} and~\ref{thm:local},
 Corollary~\ref{cor:local}, and the remarks of
 Sections~\ref{sec:prelim} and~\ref{sec:density}. The proofs
 of Theorems~\ref{thm:orbit} and~\ref{thm:orbit-bounded} rely on results of
