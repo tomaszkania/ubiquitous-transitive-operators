@@ -3,7 +3,7 @@ import Mathlib.Tactic.Ring
 
 /-! # Weak operator closedness from quantitative vector factorisation
 
-The bidual argument in the proof of Theorem C.  The first lemma is stated for any
+The bidual argument in the proof of Proposition 3.12 (Theorem 1.1).  The first lemma is stated for any
 separating family of continuous linear forms.  The second specialises it to mathlib's
 weak operator topology on a Hilbert space, with the factorisation estimates expressed
 in terms of pairs of Hilbert-space vectors. -/
@@ -90,7 +90,7 @@ theorem isClosed_wot_range_of_vector_factorisation
       _ = _ := by ring
 
 /-- The reflexivity hypothesis in the preceding lemma holds for the Hilbert parameter
-space in Theorem C, by two applications of the Fréchet–Riesz representation. -/
+space in Theorem 1.1, by two applications of the Fréchet–Riesz representation. -/
 theorem hilbert_bidual_evaluation {M : Type*} [NormedAddCommGroup M]
     [InnerProductSpace ℂ M] [CompleteSpace M] (L : (M →L[ℂ] ℂ) →L[ℂ] ℂ) :
     ∃ m : M, ∀ φ : M →L[ℂ] ℂ, L φ = φ m := by

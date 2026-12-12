@@ -66,7 +66,7 @@ private theorem square_error_bound (A B : ℕ → Operator H) (e : ℕ → ℝ) 
 
 set_option maxHeartbeats 800000 in
 /-- Two-sided bounds and finite tests for the model and the endpoints imply
-all five assertions about the subspace in Theorem C. Compactness of the
+all five assertions about the subspace in Theorem 1.1. Compactness of the
 evaluation sets follows from the finite evaluation tail estimates. -/
 theorem spaceability_of_finite_estimates [Nontrivial H] (T : Operator H) (hT : Transitive T)
     (hρ : spectralRadius ℂ T = 0) (b : ℕ → ℂ[X]) (hb : ∀ i, (b i).coeff 0 = 0)

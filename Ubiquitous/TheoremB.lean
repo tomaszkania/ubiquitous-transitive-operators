@@ -1,7 +1,7 @@
 import Ubiquitous.TheoremBFromSeed
 import Ubiquitous.Seed
 
-/-! # Theorem B on every separable infinite-dimensional Hilbert space -/
+/-! # Theorem 1.2 and the density part of Corollary 5.2 on every separable infinite-dimensional Hilbert space -/
 open TopologicalSpace
 noncomputable section
 namespace Ubiquitous

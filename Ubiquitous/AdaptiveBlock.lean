@@ -8,7 +8,7 @@ import Ubiquitous.Padding
 import Ubiquitous.Chain
 import Minimal.Lemma2
 
-/-! # The finite-dimensional modification used for Theorem C
+/-! # The finite-dimensional modification used for Theorem 1.1
 
 The upstream step chooses one admissible dimension. Here all sufficiently
 large dimensions are available, after the perturbation tolerance has been

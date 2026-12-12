@@ -16,26 +16,26 @@ namespace Ubiquitous.Claims
 
 variable (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- Strong-star density relative to the norm-closed unit ball (Theorem B, first part). -/
+/-- Strong-star density relative to the norm-closed unit ball (Corollary 5.2, density part). -/
 def strongStarDensity : Prop :=
   letI : TopologicalSpace (Operator H) := strongStarTopology H
   Dense {T : {T : Operator H // ‖T‖ ≤ 1} | Transitive T.val}
 
 /-- Every Π⁰₃ subset of a zero-dimensional Polish source reduces continuously
-to the transitive contractions in the WOT ball (Theorem B, second part). -/
+to the transitive contractions in the WOT ball (Theorem 1.2). -/
 def hardness : Prop :=
   ∀ (X : Type) [TopologicalSpace X] [PolishSpace X],
     IsTopologicalBasis {s : Set X | IsClopen s} → ∀ A : Set X, IsPi03 A →
       ∃ f : X → WOTBall H, Continuous f ∧ f ⁻¹' transitiveContractions H = A
 
 /-- Π⁰₃-hardness of the transitive contractions in the strong operator topology
-(Remark 4.3 in the paper). -/
+(Remark 4.4 in the paper). -/
 def sotHardness : Prop :=
   ∀ (X : Type) [TopologicalSpace X] [PolishSpace X],
     IsTopologicalBasis {s : Set X | IsClopen s} → ∀ A : Set X, IsPi03 A →
       ∃ f : X → SOTBall H, Continuous f ∧ f ⁻¹' transitiveContractionsSOT H = A
 
-/-- The subspace in Theorem C is WOT-closed in the entire algebra; the Banach
+/-- The subspace in Theorem 1.1 is WOT-closed in the entire algebra; the Banach
 space isomorphism uses the operator norm. -/
 def spaceability : Prop :=
   ∃ M : Submodule ℂ (Operator H),

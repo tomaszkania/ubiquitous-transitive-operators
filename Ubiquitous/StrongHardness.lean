@@ -4,9 +4,9 @@ import Ubiquitous.Statements
 
 /-! # Hardness in the strong operator topology
 
-Remark 4.3 of the paper. The reduction `ω ↦ B_ω` of Proposition 4.2 is only
-WOT-continuous, but its adjoint `ω ↦ B_ω* = c Z_ω* X_ω*` is SOT-continuous:
-`ω ↦ Z_ω` is norm-continuous and `ω ↦ X_ω*` is pointwise continuous.
+Remark 4.4 of the paper. The reduction `ω ↦ B_ω` of Section 4 is only
+WOT-continuous, but its adjoint `ω ↦ B_ω* = c Y_ω* X_ω*` is SOT-continuous:
+`ω ↦ Y_ω` is norm-continuous and `ω ↦ X_ω*` is pointwise continuous.
 Since transitivity passes to adjoints, the adjoint family reduces the
 finite-rows set to the transitive contractions in `(B₁, SOT)`. -/
 
@@ -111,7 +111,7 @@ theorem transitiveContractionsSOT_row_reduction (hinf : ¬FiniteDimensional ℂ 
   exact factorFamily_reduction_sot hA ha (successorFactor he) Z
     (continuous_successorFactor_adjoint he) hZ hfac hd hinj hR hbound
 
-/-- Remark 4.3: from a single transitive operator, the transitive
+/-- Remark 4.4: from a single transitive operator, the transitive
 contractions are Π⁰₃-hard and not Σ⁰₃ in the SOT contraction ball. -/
 theorem transitiveContractionsSOT_descriptive_lower_bound (hinf : ¬FiniteDimensional ℂ H)
     (T : Operator H) (ht : Transitive T) :

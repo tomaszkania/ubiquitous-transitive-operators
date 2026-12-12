@@ -6,7 +6,7 @@ import Ubiquitous.HilbertBasis
 
 Once the nilpotence index of a level is known, the next tolerance can be
 chosen to make that power of the limit arbitrarily small. This is the
-spectral-radius part of Lemma 5.5.
+quasi-nilpotence in Lemma 3.7(iii).
 -/
 open Polynomial IspMinimal
 noncomputable section

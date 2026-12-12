@@ -2,7 +2,11 @@ import Ubiquitous.DensityApproximation
 import Ubiquitous.HardnessTheorem
 import Ubiquitous.WeakFromStrong
 
-/-! # Theorem B of the manuscript -/
+/-! # Theorem 1.2 and the density part of Corollary 5.2 from any transitive operator
+
+The density conclusion is the density of the class of transitive contractions.
+It is not the statement of Proposition 5.1 for the scalar similarities of one
+fixed operator. -/
 
 open TopologicalSpace
 noncomputable section
@@ -10,7 +14,7 @@ namespace Ubiquitous
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- Both conclusions of Theorem B follow from any one transitive operator.
+/-- Theorem 1.2 and the density part of Corollary 5.2 follow from any one transitive operator.
 No property of the upstream tower occurs in the hypotheses. -/
 theorem theoremB_of_transitive (hinf : ¬FiniteDimensional ℂ H)
     (T : Operator H) (hT : Transitive T) :
