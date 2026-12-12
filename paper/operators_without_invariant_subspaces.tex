@@ -32,6 +32,9 @@
 \DeclareMathOperator{\ran}{ran}
 \DeclareMathOperator{\spn}{span}
 \DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Sim}{Sim}
+\DeclareMathOperator{\Alg}{Alg}
 \newcommand{\cspan}{\overline{\operatorname{span}}}
 
 \title[A Hilbert space of operators without invariant subspaces]{A Hilbert space of operators\\ without invariant subspaces}
@@ -41,7 +44,7 @@
 \thanks{Funding received from NCN Sonata-Bis 13 (2023/50/E/ST1/00067) is acknowledged with thanks.}
 \subjclass[2020]{Primary 47A15; Secondary 03E15, 46B87, 47A58}
 \keywords{Invariant subspace problem, transitive operator, weak operator topology, descriptive set theory, Borel hierarchy, spaceability}
-\date{6 December 2026}
+\date{12 December 2026}
 
 \begin{document}
 \begin{abstract}
@@ -50,10 +53,17 @@ We show that the dimensions and perturbation parameters in the finite-dimensiona
 construction of a recent preprint of Anthropic can be chosen so as to produce a weak-operator closed
 subspace of $\B(H)$, isomorphic to $\ell^2$, which consists of mutually
 commuting quasi-nilpotent operators, each non-zero member of which has only
-the trivial closed invariant subspaces. We also show that the set of contractions
-on $H$ without non-trivial closed invariant subspaces is $\boldsymbol{\Pi}^0_3$-hard in the closed
-unit ball of $\B(H)$ endowed with the weak operator topology; in
-particular, it is not a countable union of $G_\delta$-sets.
+the trivial closed invariant subspaces. All non-zero members of this space
+generate the same weak-operator closed algebra and have the same commutant,
+and the space is the range of a bounded projection on $\B(H)$. We also show
+that the set of contractions on $H$ without non-trivial closed invariant
+subspaces is $\boldsymbol{\Pi}^0_3$-hard in every non-empty relatively open
+subset of the closed unit ball of $\B(H)$ endowed with the weak operator
+topology; in particular, it is not a countable union of $G_\delta$-sets.
+Finally, the similarity orbit of every transitive operator $T$ is
+strong$^*$ dense in $\B(H)$, and its intersection with the ball of radius $R$
+is strong$^*$ dense in that ball whenever $R$ exceeds the spectral radius
+of~$T$.
 \end{abstract}
 \maketitle
 
@@ -101,17 +111,22 @@ wealth of results in this direction.) In Section~\ref{sec:density}, we
 record a bounded version of this observation for Hilbert spaces, in which
 the approximants lie in a prescribed ball and their adjoints converge as well
 (Proposition~\ref{prop:density}); in particular, $\Ntr$ is SOT$^*$-dense
-in~$B_1$. This is related to a question of Hadwin,
-Nordgren, Radjavi and Rosenthal~\cite[Remark~3]{hadwin}, who ask for a
-description of the strong$^*$ closure of the similarity orbit of an operator
-on~$H$: we show that, for a transitive operator~$T$, the strong$^*$ closure
-of the set of non-zero scalar multiples of operators similar to $T$ is all
-of~$\B(H)$.
+in~$B_1$. Hadwin, Nordgren, Radjavi and Rosenthal~\cite[Remark~3]{hadwin}
+ask for a description of the strong$^*$ closure of the similarity orbit
+$\Sim(T)=\{STS^{-1}:S\in\B(H)\text{ invertible}\}$ of an operator
+$T\in\B(H)$. We show that $\Sim(T)$ is SOT$^*$-dense in $\B(H)$ if and only
+if $p(T)$ has infinite rank for every non-zero polynomial $p$ of degree at
+most two, which is the case for every transitive operator $T$
+(Theorem~\ref{thm:orbit}). For transitive $T$, we also obtain the bounded
+version: $\Sim(T)\cap B_R$ is SOT$^*$-dense in $B_R$ for every $R>r(T)$
+(Theorem~\ref{thm:orbit-bounded}).
 
-Our main result shows that, despite being meagre, the set $\Ntr\cup\{0\}$
-may contain a large linear structure. Recall that a subset $\mathscr S$ of a
+Our main result shows that, despite being meagre, the set of transitive
+operators on $H$ is spaceable. Recall that a subset $\mathscr S$ of a
 Banach space is \emph{spaceable} if $\mathscr S\cup\{0\}$ contains a
 closed, infinite-dimensional subspace; see~\cite{ags,lineability}.
+Correspondingly, the bounded set $\Ntr\cup\{0\}$ contains the closed unit
+ball of such a subspace.
 On~$\ell^1$, Gallardo-Guti\'errez and Read~\cite{gr} constructed a
 quasi-nilpotent operator $T$ such that $f(T)$ is transitive for every
 non-constant germ $f$ of an analytic function at the origin. The following
@@ -140,6 +155,28 @@ way that, for every non-zero $S\in\M$, two consecutive powers of $T$ are
 strong limits of polynomials in~$S$; these two powers suffice to rule out
 non-trivial closed invariant subspaces of~$S$.
 
+The same finite-dimensional model gives more. For a family $\mathscr F$ of
+operators, let $\Alg_{\WOT}(\mathscr F)$ denote the smallest WOT-closed
+unital subalgebra of $\B(H)$ containing~$\mathscr F$. In
+Theorem~\ref{thm:common} we show that every non-zero $S\in\M$ satisfies
+\[
+  \Alg_{\WOT}(S)=\Alg_{\WOT}(T^2,T^3)\qquad\text{and}\qquad S'=T',
+\]
+where $S'$ denotes the commutant of~$S$. Thus all non-zero members of $\M$
+generate the same WOT-closed algebra. Moreover, $B_1\cap\M$ is compact for
+the strong$^*$ operator topology, and $\M$ is the range of a bounded
+projection on $\B(H)$ which annihilates every compact operator. The members
+of $\M$ are quasidiagonal with respect to one sequence of finite-rank
+projections, and their essential norms equal their norms
+(Proposition~\ref{prop:qd}). Quasi-nilpotent, quasidiagonal operators without
+non-trivial closed invariant subspaces have recently been studied by
+Badea~\cite{badea}. In the opposite direction, Sendall~\cite{sendall}
+constructs, for each $m\geqslant2$, a transitive quasi-nilpotent contraction
+$T$ and a unitary operator $U$ of order $m$ with $UT=\omega TU$ for a
+primitive $m$th root of unity~$\omega$; then $T^m$ commutes with $U$, and
+hence has non-trivial reducing subspaces, whereas the powers $T^{m_j}$ which
+span our space $\M$ are all transitive.
+
 We then turn to the descriptive complexity of~$\Ntr$. The argument in the
 proof of~\cite[Corollary~3.3]{gmm} due to Grivaux, Matheron and Menet shows
 that $\Ntr$ is a coanalytic subset of $(B_1,\WOT)$. Our second result
@@ -152,14 +189,18 @@ countable union of $G_\delta$-subsets of $(B_1,\WOT)$.
 \end{theorem}
 
 The same conclusion holds for the strong operator topology on~$B_1$; see
-Remark~\ref{rem:sot}. To prove Theorem~\ref{thm:hardness}, we start from an
+Remark~\ref{rem:sot}. It also holds locally: for every non-empty
+relatively open subset $\mathscr O$ of $B_1$, in either of these topologies,
+the set $\Ntr\cap\mathscr O$ is $\boldsymbol{\Pi}^0_3$-hard in~$\mathscr O$,
+and the reduction can be chosen to take only quasi-nilpotent values
+(Theorem~\ref{thm:local} and Corollary~\ref{cor:local}). To prove Theorem~\ref{thm:hardness}, we start from an
 arbitrary transitive operator, whose existence is guaranteed by
 Theorem~\ref{thm:spaceability}, and encode a $\{0,1\}$-valued matrix~$\omega$
 into a contraction $B_\omega$ which depends continuously on~$\omega$ and
 which is transitive if and only if each row of~$\omega$ contains only
 finitely many ones. We do not know the answer to the following question.
 
-\begin{question}
+\begin{question}\label{q:borel}
 Is $\Ntr$ a Borel subset of $(B_1,\WOT)$?
 \end{question}
 
@@ -168,11 +209,48 @@ notation, the necessary background from descriptive set theory and some
 elementary facts about transitive operators, together with short proofs of
 the results of Eisner and of Grivaux, Matheron and Menet mentioned above.
 Theorems~\ref{thm:spaceability} and~\ref{thm:hardness} are proved in
-Sections~\ref{sec:space} and~\ref{sec:hardness}, respectively, while
-Section~\ref{sec:density} contains the bounded version of the density
-theorem of Hadwin, Nordgren, Radjavi and Rosenthal. Finally,
-Section~\ref{sec:lean} describes the accompanying Lean~4 formalisation of
-our results.
+Sections~\ref{sec:space} and~\ref{sec:hardness}, respectively;
+Section~\ref{sec:space} also contains the further properties of $\M$
+described above. Section~\ref{sec:density} contains the bounded version of
+the density theorem of Hadwin, Nordgren, Radjavi and Rosenthal and our
+results on similarity orbits, and Section~\ref{sec:local} contains the local
+version of Theorem~\ref{thm:hardness}. Finally,
+Section~\ref{sec:lean} describes the accompanying Lean~4 formalisation and
+its scope.
+
+\section*{Methodology}
+The finite-dimensional construction recalled in
+Proposition~\ref{prop:blocks} is taken from the preprint~\cite{anthropic},
+which was generated by the AI system Claude (Anthropic); its PDF bears the
+byline Claude, its Hexagon record names Anthropic as contributor, and it is
+distributed under the CC~BY~4.0 licence. Our Lean formalisation includes the
+accompanying Lean proof~\cite{formalmath} of that construction.
+
+The author \fbox{\textup{[author's own contribution]}}. ChatGPT (OpenAI;
+model \fbox{\textup{[model version]}}) assisted with developing the
+arguments, with drafting the manuscript and with writing the Lean code. Claude (Anthropic; model
+\fbox{\textup{[model version]}}) checked the proofs, completed the Lean
+formalisation of the assertions listed in Section~\ref{sec:lean}, and
+assisted with the revision prompted by the comments acknowledged at the end
+of the paper.
+
+The present version incorporates a proof review of the manuscript of
+6~December 2026 \fbox{\textup{[prepared by / with: ...]}}. That review
+supplied the correction to Proposition~\ref{prop:blocks}\ref{H:basis}, the
+arguments of Theorem~\ref{thm:common}, Proposition~\ref{prop:qd},
+Theorems~\ref{thm:orbit} and~\ref{thm:orbit-bounded} and
+Theorem~\ref{thm:local}, and the references used in them. Claude Opus~5.5
+(Anthropic) checked these arguments, compared the hypotheses of the cited
+results of Barr\'ia and Herrero with the sources, and incorporated the
+additions into the manuscript and the Lean project.
+
+The results whose proofs have been verified in Lean~4 are listed precisely
+in Section~\ref{sec:lean}; the arguments of Theorem~\ref{thm:common},
+Proposition~\ref{prop:qd}, Theorems~\ref{thm:orbit},
+\ref{thm:orbit-bounded} and~\ref{thm:local}, and of
+Proposition~\ref{prop:density} for general $R$, have not been formalised. No
+other mathematical software was used. The author takes full responsibility
+for the content of this paper.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -327,18 +405,21 @@ $K_n=K_{n-1}\otimes\C^D$ with the following properties.
   to finitely many inequalities of the form $\tau_n\leqslant\theta$, where
   $\theta>0$ depends only on the data produced at the stages
   $1,\ldots,n-1$; any finite number of additional inequalities of this
-  form may be imposed. Then $D_n$, $u_0,\ldots,u_{D-1}$, $\varepsilon_n$
-  and $t_n$ are chosen. Moreover, $D_n$ may be replaced by any larger
-  integer (see Lemma~\ref{lem:padding} below).
+  form may be imposed. Then $D_n$ and $u_0,\ldots,u_{D-1}$ are chosen;
+  here $D_n$ may be replaced by any larger integer (see
+  Lemma~\ref{lem:padding} below). Only afterwards are $\varepsilon_n$, the
+  positive lower bound $\mu_n$ used in~\cite{anthropic}, and $t_n$ chosen.
 \item\label{H:multipliers} $u_0=-1$, $u_{D-1}=1$ and $|u_j|\leqslant\tau_n$
   for $0<j<D-1$.
 \item\label{H:perturbation} Let $x=t\otimes I$ and
   $y=t\otimes\diag(u_0,\ldots,u_{D-1})+\tau_nI\otimes J_D$, regarded as
   operators on $K_n$. Then $t_n$ is a contraction, $\|t_n-x\|\leqslant\tau_n$
   and $t_n^d=\varepsilon_ny$.
-\item\label{H:basis} Let $\xi$ be a cyclic vector for $t$. The vectors
+\item\label{H:basis} There is a cyclic vector $\xi$ for $t$, fixed in the
+  construction of $t_n$, such that the vectors
   $\zeta_{i,j}=x^iy^j(\xi\otimes\bfe_0)$, where $0\leqslant i<d$ and
-  $0\leqslant j<D$, form a basis of $K_n$, and
+  $0\leqslant j<D$, form a basis of $K_n$ with the following action
+  of~$t_n$:
   \[
     t_n\zeta_{i,j}=\zeta_{i+1,j}\ (i<d-1),\qquad
     t_n\zeta_{d-1,j}=\varepsilon_n\zeta_{0,j+1}\ (j<D-1),\qquad
@@ -392,6 +473,22 @@ The only property which is not immediate is~\eqref{eq:product}, and it
 holds because $\prod_{j=0}^{D'-1}(1-u_j'z)$ is obtained from
 $\prod_{j=0}^{D-1}(1-u_jz)$ by inserting $D'-D$ factors equal to~$1$.
 \end{proof}
+
+In the construction of~\cite[Lemma~3.2]{anthropic}, the number
+$\varepsilon_n$ and the lower bound $\mu_n$ are chosen after $D_n$ and the
+scalars $u_j$; we choose them after the padding of
+Lemma~\ref{lem:padding}. The new value of $\mu_n$ only constrains the
+choices made at later stages.
+
+The cyclic vector in~\ref{H:basis} cannot be prescribed arbitrarily. Indeed,
+suppose that $d>1$, and let $\xi'=(I+t)\xi$. This vector is cyclic for $t$,
+because $I+t$ is invertible and commutes with~$t$, and the corresponding
+vectors satisfy $\zeta'_{i,j}=\zeta_{i,j}+\zeta_{i+1,j}$, where
+$\zeta_{d,j}=0$. Thus $\zeta'_{d-1,0}=\zeta_{d-1,0}$, whereas
+$\zeta'_{0,1}=\zeta_{0,1}+\zeta_{1,1}\ne\zeta_{0,1}$, so the same operator
+$t_n$ cannot map this common vector both to $\varepsilon_n\zeta_{0,1}$ and
+to $\varepsilon_n\zeta'_{0,1}$. The arguments below use only the basis
+provided by~\ref{H:basis}.
 
 By~\ref{H:perturbation}, $\|\widehat{t_n}-\widehat{t_{n-1}}\|=
 \|t_n-x\|\leqslant\tau_n$. Since $\tau_{n+1}\leqslant\tau_n/2$ (this is one of the conditions imposed
@@ -447,7 +544,8 @@ For $n\in\N$, put
   b_n(z)=\frac{z^{m_n}}{c_n}\qquad\text{and}\qquad
   E_n=\widehat{b_n(t_n)}.
 \]
-Here $c_n>0$ because $t_n$ is nilpotent of order exactly~$d_n$.
+Here $c_n>0$ because $t_n$ is nilpotent of order exactly~$d_n$. We also
+set $m_0=d_0-1=0$ and $c_0=1$.
 
 \begin{corollary}\label{cor:top-power}
 For each $n\in\N$, under the identification
@@ -592,7 +690,8 @@ and $t_n^d=\varepsilon_ny$, we have $W=\varepsilon_n^{-1}f(t_n)^\nu$, so
 that $W$ is a polynomial in~$t_n$. Using~\eqref{eq:telescope} and the
 uniform coefficient bounds, we see that $\|f(t_n)-f(x)\|$ and
 $\|W-Zh(x)^\nu\|=\|W-\sigma w(x)\|$ are bounded by a constant multiple of
-$\tau_n$, and then, since $f(t_n)$ commutes with $W$ and $f(x)$ commutes
+$\tau_n$; for the latter, we estimate $W$ in the form $yh(t_n)^\nu$, so that
+no factor $\varepsilon_n^{-1}$ enters the constant. Then, since $f(t_n)$ commutes with $W$ and $f(x)$ commutes
 with $\sigma w(x)$, that
 \[
   \|\Psi(f(t_n),W)-\Psi(f(x),\sigma w(x))\|\leqslant C_n\tau_n,
@@ -641,7 +740,10 @@ where $\Gamma_1=1$.
 \item\label{C:D} The number $D_n$ is even and divisible by
   $m_1,\ldots,m_{n-1}$.
 \end{enumerate}
-These choices are permitted by~\ref{H:freedom}. Then $d_n=d_{n-1}D_n$ is even
+These choices are permitted by~\ref{H:freedom}. The constant $C_n$ does
+not depend on $\tau_n$, $D_n$ or $\varepsilon_n$, whereas $\Gamma_n$, which
+may depend on $\varepsilon_n$, first enters the inequalities imposed on
+$\tau_{n+1}$; hence no choice is circular. Then $d_n=d_{n-1}D_n$ is even
 and $m_n=d_n-1$ is odd for every $n\in\N$, and $m_j$ divides $d_{n-1}$
 whenever $j\leqslant n-2$. Let $T$ be the transitive contraction provided
 by~\ref{H:transitive}, and set
@@ -795,8 +897,10 @@ $Q_n(U(a))\to T^{k_0}$ in the strong operator topology.
 
 Now let $M\ne\{0\}$ be a closed subspace of $H$ which is invariant
 under~$U(a)$. Then $M$ is invariant under each $Q_n(U(a))$, and hence under
-$T^{m+1}$ and $T^{m+2}$. Since every integer $k\geqslant m(m+1)$ is a sum of
-copies of $m+1$ and $m+2$, the subspace $M$ is invariant under $T^k$ for
+$T^{m+1}$ and $T^{m+2}$. Every integer $k\geqslant m(m+1)$ is a sum of
+copies of $m+1$ and $m+2$: write $k=q(m+1)+s$ with $0\leqslant s\leqslant
+m$; then $q\geqslant m\geqslant s$, and $k=(q-s)(m+1)+s(m+2)$. Hence the
+subspace $M$ is invariant under $T^k$ for
 every $k\geqslant r=m(m+1)$. Take $x\in M\setminus\{0\}$. Since $T$ is
 transitive, it is injective by
 Lemma~\ref{lem:elementary}\ref{lem:elementary:iii} (applied with
@@ -936,7 +1040,9 @@ is isomorphic to $\ell^2$, it is reflexive, so there is $S_0\in\M$ such that
 $\Lambda(\varphi)=\varphi(S_0)$ for every $\varphi\in\M^*$. Applying this
 identity to the restriction of $\omega_{x,y}$ to $\M$, we obtain $\langle
 Sx,y\rangle=\langle S_0x,y\rangle$ for all $x,y\in H$, so that
-$S=S_0\in\M$.
+$S=S_0\in\M$. Note that this argument does not require a WOT-convergent net
+in $\M$ to be norm bounded; the uniform bound on the vector representatives
+makes $\Lambda$ bounded.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:spaceability}]
@@ -945,6 +1051,166 @@ Propositions~\ref{prop:M},~\ref{prop:M-transitive}
 and~\ref{prop:wot-closed}. Since $B_1$ is WOT-compact and $\M$ is
 WOT-closed, $B_1\cap\M$ is WOT-compact, and
 $(B_1\cap\M)\setminus\{0\}\subseteq\Ntr$ by~(iii).
+\end{proof}
+
+\subsection{Further properties of $\M$}
+We keep the notation and the choice of parameters of
+Section~\ref{subsec:parameters}. For a family $\mathscr F\subseteq\B(H)$, let
+$\Alg_{\WOT}(\mathscr F)$ be the smallest WOT-closed unital subalgebra of
+$\B(H)$ containing~$\mathscr F$, and for $S\in\B(H)$, let $S'$ denote the
+commutant of~$S$.
+
+\begin{theorem}\label{thm:common}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{thm:common:i} Every non-zero $S\in\M$ satisfies
+  \[
+    \Alg_{\WOT}(S)=\Alg_{\WOT}(T^2,T^3)\qquad\text{and}\qquad S'=T'.
+  \]
+\item\label{thm:common:ii} The set $B_1\cap\M$ is compact in the
+  strong$^*$ operator topology.
+\item\label{thm:common:iii} There is a bounded projection $\mathscr P$ on
+  $\B(H)$ with range $\M$ which annihilates every compact operator, and
+  $\|\mathscr P\|\leqslant(2+\delta)/(1-\delta)$. The projection
+  $\mathscr P$ is not WOT-continuous.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\ref{thm:common:i} Let $S\in\M\setminus\{0\}$. Since
+$\Alg_{\WOT}(S)=\Alg_{\WOT}(cS)$ for $c\ne0$, we may assume that
+$S=U(a)$ with $\|a\|_2=1$. Let $m=m_{j_0}$ be as in the proof of
+Proposition~\ref{prop:M-transitive}. That proof shows that $T^{m+1}$ and
+$T^{m+2}$ are SOT-limits of polynomials in $S$, so they belong to
+$\Alg_{\WOT}(S)$, and hence so does $T^k$ for every $k\geqslant m(m+1)$.
+
+To recover the low powers, let $n\geqslant2$, put $d=d_{n-1}$, use the
+operators $x$ and $y$ of Proposition~\ref{prop:blocks} at stage $n$, and let
+$Z=\bigl(I\otimes(P_{D_n-1}-P_0)\bigr)x$ as in the proof of
+Lemma~\ref{lem:interpolation}; we identify operators on $K_n$ with their
+ampliations. The proof of Corollary~\ref{cor:top-power} gives
+$c_n=(\varepsilon_n\tau_n)^{D_n-1}c_{n-1}$, and hence
+\[
+  c_n\leqslant\varepsilon_n^2.
+\]
+Indeed, if $\varepsilon_n\leqslant1$, this follows from $D_n\geqslant3$ and
+$\tau_n,c_{n-1}\leqslant1$, and otherwise from $c_n\leqslant1$. By~\ref{H:perturbation},
+$t_n^{2d}=\varepsilon_n^2y^2$. Moreover,
+$m_n=dD_n-1\geqslant d(2d+1)-1\geqslant2d$. Hence~\eqref{eq:telescope},
+\eqref{eq:T-tn} and the first inequality in~\eqref{eq:C1} with $j=n$ give
+\[
+  \|\varepsilon_n^{-2}T^{2d}-y^2\|
+  =\varepsilon_n^{-2}\|T^{2d}-\widehat{t_n}^{\,2d}\|
+  \leqslant\frac{4d\tau_{n+1}}{\varepsilon_n^2}
+  \leqslant\frac{2\tau_{n+1}m_n}{c_n}\leqslant2^{-n-3}.
+\]
+Since $\|y-Z\|\leqslant2\tau_n$, $\|y\|\leqslant2$ and $\|Z\|\leqslant1$,
+we have $\|y^2-Z^2\|\leqslant6\tau_n$, and
+$Z^2=t_{n-1}^2\otimes(P_0+P_{D_n-1})$, whose ampliation is
+$\widehat{t_{n-1}}^{\,2}\Pi_n$. As in the proof of
+Proposition~\ref{prop:M-transitive}, $\widehat{t_{n-1}}^{\,2}\Pi_n\to T^2$ in
+the strong operator topology, and therefore
+\[
+  \varepsilon_n^{-2}T^{2d_{n-1}}\xrightarrow{\ \SOT\ }T^2
+  \qquad\text{and}\qquad
+  \varepsilon_n^{-2}T^{2d_{n-1}+1}\xrightarrow{\ \SOT\ }T^3
+  \qquad(n\to\infty),
+\]
+where the second assertion follows from the first by multiplication on the
+right by~$T$. Since $d_{n-1}\to\infty$, both sequences eventually lie in
+$\Alg_{\WOT}(S)$, and hence $T^2,T^3\in\Alg_{\WOT}(S)$.
+
+Conversely, $d_1=D_1\geqslant3$, so $m_j\geqslant2$ for every $j\in\N$, and
+each $G_j=T^{m_j}/c_j$ is a product of copies of $T^2$ and~$T^3$. As $S$ is a
+norm limit of linear combinations of the operators $G_j$, it belongs to
+$\Alg_{\WOT}(T^2,T^3)$. This proves the first identity.
+
+If $X\in S'$, then $X$ commutes with every member of $\Alg_{\WOT}(S)$, in
+particular with $T^2$ and $T^3$, so that
+$T^2(XT-TX)=XT^3-T^3X=0$. Since $T$ is injective
+(Lemma~\ref{lem:elementary}\ref{lem:elementary:iii}), so is $T^2$, and hence
+$X\in T'$. Conversely, every operator commuting with $T$ commutes with all
+polynomials in $T$ and their norm limits, and in particular with~$S$.
+
+\ref{thm:common:ii} By~\eqref{eq:U}, the set
+$\{a\in\ell^2:\|U(a)\|\leqslant1\}$ is bounded; being convex and
+norm-closed, it is weakly compact. On bounded subsets of $\ell^2$, the
+compact maps $a\mapsto U(a)x$ and $a\mapsto U(a)^*x$ of
+Lemma~\ref{lem:compact}\ref{lem:compact:ii} are continuous from the weak
+topology to the norm topology. Hence $U$ maps this weakly compact set
+continuously onto $B_1\cap\M$ endowed with the strong$^*$ operator topology,
+and the latter is compact.
+
+\ref{thm:common:iii} Let $(\mathbf u_j)_{j\in\N}$ be the standard unit vector
+basis of~$\ell^2$. For $N\in\N$, choose a unit vector $\psi_N\in H_{>N+1}$,
+put $z_N=\bfe_0^{\otimes N}\otimes\bfe_1\otimes\psi_N$ as in the proof of
+Lemma~\ref{lem:factorisation}, and define
+$\Upsilon_N\colon\B(H)\to\ell^2$ by
+\[
+  \Upsilon_N(A)=\sum_{j=1}^N\langle Az_N,E_jz_N\rangle\,\mathbf u_j.
+\]
+Since the vectors $E_jz_N$ ($1\leqslant j\leqslant N$) are orthonormal,
+Bessel's inequality gives $\|\Upsilon_N(A)\|_2\leqslant\|Az_N\|\leqslant\|A\|$.
+By Tychonoff's theorem, the product of the weakly compact balls
+$\|A\|B_{\ell^2}$ ($A\in\B(H)$) is compact, so there is a subnet of
+$(\Upsilon_N)$ which converges pointwise weakly to a map
+$\Upsilon\colon\B(H)\to\ell^2$. This map is linear, and
+$\|\Upsilon(A)\|_2\leqslant\|A\|$. For $N\geqslant j$, we have
+$\Upsilon_N(E_j)=\mathbf u_j$, so that $\Upsilon(E_j)=\mathbf u_j$. Since
+$z_N=P_N^-z_N$, Lemma~\ref{lem:compact}\ref{lem:compact:i} shows that
+$z_N\to0$ weakly; hence $\|\Upsilon_N(K)\|_2\leqslant\|Kz_N\|\to0$ for
+every compact operator $K$, and so $\Upsilon(K)=0$.
+
+For $a\in\ell^2$, the series $\sum_ja_jE_j$ converges in norm
+by~\eqref{eq:model-basis}, and $\Upsilon(\sum_ja_jE_j)=a$. Therefore, by the
+estimate in the proof of Proposition~\ref{prop:M},
+\[
+  \|\Upsilon U(a)-a\|_2=\Bigl\|\Upsilon\Bigl(\sum_ja_j(G_j-E_j)\Bigr)\Bigr\|_2
+  \leqslant\delta\|a\|_2,
+\]
+so that $\Upsilon U$ is invertible on $\ell^2$ with
+$\|(\Upsilon U)^{-1}\|\leqslant(1-\delta)^{-1}$. Put
+$\mathscr P=U(\Upsilon U)^{-1}\Upsilon$. Then $\mathscr P^2=\mathscr P$,
+$\mathscr PU(a)=U(a)$ for every $a\in\ell^2$, the range of $\mathscr P$ is
+$\M$, $\|\mathscr P\|\leqslant(2+\delta)/(1-\delta)$, and $\mathscr P$
+annihilates every compact operator. Since the finite-rank operators are
+WOT-dense in $\B(H)$ and $\mathscr P\ne0$, the projection $\mathscr P$ is not
+WOT-continuous.
+\end{proof}
+
+For $j\in\N$, recall that $P_{K_j}$ denotes the orthogonal projection of $H$
+onto its finite-dimensional subspace~$K_j$, and let $\|S\|_{\mathrm e}$ denote the
+essential norm of $S\in\B(H)$, that is, its distance to the compact
+operators.
+
+\begin{proposition}\label{prop:qd}
+For every $S\in\M$, we have $\|SP_{K_j}-P_{K_j}S\|\to0$ as $j\to\infty$, and
+$\|S\|_{\mathrm e}=\|S\|$. In particular, every member of $\M$ is
+quasidiagonal with respect to the increasing sequence $(P_{K_j})$ of
+finite-rank projections, which converges strongly to~$I$.
+\end{proposition}
+
+\begin{proof}
+Write $S=U(a)$, and let $q_N$ be the polynomial with $\sum_{j\leqslant N}a_jG_j=q_N(T)$.
+Since $\widehat{t_n}\to T$ in norm, $S$ is the norm limit of the operators
+$q_N(\widehat{t_n})=\widehat{q_N(t_n)}$ for suitable $N,n\to\infty$; thus
+$S$ is a norm limit of ampliations $\widehat B$ of operators $B$ on finite
+levels~$K_n$.
+
+Let $B\in\B(K_n)$, and let $j\geqslant n$. Under the identification
+$H=K_j\otimes H_{>j}$, the subspace $K_j$ corresponds to
+$K_j\otimes\omega_j$, where $\omega_j\in H_{>j}$ is the unit vector which
+represents $1\in\C$ at level~$j$, so that $P_{K_j}=I\otimes P_{\C\omega_j}$,
+while $\widehat B=(B\otimes I)\otimes I$. Hence $\widehat B$ commutes with
+$P_{K_j}$. Moreover, if $u\in K_j$ is a unit vector with $\|(B\otimes I)u\|=\|B\|$
+and $(\psi_k)$ is an orthonormal sequence in the infinite-dimensional space
+$H_{>j}$, then the vectors $u\otimes\psi_k$ converge weakly to zero, so
+$\|(\widehat B-K)(u\otimes\psi_k)\|\to\|B\|$ for every compact operator~$K$;
+consequently $\|\widehat B\|_{\mathrm e}=\|\widehat B\|$.
+
+Both conclusions pass to norm limits, because
+$\|SP_{K_j}-P_{K_j}S\|\leqslant2\|S-\widehat B\|+\|\widehat BP_{K_j}-P_{K_j}\widehat B\|$ and
+because the essential norm and the norm are $1$-Lipschitz. Finally, $P_{K_j}\to I$
+strongly because $\bigcup_jK_j$ is dense in~$H$.
 \end{proof}
 
 \section{The proof of Theorem~\ref{thm:hardness}}\label{sec:hardness}
@@ -1081,7 +1347,8 @@ and $g_n^\omega-e_n\in\spn\{e_1,\ldots,e_{n-1}\}$. By induction,
 $\spn\{g_1^\omega,\ldots,g_n^\omega\}=\spn\{e_1,\ldots,e_n\}$ for every
 $n$, which implies the final clause.
 
-\ref{lem:Y:ii} The $n$th summand is a rank-one operator of norm at most
+\ref{lem:Y:ii} The $n$th summand is an operator of rank at most one (it
+vanishes for $n=1$, because $g_1^\omega=e_1$) and of norm at most
 $\|g_n^\omega-e_n\|\,\|Ae_n\|\leqslant(2^n-1)8^{-n}<4^{-n}$, and
 $\sum_n4^{-n}=1/3$. Moreover, the $n$th summand depends only on the values of
 $\omega$ at the positions $\pi^{-1}(\{1,\ldots,n\})$, so it is locally
@@ -1224,21 +1491,22 @@ $J\in\overline{\mathscr D}$.
 Now let $N\in\B(H)$ be a non-zero nilpotent operator of finite rank. The
 finite-dimensional subspace $F=\ran N+\ran N^*$ is invariant under $N$ and
 $N^*$, and $N$ vanishes on $F^\perp=\ker N^*\cap\ker N$. By the Jordan
-normal form, there are an invertible operator $R_0$ on $F$ and an
-orthonormal basis of $F$ with respect to which $R_0N|_FR_0^{-1}$ is an
-operator $J$ of the kind considered above. Setting $R=R_0\oplus I_{F^\perp}$,
-we obtain $N=R^{-1}JR\in\overline{\mathscr D}$. Finally, $0=\lim_{s\to0}sT$
+normal form, there are an invertible operator $V_0$ on $F$ and an
+orthonormal basis of $F$ with respect to which $V_0N|_FV_0^{-1}$ is an
+operator $J$ of the kind considered above. Setting $V=V_0\oplus I_{F^\perp}$,
+we obtain $N=V^{-1}JV\in\overline{\mathscr D}$. Finally, $0=\lim_{s\to0}sT$
 belongs to $\overline{\mathscr D}$.
 
 \emph{Step 2: the nilpotent operators of finite rank in $B_R$ are
 SOT$^*$-dense in $B_R$.} The strong$^*$ density of the nilpotent
-contractions was also proved by Grivaux and Matheron~\cite{gm}; we include
+contractions was also proved by Grivaux and
+Matheron~\cite[Proposition~4.6]{gm}; we include
 the short argument for completeness. Let $A\in B_R$, and let
 $x_1,\ldots,x_k\in H$. Let $F$ be the linear span of the vectors $x_i$,
 $Ax_i$ and $A^*x_i$ for $1\leqslant i\leqslant k$, and let
 $C=P_FA|_F\in\B(F)$. Then $\|C\|\leqslant R$, and $Cx_i=Ax_i$ and
 $C^*x_i=A^*x_i$ for each~$i$. For $m\in\N$, let $J_m$ be the forward shift
-on $\C^m$, so that $J_m$ is nilpotent and $\|J_m\|=1$, and let
+on $\C^m$, so that $J_m$ is nilpotent and $\|J_m\|\leqslant1$, and let
 $v_m=m^{-1/2}(1,\ldots,1)\in\C^m$. Then
 \[
   \|J_mv_m-v_m\|=\|J_m^*v_m-v_m\|=m^{-1/2}.
@@ -1274,18 +1542,214 @@ Lemma~\ref{lem:elementary}\ref{lem:elementary:i} and
 Proposition~\ref{prop:known}.
 \end{proof}
 
-\begin{remark}
+\subsection{Similarity orbits}
 In~\cite[Remark~3]{hadwin}, Hadwin, Nordgren, Radjavi and Rosenthal ask
 for a description of the strong$^*$ closure of the similarity orbit
-$\{STS^{-1}:S\in\B(H)\ \text{invertible}\}$ of an operator $T\in\B(H)$.
-Proposition~\ref{prop:density} shows that, for a transitive operator $T$,
-the strong$^*$ closure of the set of non-zero scalar multiples of operators
-in this orbit is all of $\B(H)$. We do not know whether the same is true of
-the similarity orbit itself. Note that the scalar factors are needed in
-Step~1 of the proof whenever $T$ is not quasi-nilpotent: by the upper
-semicontinuity of the spectrum, every norm limit of operators similar to
-$T$ has spectrum containing $\sigma(T)$, so that it cannot be nilpotent.
+$\Sim(T)=\{STS^{-1}:S\in\B(H)\ \text{invertible}\}$ of an operator
+$T\in\B(H)$. The following result settles the case of density, and shows
+that the scalar factors in Proposition~\ref{prop:density} are not needed if
+no bound on the norm is imposed.
+
+\begin{theorem}\label{thm:orbit}
+Let $T\in\B(H)$. Then $\Sim(T)$ is SOT$^*$-dense in $\B(H)$ if and only if
+$p(T)$ has infinite rank for every non-zero polynomial $p$ of degree at most
+two. In particular, $\Sim(T)$ is SOT$^*$-dense in $\B(H)$ for every
+transitive operator~$T$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $p\ne0$ has degree at most two and that $\rank p(T)=k<\infty$.
+The map $B\mapsto B^2$ is continuous from $(\B(H),\SOT^*)$ to
+$(\B(H),\WOT)$, because $\langle B^2x,y\rangle=\langle Bx,B^*y\rangle$, and
+hence so is $B\mapsto p(B)$. The set of operators of rank at most $k$ is
+WOT-closed, because an operator $C$ has rank at most $k$ if and only if
+$\det(\langle Cx_i,y_l\rangle)_{i,l=0}^k=0$ for all
+$x_0,\ldots,x_k,y_0,\ldots,y_k\in H$. Since $p(STS^{-1})=Sp(T)S^{-1}$ has
+rank $k$, every $B$ in the SOT$^*$-closure of $\Sim(T)$ satisfies
+$\rank p(B)\leqslant k$. This excludes $B=\lambda I$ whenever
+$p(\lambda)\ne0$, so $\Sim(T)$ is not SOT$^*$-dense.
+
+Conversely, suppose that $p(T)$ has infinite rank for every non-zero $p$ of
+degree at most two; that is, every non-trivial linear combination of $I$,
+$T$ and $T^2$ has infinite rank. Let $A\in\B(H)$, let $x_1,\ldots,x_k\in H$,
+let $F$ be the linear span of the vectors $x_i$, $Ax_i$ and $A^*x_i$, and let
+$C=P_FA|_F$. By a theorem of Barr\'ia~\cite[Theorem~5]{barria}, applied to the
+pair $(T,T^2)$ and to $(C,C^2)\in\B(F)^2$, there is $B\in\Sim(T)$ such that
+the compressions of $B$ and $B^2$ to $F$ are $C$ and $C^2$, respectively.
+Writing
+\[
+  B=\begin{pmatrix}C&L\\ D&E\end{pmatrix}\qquad\text{on }F\oplus F^\perp,
+\]
+we obtain $C^2+LD=C^2$, that is, $LD=0$. Let $P$ be the orthogonal projection
+of $F^\perp$ onto the finite-dimensional subspace $\ran D$, so that $LP=0$,
+and for $s>0$, let $\Omega_s=sP+s^{-1}(I-P)\in\B(F^\perp)$. Conjugating $B$
+by the invertible operator $I_F\oplus\Omega_s$, we obtain an element of
+$\Sim(T)$ in which $C$ is unchanged, $D$ is replaced by $\Omega_sD=sD$ and
+$L$ is replaced by $L\Omega_s^{-1}=sL$. As $s\to0$, this operator and its
+adjoint converge at each $x_i$ to $Cx_i=Ax_i$ and to $C^*x_i=A^*x_i$,
+respectively. Hence $A$ lies in the SOT$^*$-closure of $\Sim(T)$.
+
+Finally, if $T$ is transitive, then $p(T)$ is injective for every non-zero
+polynomial $p$ by Lemma~\ref{lem:elementary}\ref{lem:elementary:ii}, and so
+it has infinite rank.
+\end{proof}
+
+For the bounded version, recall that $\sigma_{\mathrm e}(T)$ denotes the
+essential spectrum of $T$, and let $\sigma_{\mathrm{lre}}(T)$ be the set of
+$\lambda\in\C$ for which $T-\lambda I$ is not semi-Fredholm. We use the
+restricted similarity orbit theorem of Herrero~\cite[Corollary~1.6]{herrero90},
+in the formulation of Scherer~\cite[Theorem~5.3]{scherer}; compare also
+Fialkow~\cite{fialkow}.
+
+\begin{theorem}\label{thm:orbit-bounded}
+Let $T\in\B(H)$ be transitive, and let $R>r(T)$. Then $\Sim(T)\cap B_R$ is
+SOT$^*$-dense in~$B_R$. In particular, this holds for every $R>0$ and every
+non-zero $T\in\M$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:elementary}\ref{lem:elementary:iii}, $T-\lambda I$ has
+non-closed range, and so is not semi-Fredholm, for every
+$\lambda\in\sigma(T)$; hence
+$\sigma(T)=\sigma_{\mathrm e}(T)=\sigma_{\mathrm{lre}}(T)$. This set is
+connected, because a Riesz idempotent associated with a non-trivial clopen
+subset of $\sigma(T)$ would have a non-trivial closed invariant range.
+Consequently, $\sigma_{\mathrm e}(T)$ has an isolated point only if
+$\sigma(T)=\{\lambda\}$ for some $\lambda\in\C$. In that case, no positive
+power of $T-\lambda I$ is compact: such a power is non-zero by injectivity,
+and it commutes with $T$, so Lomonosov's theorem~\cite{lomonosov} would give
+$T$ a non-trivial closed invariant subspace. Thus no isolated point of
+$\sigma_{\mathrm e}(T)$ has finite order in the sense
+of~\cite{herrero90,scherer}, and the restricted similarity orbit theorem
+applies to~$T$: the norm closure of $\Sim(T)$ consists of the operators $X$
+such that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item the isolated points of $\sigma(X)$ which do not belong to
+  $\sigma_{\mathrm e}(X)$ belong to the corresponding set for $T$, with the
+  same dimensions of the kernels, and every component of
+  $\sigma_{\mathrm{lre}}(X)$ meets $\sigma_{\mathrm e}(T)$;
+\item $T-\lambda I$ is semi-Fredholm whenever $X-\lambda I$ is, and then the
+  indices agree and $\min\{\dim\ker(X-\lambda I)^k,\dim\ker(X^*-\bar\lambda
+  I)^k\}\geqslant\min\{\dim\ker(T-\lambda I)^k,\dim\ker(T^*-\bar\lambda I)^k\}$
+  for every $k\in\N$.
+\end{enumerate}
+
+Let $A\in B_R$ with $\|A\|<R$, let $x_1,\ldots,x_k\in H$, and let $F$ and $C$
+be as in the proof of Theorem~\ref{thm:orbit}. Choose $s$ with
+$\max\{r(T),\|A\|\}<s<R$, and let $D_s$ be a diagonal operator on
+$F^\perp$ whose diagonal entries are dense in the closed disc
+$\overline{\mathbb D}_s$ of radius $s$ about $0$, each entry being repeated
+infinitely often. Put $X=C\oplus D_s$. Then
+$\sigma(X)=\sigma_{\mathrm e}(X)=\sigma_{\mathrm{lre}}(X)=\overline{\mathbb
+D}_s$, because $\sigma(C)\subseteq\overline{\mathbb D}_s$. This disc has no
+isolated points, it is connected and it contains the non-empty set
+$\sigma_{\mathrm e}(T)$, and for $|\lambda|>s$ both $X-\lambda I$ and
+$T-\lambda I$ are invertible, so that the index and minimal index conditions
+hold trivially. Hence $X$ lies in the norm closure of $\Sim(T)$.
+
+Now $\|X\|=s<R$, so $X$ is a norm limit of elements of $\Sim(T)\cap B_R$.
+Moreover, $Xx_i=Ax_i$ and $X^*x_i=A^*x_i$ for each~$i$. Hence $A$ lies in
+the SOT$^*$-closure of $\Sim(T)\cap B_R$. This closure is norm-closed, and
+every $A\in B_R$ is the norm limit of the operators $rA$ with $0<r<1$, which
+proves the first assertion. The second follows because every non-zero
+$T\in\M$ is transitive and quasi-nilpotent.
+\end{proof}
+
+\begin{remark}\label{rem:orbits}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Let $T$ be transitive and $R>0$, and choose $\alpha\ne0$ with
+  $|\alpha|r(T)<R$. Applying Theorem~\ref{thm:orbit-bounded} to the
+  transitive operator $\alpha T$, we see that
+  $\{\alpha STS^{-1}:S\in\B(H)\text{ invertible}\}\cap B_R$ is
+  SOT$^*$-dense in $B_R$; that is, Proposition~\ref{prop:density} holds with
+  one fixed scalar, and with $\alpha=1$ if $T$ is quasi-nilpotent.
+\item The hypothesis $R>r(T)$ cannot be replaced by $R<r(T)$, since every
+  operator similar to $T$ has norm at least $r(T)$. We do not know what
+  happens for $R=r(T)$.
+\item Step~1 of the proof of Proposition~\ref{prop:density} uses scalar
+  factors whenever $T$ is not quasi-nilpotent: by the upper semicontinuity
+  of the spectrum, every norm limit of operators similar to $T$ has spectrum
+  containing $\sigma(T)$, and so it cannot be nilpotent. The proof of
+  Theorem~\ref{thm:orbit-bounded} avoids this obstruction by approximating a
+  normal operator whose spectrum is a disc rather than a nilpotent operator.
+  For norm approximation of infinite ampliations of nilpotent matrices, see
+  Badea~\cite[Theorem~A]{badea}.
+\end{enumerate}
 \end{remark}
+
+\section{\texorpdfstring{A local version of Theorem~\ref{thm:hardness}}{A local version of Theorem 1.2}}\label{sec:local}
+
+\begin{theorem}\label{thm:local}
+Let $\mathscr O$ be a non-empty relatively SOT$^*$-open subset of~$B_1$.
+There is a map $g\colon2^{\N\times\N}\to B_1$ which is continuous with
+respect to the strong operator topology on $B_1$, whose range is contained
+in $\mathscr O$ and consists of quasi-nilpotent operators, and which
+satisfies $g^{-1}(\Ntr)=\Ptr$.
+\end{theorem}
+
+\begin{proof}
+By Step~2 of the proof of Proposition~\ref{prop:density} (with $R=1$),
+$\mathscr O$ contains a nilpotent operator of finite rank; replacing it by a
+scalar multiple $rN$ with $r<1$ close to~$1$, we obtain a nilpotent operator
+$N\in\mathscr O$ of finite rank with $\|N\|<1$. Since SOT$^*$-open sets are
+norm-open, there is $\eta>0$ such that the open norm ball of radius
+$8\eta$ about $N$ is contained in~$\mathscr O$. By Step~1 of the proof of
+Proposition~\ref{prop:density}, applied to a non-zero member of~$\M$, there
+is a quasi-nilpotent transitive operator $A$ with $\|A-N^*\|<\eta$.
+
+We apply the construction of Section~\ref{sec:hardness} to this operator,
+with $T_0=A$ and $\lambda=0$. Let $(e_n)$ be a sequence as in
+Lemma~\ref{lem:almost-kernel}. Discarding the first $M$ terms and
+re-indexing, we obtain an orthonormal sequence in $\ran A^*$ with
+$\|Ae_n\|\leqslant8^{-n-M}\leqslant8^{-n}$, so the results of
+Section~\ref{sec:hardness} apply to it. Since the orthogonal projections onto
+the closed linear spans of the tails converge strongly to zero, and $N^*$
+has finite rank, we may choose $M$ so large that the closed linear span $K$
+of the new sequence satisfies
+\[
+  \|P_KN^*\|<\eta\qquad\text{and}\qquad
+  \sum_{n\in\N}2^n\|Ae_n\|\leqslant8^{-M}\sum_{n\in\N}4^{-n}<\eta.
+\]
+Let $X_\omega$, $V_\omega$ and $Y_\omega$ be as in
+Section~\ref{sec:hardness}. Since $\|g_n^\omega-e_n\|<2^n$, we have
+$\|Y_\omega-A\|<\eta$, and so $\|Y_\omega-N^*\|<2\eta$. Since
+$X_\omega-I=-2V_\omega=-2V_\omega P_K$, we obtain
+\[
+  \|X_\omega Y_\omega-N^*\|\leqslant\|X_\omega\|\,\|Y_\omega-N^*\|
+  +2\|V_\omega P_KN^*\|<6\eta+2\eta=8\eta .
+\]
+Put $g(\omega)=(X_\omega Y_\omega)^*$. Then $\|g(\omega)-N\|<8\eta$, so
+$g(\omega)\in\mathscr O$. The map $g$ is continuous with respect to the strong
+operator topology by Lemmas~\ref{lem:X}\ref{lem:X:ii}
+and~\ref{lem:Y}\ref{lem:Y:ii}, as in Remark~\ref{rem:sot}. By
+Lemma~\ref{lem:Y}\ref{lem:Y:iii},
+$(X_\omega Y_\omega)^k=X_\omega A^{k-1}Y_\omega$ for $k\in\N$, so
+$X_\omega Y_\omega$ and its adjoint are quasi-nilpotent. Finally,
+$X_\omega Y_\omega$ is a positive multiple of $B_\omega$, so the proof
+of~\eqref{eq:reduction} and Lemma~\ref{lem:elementary}\ref{lem:elementary:i}
+show that $g(\omega)\in\Ntr$ if and only if $\omega\in\Ptr$.
+\end{proof}
+
+\begin{corollary}\label{cor:local}
+Let $\mathscr O$ be a non-empty relatively open subset of $(B_1,\WOT)$ or
+of $(B_1,\SOT)$. Then $\Ntr\cap\mathscr O$ is $\boldsymbol{\Pi}^0_3$-hard
+as a subset of $\mathscr O$, endowed with the corresponding topology; in
+particular, it is not a $\boldsymbol{\Sigma}^0_3$-subset of~$\mathscr O$.
+The same holds for the set of quasi-nilpotent members of~$\Ntr$.
+\end{corollary}
+
+\begin{proof}
+Every such set $\mathscr O$ is relatively SOT$^*$-open, and the map $g$ of
+Theorem~\ref{thm:local} is continuous into $\mathscr O$ for both topologies.
+Composing $g$ with continuous reductions to $\Ptr$, as in the proof of
+Theorem~\ref{thm:hardness}, gives the first assertion. Since the range of
+$g$ consists of quasi-nilpotent operators, $g$ also reduces $\Ptr$ to the
+set of quasi-nilpotent members of $\Ntr$.
+\end{proof}
+
+These reductions are continuous for the strong and the weak operator
+topologies; they do not bear on whether $\Ntr$ is a Borel set
+(Question~\ref{q:borel}).
 
 \section{Lean formalisation}\label{sec:lean}
 \begin{sloppypar}
@@ -1302,13 +1766,15 @@ The formal statements correspond to the results of this paper as follows.
   pairwise commuting operators of spectral radius zero, and has only
   transitive non-zero members. The proof follows Section~\ref{sec:space}. The final
   clause of Theorem~\ref{thm:spaceability} is
-  \texttt{Ubiquitous.theoremC\_ball}.
+  \texttt{Ubiquitous.theoremC\_ball}. In the formal counterpart of
+  Proposition~\ref{prop:blocks}\ref{H:basis}, the cyclic vector is
+  quantified existentially, as in Proposition~\ref{prop:blocks}.
 \item Theorem~\ref{thm:hardness} is contained in
   \texttt{Ubiquitous.theoremB}. For every
   $\boldsymbol{\Pi}^0_3$-subset $A$ of a zero-dimensional Polish space $Y$,
   it provides a continuous map $g\colon Y\to(B_1,\WOT)$ with
   $g^{-1}(\Ntr)=A$, and it shows that $\Ntr\notin\boldsymbol{\Sigma}^0_3$.
-  The same declaration contains Corollary~\ref{cor:density}. The variant
+  The variant
   \texttt{Ubiquitous.theoremB\_of\_transitive} derives these conclusions
   from an arbitrary transitive operator given as a hypothesis, in
   accordance with the remark at the beginning of
@@ -1317,6 +1783,27 @@ The formal statements correspond to the results of this paper as follows.
 \item Proposition~\ref{prop:known} is \texttt{Ubiquitous.theoremA}, which
   uses no existence hypothesis; \texttt{Ubiquitous.theoremA\_polish} adds
   that $(B_1,\WOT)$ is compact and Polish.
+\item The density part of Corollary~\ref{cor:density} is contained in
+  \texttt{Ubiquitous.theoremB}, and its meagreness part is
+  \texttt{Ubiquitous.theoremA}. The formal density statement concerns the
+  whole class $\Ntr$: every non-empty relatively SOT$^*$-open subset of
+  $B_1$ meets $\Ntr$. It does not assert
+  Proposition~\ref{prop:density}, which concerns the scalar similarities of
+  one fixed operator.
+\item The three assertions of
+  Lemma~\ref{lem:elementary}\ref{lem:elementary:i} are the declarations
+  \texttt{Ubiquitous.transitive\_adjoint\_iff},
+  \texttt{Ubiquitous.transitive\_affine\_iff} and
+  \texttt{Ubiquitous.Density.transitive\_similarity}.
+\item In Theorem~\ref{thm:common}\ref{thm:common:i}, the deduction of
+  $S'=T'$ from the facts that $T^2,T^3\in\Alg_{\WOT}(S)$,
+  $S\in\Alg_{\WOT}(T)$ and $T$ is injective is
+  \texttt{Ubiquitous.CommonAlgebra.commute\_iff\_of\_mem\_wotAlg}, and the
+  decomposition of integers at the end of the proof of
+  Proposition~\ref{prop:M-transitive} is
+  \texttt{Ubiquitous.CommonAlgebra.exists\_consecutive\_decomposition}. The
+  analytic part of the proof of Theorem~\ref{thm:common}, which places $T^2$
+  and $T^3$ in $\Alg_{\WOT}(S)$, has not been formalised.
 \end{itemize}
 
 The existence of a transitive operator, and the properties of the
@@ -1337,23 +1824,15 @@ The project pins Lean~4.34.1 and mathlib revision
 \texttt{lake build} at the root of the repository checks all proofs, and
 \texttt{lake env lean scripts/Audit.lean} then verifies that the formal
 theorems, including the upstream one, depend only on the axioms of
-propositional extensionality, choice and quotient soundness. Neither
-Proposition~\ref{prop:density} for general $R>0$ nor the remarks of
-Sections~\ref{sec:prelim} and~\ref{sec:density} have been formalised.
+propositional extensionality, choice and quotient soundness. The following
+have not been formalised: Proposition~\ref{prop:density}, the remaining
+parts of Theorem~\ref{thm:common}, Proposition~\ref{prop:qd},
+Theorems~\ref{thm:orbit}, \ref{thm:orbit-bounded} and~\ref{thm:local},
+Corollary~\ref{cor:local}, and the remarks of
+Sections~\ref{sec:prelim} and~\ref{sec:density}. The proofs
+of Theorems~\ref{thm:orbit} and~\ref{thm:orbit-bounded} rely on results of
+Barr\'ia, Herrero and Lomonosov which are not available in mathlib.
 \end{sloppypar}
-
-\section*{Acknowledgement of AI assistance}
-ChatGPT assisted with developing the arguments, with drafting and revising
-the manuscript and with writing the accompanying Lean code. Claude
-(Anthropic) checked the proofs, completed the Lean formalisation of the
-remaining assertions listed in Section~\ref{sec:lean}, and assisted with
-the present revision of the manuscript, including its reorganisation in
-response to the comments acknowledged below. The finite-dimensional
-construction underlying Proposition~\ref{prop:blocks} is taken from the
-AI-generated preprint~\cite{anthropic}, whose PDF bears the byline Claude
-and whose Hexagon record names Anthropic as contributor; it is distributed
-under the CC~BY~4.0 licence. The author takes full responsibility for the
-content of this paper.
 
 \section*{Acknowledgements}
 The author is grateful to Jonathan Partington for his interest in an
@@ -1389,6 +1868,15 @@ Sep\'ulveda, \emph{Lineability: the search for linearity in mathematics},
 Monographs and Research Notes in Mathematics, CRC Press, Boca Raton, FL,
 2016.
 
+\bibitem{badea}
+C.~Badea, \emph{Quasinilpotent and quasidiagonal operators without
+invariant subspaces on real and complex Hilbert spaces}, preprint,
+7 December 2026, arXiv:2612.11974.
+
+\bibitem{barria}
+J.~Barr\'ia, \emph{Strongly dense simultaneous similarity orbits of
+operators}, Acta Sci. Math. (Szeged) \textbf{56} (1992), 169--174.
+
 \bibitem{bfp}
 H. Bercovici, C. Foias and C. Pearcy, \emph{Dual algebras with applications
 to invariant subspaces and dilation theory}, CBMS Regional Conference Series
@@ -1402,6 +1890,10 @@ unitary}, Enseign. Math. (2) \textbf{56} (2010), 403--410.
 \bibitem{enflo}
 P. Enflo, \emph{On the invariant subspace problem for Banach spaces}, Acta
 Math. \textbf{158} (1987), 213--313.
+
+\bibitem{fialkow}
+L.~A. Fialkow, \emph{Quasisimilarity and closures of similarity orbits of
+operators}, J. Operator Theory \textbf{14} (1985), 215--238.
 
 \bibitem{gr}
 E.~A. Gallardo-Guti\'errez and C.~J. Read,
@@ -1430,6 +1922,10 @@ D.~A. Herrero, \emph{Approximation of Hilbert space operators. Vol.~1},
 2nd ed., Pitman Research Notes in Mathematics Series, vol.~224, Longman
 Scientific \& Technical, Harlow, 1989.
 
+\bibitem{herrero90}
+D.~A. Herrero, \emph{A metatheorem on similarity and approximation of
+operators}, J. London Math. Soc. (2) \textbf{42} (1990), 535--554.
+
 \bibitem{lean}
 T.~Kania, \emph{Lean formalisation of the results of this paper}, GitHub
 repository, 2026.
@@ -1440,9 +1936,24 @@ A.~S. Kechris, \emph{Classical descriptive set theory},
 Graduate Texts in Mathematics, vol.~156, Springer-Verlag, New York,
 1995.
 
+\bibitem{lomonosov}
+V.~I. Lomonosov, \emph{Invariant subspaces of the family of operators that
+commute with a completely continuous operator}, Funct. Anal. Appl.
+\textbf{7} (1973), 213--214.
+
 \bibitem{read85}
 C.~J. Read, \emph{A solution to the invariant subspace problem on the space
 $\ell_1$}, Bull. London Math. Soc. \textbf{17} (1985), 305--317.
+
+\bibitem{scherer}
+M.~Scherer, \emph{Spectra of typical Hilbert space operators}, Israel J.
+Math., \url{https://doi.org/10.1007/s11856-025-2850-y}; arXiv:2310.18490.
+
+\bibitem{sendall}
+J.~Sendall, \emph{Finite cyclic gradings of transitive quasinilpotent
+operators and their generated radical Banach algebras}, preprint,
+December 2026, hexagon:2612.00726v1.
+\url{https://hexagonmath.org/2612.00726v1}.
 
 \end{thebibliography}
 \end{document}

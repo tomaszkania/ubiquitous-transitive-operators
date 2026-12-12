@@ -34,5 +34,7 @@ elab "#audit_project_theorems" : command => do
 #print axioms Ubiquitous.theoremC_ball
 #print axioms Ubiquitous.transitive_adjoint_iff
 #print axioms Ubiquitous.transitive_affine_iff
+#print axioms Ubiquitous.CommonAlgebra.commute_iff_of_mem_wotAlg
+#print axioms Ubiquitous.CommonAlgebra.exists_consecutive_decomposition
 
 #audit_project_theorems

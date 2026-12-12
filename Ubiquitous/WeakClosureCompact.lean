@@ -5,7 +5,7 @@ import Mathlib.Tactic
 /-! # Uniform estimates on compact evaluation sets
 
 A bounded weakly null sequence tends uniformly to zero when paired with a norm-compact
-set.  This converts compactness of the evaluation maps in the proof of Theorem C into
+set.  This converts compactness of the evaluation maps in the proof of Theorem 1.1 into
 the vanishing mixed terms required for the exact-factorisation argument. -/
 
 noncomputable section

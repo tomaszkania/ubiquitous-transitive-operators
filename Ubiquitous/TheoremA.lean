@@ -4,7 +4,9 @@ import Ubiquitous.FiniteTests
 import Ubiquitous.Unitary
 import Ubiquitous.UnitaryCorrection
 
-/-! # Theorem A of the manuscript -/
+/-! # Proposition 2.2 of the paper (Eisner; Grivaux–Matheron–Menet)
+
+This also gives the meagreness part of Corollary 5.2. -/
 
 open Filter MeasureTheory TopologicalSpace
 noncomputable section

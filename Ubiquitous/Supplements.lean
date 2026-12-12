@@ -7,10 +7,10 @@ import Mathlib.Topology.Baire.Lemmas
 
 /-! # Remaining assertions of the paper
 
-* Section 2 and Theorem A: `(B₁, WOT)` is a compact Polish space, so the
+* Section 2 and Proposition 2.2 (`theoremA`): `(B₁, WOT)` is a compact Polish space, so the
   meagre set of transitive contractions has a dense comeagre complement.
-* Remark 4.3: Π⁰₃-hardness and failure of Σ⁰₃ in `(B₁, SOT)`.
-* The sentence after Theorem C: `B₁ ∩ 𝓜` is WOT-compact and its non-zero
+* Remark 4.4: Π⁰₃-hardness and failure of Σ⁰₃ in `(B₁, SOT)`.
+* The final clause of Theorem 1.1: `B₁ ∩ 𝓜` is WOT-compact and its non-zero
   members are transitive contractions. -/
 
 noncomputable section
@@ -19,7 +19,7 @@ open TopologicalSpace MeasureTheory
 
 namespace Ubiquitous
 
-/-- Definitional check: the density claim of Theorem B is stated for the
+/-- Definitional check: the density claim of Corollary 5.2 is stated for the
 strong-star topology on the contraction ball, and not for the norm topology. -/
 theorem strongStarDensity_iff (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] :
@@ -36,7 +36,7 @@ theorem sotBall_topology (H : Type*) [NormedAddCommGroup H] [NormedSpace ℂ H] 
         (Pi.topologicalSpace (Y := fun _ : H => H)) :=
   rfl
 
-/-- Theorem A together with the ambient facts from Section 2: the WOT
+/-- Proposition 2.2 together with the ambient facts from Section 2: the WOT
 contraction ball is compact and Polish, the transitive contractions form a
 meagre coanalytic set, and their complement is comeagre, dense and analytic. -/
 theorem theoremA_polish {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
@@ -50,7 +50,7 @@ theorem theoremA_polish {H : Type*} [NormedAddCommGroup H] [InnerProductSpace �
   obtain ⟨hm, ha⟩ := theoremA hinf
   exact ⟨inferInstance, inferInstance, hm, hm, dense_of_mem_residual hm, ha⟩
 
-/-- Remark 4.3 from any one transitive operator: hardness in the strong
+/-- Remark 4.4 from any one transitive operator: hardness in the strong
 operator topology. -/
 theorem theoremB_sot_of_transitive {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] (hinf : ¬FiniteDimensional ℂ H) (T : Operator H) (hT : Transitive T) :
@@ -64,7 +64,7 @@ theorem theoremB_sot_of_transitive {H : Type*} [NormedAddCommGroup H] [InnerProd
     obtain ⟨hn3, hh⟩ := transitiveContractionsSOT_descriptive_lower_bound hinf T hT
     exact ⟨fun _ _ _ hb _ hs => hh hb hs, hn3⟩
 
-/-- Remark 4.3 on every separable infinite-dimensional Hilbert space. -/
+/-- Remark 4.4 on every separable infinite-dimensional Hilbert space. -/
 theorem theoremB_sot {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] [SeparableSpace H] (hinf : ¬FiniteDimensional ℂ H) :
     Claims.sotHardness H ∧ ¬ IsSigma03 (transitiveContractionsSOT H) := by
@@ -85,7 +85,7 @@ theorem isCompact_wotBall_of_isClosed {H : Type*} [NormedAddCommGroup H]
   let : TopologicalSpace (Operator H) := weakOperatorTopology H
   exact (hM.preimage continuous_wotBall_val).isCompact
 
-/-- Theorem C with the consequence stated after it: the unit ball of the
+/-- Theorem 1.1 with its final clause: the unit ball of the
 subspace is WOT-compact, and its non-zero members are transitive contractions. -/
 theorem theoremC_ball (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] [SeparableSpace H] (hinf : ¬FiniteDimensional ℂ H) :

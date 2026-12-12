@@ -11,7 +11,7 @@ Section 2 of the paper: the matrix coefficients identify `B₁` with a closed
 subset of a product of compact discs, so `(B₁, WOT)` is compact; for
 separable `H` countably many coefficients separate points, so the ball is
 moreover Polish. Consequently the ball is a Baire space and the meagre set
-of Theorem A is a genuinely small subset of a non-meagre space. -/
+of Proposition 2.2 is a genuinely small subset of a non-meagre space. -/
 
 noncomputable section
 

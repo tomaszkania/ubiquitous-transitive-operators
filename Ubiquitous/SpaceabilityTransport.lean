@@ -23,7 +23,7 @@ theorem wotContinuous_unitary_conjugation (e : H ≃ₗᵢ[ℂ] K) :
   change inner ℂ y (e (T (e.symm x))) = inner ℂ (e.symm y) (T (e.symm x))
   rw [← e.inner_map_map (e.symm y) (T (e.symm x)),e.apply_symm_apply]
 
-/-- Every part of Theorem C is invariant under unitary change of Hilbert space. -/
+/-- Every part of Theorem 1.1 is invariant under unitary change of Hilbert space. -/
 theorem spaceability_of_unitary_equiv (e : H ≃ₗᵢ[ℂ] K) (h : Claims.spaceability H) :
     Claims.spaceability K := by
   obtain ⟨M,hcl,⟨u⟩,hcomm,hq,htr⟩ := h

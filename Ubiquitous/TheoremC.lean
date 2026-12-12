@@ -5,7 +5,7 @@ import Ubiquitous.WeakClosurePolicy
 import Ubiquitous.HistoryEndpoint
 import Ubiquitous.ScheduledEndpoint
 
-/-! # Theorem C on a separable infinite-dimensional complex Hilbert space
+/-! # Theorem 1.1 on a separable infinite-dimensional complex Hilbert space
 
 The endpoint estimates, the normalised model powers and the word
 coordinates are all taken on the same realised history tower. -/
